@@ -12,7 +12,7 @@ canonical_sources:
 
 # Design System: {{project_name}}
 
-> **MANDATORY AI CONTRACT:** Read this file before editing any UI screen, layout, component, or stylesheet. If `status !== approved` or `grill_status === pending`, pause and run `/ui-ux` (Mood Board → Design Grill → Approval) first. Enforce both the **UX Architecture** and **Semantic Tokens** below—never invent ad-hoc hex colors, magic spacing, or generic card-soup layouts.
+> **MANDATORY AI CONTRACT:** Read this file before editing any UI screen, layout, component, or stylesheet. If `status !== approved` or `grill_status === pending`, pause and run `/ui-ux` (Mood Board → Design Grill → Approval) first. Enforce both **UX Architecture** and **Semantic Tokens** below without inventing ad-hoc hex colors, magic spacing, or card-soup layouts.
 
 ## 1. Mood Board & Visual Direction
 
@@ -26,11 +26,11 @@ canonical_sources:
 
 ## 2. UX Architecture & Page Composition Grammar
 
-- **Default Page Paradigm:** `<!-- e.g., Full-bleed canvas + collapsible inspector | Split-pane master-detail | Editorial 68ch column | Structured data workbench -->`
-- **Card Discipline Rule:** Group with **whitespace, alignment, typographic hierarchy, and hairline dividers** first (internal padding ≤ sibling separation). Use cards **only** for discrete, heterogeneous, or clickable peer items—never wrap whole page sections, KPI strips, forms, or prose in generic `rounded-lg shadow-md` boxes.
+- **Default Page Model:** `<!-- e.g., Full-bleed canvas + collapsible inspector | Split-pane master-detail | Editorial 68ch column | Structured data workbench -->`
+- **Card Discipline Rule:** Group with **whitespace, alignment, typographic hierarchy, and hairline dividers** first (internal padding ≤ sibling separation). Use cards only for discrete, heterogeneous, or clickable peer items; never wrap whole sections, KPI strips, forms, or prose in generic `rounded-lg shadow-md` boxes.
 - **Surface Stepping Limit:** Max 3 tiers (`canvas` → `surface` → `elevated`); avoid nested box-in-a-box containers.
 
-| Core Surface / Route    | Layout Paradigm                                       | Single Primary Action     | Container Strategy (Anti-Card-Soup)                     |
+| Core Surface / Route    | Layout Model                                          | Single Primary Action     | Container Strategy (Anti-Card-Soup)                     |
 | ----------------------- | ----------------------------------------------------- | ------------------------- | ------------------------------------------------------- |
 | `<!-- e.g., /inbox -->` | `<!-- e.g., Split-pane master-detail (320px/1fr) -->` | `<!-- e.g., Compose -->`  | `<!-- Hairline list rows + borderless reading pane -->` |
 | `<!-- e.g., /items -->` | `<!-- e.g., Full-bleed table + side drawer -->`       | `<!-- e.g., New Item -->` | `<!-- Hairline stat strip + sticky table header -->`    |
@@ -39,8 +39,8 @@ canonical_sources:
 
 - **Desktop Shell:** `<!-- e.g., Collapsible 240px sidebar rail + ⌘K command bar | Quiet 52px single-row utility header -->`
 - **Mobile Shell:** `<!-- e.g., Native bottom tab bar (≤ 5 items) + sticky contextual header + safe-area insets -->`
-- **Header Restraint:** Content starts high in the viewport with quiet, context-aware chrome and at most **one** primary action per surface—never slap a centered 7-link marketing navbar or oversized welcome hero onto an app workspace.
-- **Footer Policy:** `<!-- App workspace: None (or 1-line status/shortcut bar) | Public marketing/docs: Compact honest single-tier footer — never a bloated 4-column link farm -->`
+- **Header Restraint:** Put content high in the viewport with quiet chrome and at most **one** primary action per surface. Never add a centered 7-link marketing navbar or oversized welcome hero to an app workspace.
+- **Footer Policy:** `<!-- App workspace: None (or 1-line status/shortcut bar) | Public marketing/docs: Compact honest single-tier footer; never a bloated 4-column link farm -->`
 
 ## 4. Color Tokens (Primitive → Semantic → Component)
 
@@ -71,13 +71,13 @@ canonical_sources:
 
 - **4px/8px Grid:** `--space-1` (`4px`), `--space-2` (`8px`), `--space-3` (`12px`), `--space-4` (`16px`), `--space-6` (`24px`), `--space-8` (`32px`), `--space-12` (`48px`).
 - **Breakpoints & Ergonomics:** Mobile `< 640px` (1-col, `16px` gutter, ≥ 44×44pt / 48×48dp tap targets, `env(safe-area-inset-*)`) · Tablet `640–1023px` · Desktop `≥ 1024px` (max `1200–1360px` for editorial; full-bleed for workbenches).
-- **Concentric Radii:** `outerRadius = innerRadius + padding` — `xs: 4px`, `sm: 6px`, `md: 10px`, `lg: 16px`, `xl: 24px`, `full: 9999px`; optically align asymmetric glyphs (`±1–2px`).
-- **Materials & Elevation:** Hairline translucent borders + layered contact/ambient shadows (`--shadow-xs/sm/lg`) or restrained translucent blur on floating surfaces—never muddy raw `shadow-md`.
+- **Concentric Radii:** `outerRadius = innerRadius + padding` (`xs: 4px`, `sm: 6px`, `md: 10px`, `lg: 16px`, `xl: 24px`, `full: 9999px`); optically align asymmetric glyphs (`±1-2px`).
+- **Materials & Elevation:** Hairline translucent borders plus layered contact/ambient shadows (`--shadow-xs/sm/lg`) or restrained translucent blur on floating surfaces; never muddy raw `shadow-md`.
 
 ## 7. Motion, States & Media
 
 - **Motion Tokens:** `--ease-out: cubic-bezier(0.22, 1, 0.36, 1)`, `--duration-fast: 140ms`, `--duration-base: 220ms`, `--duration-sheet: 280ms`, `--spring-snappy: stiffness 420 / damping 32`.
-- **Motion Rules:** Never animate routine high-frequency actions; keep UI transitions `< 300ms`; prefer interruptible transitions/springs with gesture velocity handoff; never use `ease-in` or `scale(0)` entrances (`scale(0.95–0.97)` + `opacity: 0` from trigger `transform-origin`); animate GPU-only (`transform`, `opacity`); honor `prefers-reduced-motion`.
+- **Motion Rules:** Never animate routine high-frequency actions and keep UI transitions `< 300ms` with interruptible springs or `ease-out`. Ban `ease-in` and `scale(0)` entrances (`scale(0.95-0.97)` + `opacity: 0` from `transform-origin`), animate GPU-only (`transform`, `opacity`), and honor `prefers-reduced-motion`.
 - **Component States:** Explicitly implement `Default`, `Hover` (`140ms`), `Active` (`scale(0.97–0.98)`), `Focus-Visible` (`2px solid var(--color-accent-primary)`), `Disabled`, `Loading` (geometry-matched skeletons), `Empty`, and `Error` (clear local recovery).
 - **Icons & Stability:** Single vector SVG family (`16/20/24px`, never emojis); explicit `width`/`height`/`aspect-ratio` (`CLS < 0.1`); `aria-label` on icon-only controls.
 

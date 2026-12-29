@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Run zero-script agent-driven shipping via native git and gh CLI—document changes in CHANGELOG.md ([Unreleased]), update host-first docs, verify local checks & Conventional Commits, open/update a PR from templates/PR.md, watch CI/CD & PR reviews (<= 3 cycles), and handle opt-in gated Git release tags (/ship, [SHIP]).
+description: "Run zero-script shipping via native git and gh CLI: update CHANGELOG.md ([Unreleased]) and host docs, verify checks and Conventional Commits, open a PR from templates/PR.md, watch CI and reviews (<= 3 cycles), and handle opt-in release tags (/ship, [SHIP])."
 compatibility: Requires templates/PR.md, templates/CHANGELOG.md, templates/FEATURE-DOC.md, rules/global/git-commit.md, skills/productivity/plan/references/branching.md, and skills/productivity/ship/references/pr-workflow.md
 tags:
   [
@@ -18,7 +18,7 @@ tags:
 
 # Document, Ship & Verify PR to Merge-Ready
 
-Drive zero-script, end-to-end branch shipping via native `git` and `gh` CLI: document user-facing changes in `CHANGELOG.md` (`[Unreleased]`), sync host-first docs, verify local checks and Conventional Commits, open/update a structured PR from [`templates/PR.md`](../../../templates/PR.md), watch and iterate on CI/CD & PR reviews, and hand off a verified **Merge-Ready** PR—with **opt-in only** Git release tagging.
+Ship verified branches via native `git` and `gh` CLI with zero custom scripts. Update `CHANGELOG.md` (`[Unreleased]`) and host docs, open 1 PR from [`templates/PR.md`](../../../templates/PR.md), watch CI/reviews, and stop at **Merge-Ready** (release tags are opt-in only).
 
 ## Agent Role Ownership
 
@@ -29,8 +29,8 @@ Drive zero-script, end-to-end branch shipping via native `git` and `gh` CLI: doc
 
 ## Two Shipping Modes (Strict Release Safety)
 
-- **Default Mode — Feature / Fix PR (`/ship`):** Documents user-facing changes in `CHANGELOG.md` under `## [Unreleased]`, opens/verifies the PR, and stops at **Merge-Ready**. **NEVER create or push a `vX.Y.Z` Git release tag during normal PR shipping** so tag-triggered release/deploy pipelines never fire prematurely.
-- **Opt-In Mode — Release Tag Cut (`/ship release vX.Y.Z`):** Runs **only** when explicitly requested by the user (typically on clean `main` after PRs merge). Promotes `## [Unreleased]` → `## [X.Y.Z] - YYYY-MM-DD`, syncs `package.json` version (if present), creates an annotated tag (`git tag -a vX.Y.Z`), and **pauses (`⏸`) for explicit confirmation before `git push origin vX.Y.Z`**.
+- **Default Mode (Feature / Fix PR, `/ship`):** Update `CHANGELOG.md` under `## [Unreleased]`, open/verify the PR, and stop at **Merge-Ready**. **NEVER create or push a `vX.Y.Z` Git release tag during normal PR shipping** so release pipelines do not fire early.
+- **Opt-In Mode (Release Tag Cut, `/ship release vX.Y.Z`):** Runs **only** on explicit user request (typically on clean `main` after merge). Promotes `## [Unreleased]` → `## [X.Y.Z] - YYYY-MM-DD`, syncs `package.json` version, creates `git tag -a vX.Y.Z`, and **pauses (`⏸`) before `git push origin vX.Y.Z`**.
 
 ## Procedure (Default PR Mode)
 
@@ -40,7 +40,7 @@ Inspect `git diff <base_commit>...HEAD` for user-visible features, fixes, breaki
 
 - **`CHANGELOG.md` contract (mandatory on every user-facing PR):** Update repo-root `CHANGELOG.md` under `## [Unreleased]` (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`) with crisp, user-readable bullets. If `CHANGELOG.md` does not exist yet, scaffold it from [`templates/CHANGELOG.md`](../../../templates/CHANGELOG.md). Skip only for pure formatting/typo-only chores; **never** cut a version header or Git tag here.
 - **Host-first API & feature docs ([`api-documentation.md`](../../../rules/typescript/api/api-documentation.md)):** Register added/modified HTTP endpoints in the project's **OpenAPI 3.1 (Scalar/Swagger)** spec and update existing host docs (`docs/api/`, `docs/features/`, `README.md`) in place. If no host doc exists for a new public surface, scaffold from [`templates/FEATURE-DOC.md`](../../../templates/FEATURE-DOC.md).
-- **Factory-only maintenance (conditional — run ONLY inside `typescript-context-factory`):** Run `node scripts/sync-indexes.ts` when rules, principles, agents, skills, templates, ADRs, or guides change, and archive the shipped context via `node scripts/archive-context.ts --context <CONTEXT.md> --status shipped`. Never add custom scripts to consumer host repos.
+- **Factory-only maintenance (only inside `typescript-context-factory`):** Run `node scripts/sync-indexes.ts` when rules, principles, agents, skills, templates, ADRs, or guides change, and archive the shipped context via `node scripts/archive-context.ts --context <CONTEXT.md> --status shipped`. Never add custom scripts to consumer host repos.
 
 ### 2. Local Preflight & Hygiene Gate (Iteration 0)
 
@@ -55,29 +55,29 @@ Before committing or pushing, verify every check exits `0`:
 
 Follow [`rules/global/git-commit.md`](../../../rules/global/git-commit.md), [`branching.md`](../plan/references/branching.md), and [`references/pr-workflow.md`](./references/pr-workflow.md):
 
-- **Preserve per-phase commits (`ADR-0017`):** Phases `01..N` are already committed atomically by `execute`. Stage **only** remaining ship-stage files (`CHANGELOG.md`, host-first docs, synced indexes/archive, updated `TASK.md` SHAs & `status: done`—never unrelated local edits) and create one final `docs(...)` or `chore(ship): ...` commit only if files changed.
+- **Preserve per-phase commits (`ADR-0017`):** Phases `01..N` are already committed by `execute`. Stage only remaining ship files (`CHANGELOG.md`, docs, synced indexes/archive, updated `TASK.md`) and create one final `docs(...)` or `chore(ship): ...` commit if files changed.
 - Audit **every** commit in `git log --format=%s <base_commit>..HEAD` before pushing; fix any non-conforming subject locally.
-- **Authorization rule:** Confirm push/PR authorization at the Pre-PR Review Gate (or when invoked standalone via `/ship`), unless explicit full auto-ship was authorized at `TASK.md` approval (never auto-merging, pushing to `main`, or pushing release tags).
-- Push all grouped commits via `git push -u origin <task_branch>` (never force-push, never `--no-verify`), then open (`gh pr create`) or update (`gh pr edit`) **one grouped PR** with an explicit Conventional Commit `--title` and filled [`templates/PR.md`](../../../templates/PR.md) (including the **Phase Commits** table from `git log --reverse --format="%h %s" <base_commit>..HEAD`) via `--body-file -`.
+- **Authorization rule:** Confirm push/PR authorization at the Pre-PR Review Gate (or standalone `/ship`) unless full auto-ship was approved in `TASK.md`. Never auto-merge, push to `main`, or push release tags.
+- Push via `git push -u origin <task_branch>` (never force-push or `--no-verify`). Open (`gh pr create`) or update (`gh pr edit`) one grouped PR with a Conventional Commit `--title` and filled [`templates/PR.md`](../../../templates/PR.md) (including the **Phase Commits** table) via `--body-file -`.
 
-### 4. Watch CI/CD & PR Reviews — Bounded Fix Loop (≤ 3 Iterations)
+### 4. Watch CI/CD & PR Reviews (Bounded Fix Loop, ≤ 3 Iterations)
 
 Follow the triage matrix in [`references/pr-workflow.md`](./references/pr-workflow.md):
 
 - Watch checks via `gh pr checks --watch` and inspect PR state via `gh pr view --json mergeStateStatus,reviewDecision,statusCheckRollup,reviews,comments`.
-- **Code/lint/test failures & actionable review comments:** Pull logs (`gh run view <id> --log-failed`), reproduce & fix locally (never weaken tests/CI), push `fix(<scope>): ...`, reply with commit SHA on addressed comments, and re-watch (**max 3 fix iterations** total).
+- **Code/lint/test failures & actionable reviews:** Pull logs (`gh run view <id> --log-failed`), reproduce and fix locally (never weaken tests/CI), and push `fix(<scope>): ...`. Reply with the commit SHA and re-watch (**max 3 fix iterations** total).
 - **PR title/metadata failure:** Fix directly via `gh pr edit --title` / `--body-file -`. **Transient CI flake:** Allow at most **1** `gh run rerun <id> --failed`.
 - **Base branch drift:** Sync clean `BEHIND` via `git fetch origin <base> && git merge --no-edit origin/<base>`, re-verify, and push; on conflict (`DIRTY`), run `git merge --abort` and escalate.
 - **Circuit-breaker:** Halt after **3** failed fix iterations, **2** consecutive identical failures, or any unapproved architecture/product dispute.
 
-### 5. Merge-Ready Handoff (Hard Stop — Never Auto-Merge or Auto-Tag)
+### 5. Merge-Ready Handoff (Hard Stop, Never Auto-Merge or Auto-Tag)
 
 - Refresh the PR's **Verification Matrix** and **Merge-Readiness Checklist** (`gh pr edit --body-file -`) once all required checks are green and actionable feedback is resolved.
 - Report a concise Merge-Ready summary (branch, commit SHAs, `CHANGELOG.md` + docs updated, local + CI check verdict, iteration count, PR URL) and **stop** for maintainer merge approval.
 
-### 6. Opt-In Release Tagging (`/ship release vX.Y.Z` — Explicit User Request Only)
+### 6. Opt-In Release Tagging (`/ship release vX.Y.Z`, Explicit Request Only)
 
-When the user explicitly requests cutting a release tag (never auto-chained after a PR): follow Section 6 of [`references/pr-workflow.md`](./references/pr-workflow.md) — verify clean target branch & SemVer tag, promote `CHANGELOG.md` `[Unreleased]` → `[X.Y.Z] - YYYY-MM-DD`, sync `package.json` version (if present), commit `chore(release): prepare vX.Y.Z`, create annotated `git tag -a vX.Y.Z -m "Release vX.Y.Z"`, and **stop (`⏸`) for explicit user confirmation before `git push origin vX.Y.Z`**.
+Run Section 6 of [`references/pr-workflow.md`](./references/pr-workflow.md) only on explicit user request (never auto-chained). Verify a clean branch and SemVer tag, promote `CHANGELOG.md` `[Unreleased]` → `[X.Y.Z] - YYYY-MM-DD`, sync `package.json`, commit `chore(release): prepare vX.Y.Z`, create `git tag -a vX.Y.Z -m "Release vX.Y.Z"`, and **pause (`⏸`) before `git push origin vX.Y.Z`**.
 
 ## Quality Gates
 

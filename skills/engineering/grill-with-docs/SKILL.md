@@ -19,12 +19,12 @@ Sharpen a feature's `CONTEXT.md` through a focused, interactive design interview
 - **Reads:** `docs/context/CONTEXT-MAP.md` and `docs/context/<feature>-<date>/CONTEXT.md` (if missing, invoke [`context`](../../productivity/context/SKILL.md) first to scaffold them).
 - **Updates:** `docs/context/<feature>-<date>/CONTEXT.md` (`status: grilling`, sharpened decisions, scenarios, evidence, pruned unknowns, and `grill_status: completed` once resolved).
 - **Creates (only when needed):**
-  - `docs/context/<feature>-<date>/docs/glossary.md` — only if domain terms are ambiguous or overloaded.
-  - `docs/adr/ADR-NNNN-<slug>.md` — delegated to [`adr`](../../productivity/adr/SKILL.md) for material architectural forks.
+  - `docs/context/<feature>-<date>/docs/glossary.md`: Only when domain terms are ambiguous or overloaded.
+  - `docs/adr/ADR-NNNN-<slug>.md`: Delegated to [`adr`](../../productivity/adr/SKILL.md) for material architectural forks.
 
 ## Mandatory Stop-and-Wait Rule
 
-- **Never answer your own questions or fabricate user choices.** After asking a branch's questions (1–3 at a time), **STOP your turn and wait for the user's reply** before moving to the next branch, accepting an ADR, or advancing to `context` Ready Gate.
+- **Never answer your own questions or fabricate user choices.** Ask 1 to 3 questions for one branch, then **STOP and wait for the user's reply**. Never move to the next branch, accept an ADR, or advance to Ready Gate early.
 - **Zero silent skips:** Even when defaults seem obvious, confirm material scope, boundary, or tradeoff assumptions with the user before setting `grill_status: completed`.
 
 ## Procedure
@@ -32,18 +32,18 @@ Sharpen a feature's `CONTEXT.md` through a focused, interactive design interview
 ### 1. Ground Before Asking
 
 - Read `CONTEXT-MAP.md` and `CONTEXT.md`; set `status: grilling`.
-- Check the codebase for any open unknown that can be verified directly—never ask the user questions the repo already answers.
+- Check the codebase for any open unknown that can be verified directly. Never ask questions the repo already answers.
 - Rank remaining decision branches by blast radius (scope/actors → data/contracts → failure/recovery → edge cases).
 
 ### 2. Interview One Branch at a Time (`⏸` Stop & Wait)
 
 - Walk down each unresolved branch relentlessly until every shared assumption is explicit.
-- Ask concise, concrete questions (1–3 at a time), provide your recommended answer when a clear default exists, and **end your turn to wait for user answers**.
+- Ask 1 to 3 concise questions with a recommended default when one exists. End your turn and wait for user answers.
 - Stress-test against governing [`principles/`](../../../principles/) and [`rules/typescript/`](../../../rules/typescript/) boundaries (ownership, dependency direction, KISS, error handling).
 
 ### 3. Trigger `adr` on Architectural Forks (`⏸` Stop for Approval)
 
-- When a branch reveals a material, hard-to-reverse technical choice (storage model, API contract, auth boundary, state ownership, library/pattern selection), invoke [`adr`](../../productivity/adr/SKILL.md) to run a 1-3-1 comparison, write `docs/adr/ADR-NNNN-<slug>.md` (`status: proposed`), and pause for user approval.
+- When a branch reveals a hard-to-reverse technical choice (storage, API contract, auth boundary, state ownership, library choice), invoke [`adr`](../../productivity/adr/SKILL.md). Run a 1-3-1 comparison, write `docs/adr/ADR-NNNN-<slug>.md` (`status: proposed`), and pause for approval.
 
 ### 4. Write Sharpened Docs as Decisions Land
 
@@ -57,6 +57,6 @@ Sharpen a feature's `CONTEXT.md` through a focused, interactive design interview
 
 ## Anti-Bloat Rules
 
-- Keep every written entry to crisp bullets or table rows—no narrative transcripts.
+- Keep every entry to crisp bullets or table rows without narrative transcripts.
 - Do not create `docs/glossary.md` or extra files inside `docs/` unless they eliminate real ambiguity.
 - Do not duplicate ADR content inside `CONTEXT.md`; link the ADR in 1 line.

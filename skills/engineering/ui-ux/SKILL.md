@@ -36,23 +36,23 @@ Establish a mood-board-grounded, **grill-verified** repo-root `DESIGN.md` backed
 - Follow [`external-sources.md`](./references/external-sources.md) in strict order:
   1. Check locally installed `apple-design` and `ui-ux-pro-max` skills first (use `ui-ux-pro-max`'s local search CLI when installed).
   2. Fetch targeted live Apple HIG `.md` topic URLs from `https://developer.apple.com/design/human-interface-guidelines.md` (e.g., `layout.md`, `navigation-and-search.md`, `materials.md`, `typography.md`).
-  3. If upstream skills are missing locally, reference their canonical `ui-skills.com` pages when online and offer the `npx skills add` install commands; if offline, apply the non-negotiable floor and state which source was unavailable.
+  3. If upstream skills are missing, consult `ui-skills.com` online and show the `npx skills add` install commands. When offline, apply the floor and note which source was unavailable.
 
 ### 3. Run Mandatory Interactive Design Grill (`⏸` Stop & Wait)
 
-- Follow [`design-grill-and-ux.md`](./references/design-grill-and-ux.md) to grill the user (1–3 focused questions per turn, stopping to wait for replies) across: product archetype & primary action, page composition & Card Discipline (no card soup), navigation/header/footer paradigm, Design Dials, and explicit Design Anti-Goals.
+- Follow [`design-grill-and-ux.md`](./references/design-grill-and-ux.md) to ask 1-3 focused questions per turn, stopping for replies. Cover archetype, primary action, page composition, card rules, navigation/footer model, Design Dials, and anti-goals.
 - Never self-answer open UX decisions. Skip grilling **only** on explicit user opt-out (`grill_status: user-opted-out`).
 
 ### 4. Author or Update Repo-Root `DESIGN.md` & Confirm (`⏸`)
 
 - Scaffold repo-root `DESIGN.md` from [`templates/DESIGN.md`](../../../templates/DESIGN.md) with `status: approved` (after confirmation) and `grill_status: completed | user-opted-out`.
-- Populate every section with concrete, product-specific decisions: Visual Direction, **UX Architecture & Page Composition Grammar** (Card Discipline + Page Archetype Map), **Navigation, Chrome & Footer Architecture**, Color Tokens (WCAG AA verified), Typography, Layout/Radii/Elevation, Motion & States, **Design Anti-Goals**, and Anti-Slop Rejection Gate.
+- Fill every section with concrete product choices: visual direction, page composition, card rules, chrome/footer policy, and WCAG AA color tokens. Also specify typography, layout/radii, motion, Design Anti-Goals, and anti-slop checks.
 - **Pause and present `DESIGN.md` for explicit user approval** before component implementation.
 
 ### 5. Enforce Read-First Discipline & Anti-Generic Review
 
 - Before creating, styling, or editing any web/mobile screen, layout, or component:
-  1. **Read repo-root `DESIGN.md` first** — follow its layout grammar, chrome rules, anti-goals, and semantic tokens strictly.
+  1. **Read repo-root `DESIGN.md` first:** Follow its layout grammar, chrome rules, anti-goals, and semantic tokens strictly.
   2. **If `DESIGN.md` is missing or unapproved**, stop and run Steps 1–4 instead of improvising styles or generic templates.
   3. **Audit finished UI** against `DESIGN.md`, [`design-grill-and-ux.md`](./references/design-grill-and-ux.md), and resolved canonical sources; report improvements in a concise `Before | After | Why` table.
 

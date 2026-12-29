@@ -10,7 +10,7 @@ contextMap: ../CONTEXT-MAP.md
 
 # Context: <Feature Name>
 
-> **Token Budget:** High-signal brief only (target ≤ 120 lines). Link to `docs/adr/`, `./docs/`, and `path:line` evidence—never paste raw transcripts, full files, or repo rules.
+> **Token Budget:** High-signal brief only (target ≤ 120 lines). Link to `docs/adr/`, `./docs/`, and `path:line` evidence; never paste raw transcripts, full files, or repo rules.
 
 ## 1. Goal & Measurable Success
 
@@ -29,7 +29,7 @@ contextMap: ../CONTEXT-MAP.md
 - **In Scope:**
   - `<concrete deliverable>`
 - **Non-Goals (Explicitly Excluded):**
-  - `<excluded item — reason>`
+  - `<excluded item: reason>`
 
 ## 4. Key Scenarios & Recovery
 
@@ -46,10 +46,10 @@ contextMap: ../CONTEXT-MAP.md
 
 ## 6. Linked Decisions & Supporting Docs
 
-- **ADRs:** _Link 1 row per decision—do not duplicate ADR rationale here._
-  - [`ADR-0001`](../../adr/ADR-0001-<slug>.md) — `<1-line decision outcome>`
+- **ADRs:** _Link 1 row per decision; do not duplicate ADR rationale here._
+  - [`ADR-0001`](../../adr/ADR-0001-<slug>.md): `<1-line decision outcome>`
 - **Supporting Docs (optional, create only when needed):**
-  - [`./docs/glossary.md`](./docs/glossary.md) — `<domain terms>`
+  - [`./docs/glossary.md`](./docs/glossary.md): `<domain terms>`
 
 ## 7. Open Unknowns & Blockers
 

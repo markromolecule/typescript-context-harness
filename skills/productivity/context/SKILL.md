@@ -22,7 +22,7 @@ docs/
 │   ├── CONTEXT-MAP.md                 # Global pointer index (≤ 60 lines)
 │   └── <feature>-<date>/
 │       ├── CONTEXT.md                 # Lean feature brief for plan (≤ 120 lines)
-│       └── docs/                      # Optional (e.g., glossary.md — create only if needed)
+│       └── docs/                      # Optional (e.g., glossary.md: create only if needed)
 └── adr/
     └── ADR-NNNN-<slug>.md             # Created by adr skill for material tradeoffs
 ```
@@ -30,18 +30,18 @@ docs/
 ## Mandatory Pre-Requisite Gate (Never Skip User Interrogation)
 
 - **Always run `grill-with-docs` by default** after scaffolding `CONTEXT.md`. Never self-answer open unknowns, assume user preferences, or race straight from `draft` to `plan` in a single turn.
-- **Explicit user opt-out only (Fast Path):** Skip `grill-with-docs` **only** when the user explicitly opts out (e.g., "skip grill / fast path") **and** zero blocking unknowns or architectural forks exist; record `grill_status: user-opted-out` and still pause at Step 5 for user confirmation.
+- **Explicit user opt-out only (Fast Path):** Skip `grill-with-docs` only when the user opts out ("skip grill / fast path") AND zero unknowns or forks exist. Record `grill_status: user-opted-out` and still pause at Step 5.
 
 ## Procedure
 
 ### 1. Detect Mode (New vs. Amend) & Ground (`status: draft`, `grill_status: pending`)
 
 - Check `git symbolic-ref --quiet --short HEAD` and `docs/context/CONTEXT-MAP.md`:
-  - **Amend Mode (default on active unmerged task branch):** When `HEAD` matches an unmerged `<type>/<NNN>-<slug>` branch in `CONTEXT-MAP.md` (or the user references an active feature/plan), announce `Amending active context on <branch>` and update the existing `docs/context/<feature>-<date>/CONTEXT.md` in place (re-opening `status: grilling`, `grill_status: pending` for the delta only). Let the user override with _"new feature"_ if they want a separate branch off the base branch.
+  - **Amend Mode (default on active unmerged task branch):** When `HEAD` matches an unmerged `<type>/<NNN>-<slug>` branch in `CONTEXT-MAP.md`, announce `Amending active context on <branch>`. Update the existing `CONTEXT.md` in place (`status: grilling`, `grill_status: pending`) for the delta only, unless the user asks for a _"new feature"_.
   - **New Mode:** When on a base branch (`main`/`master`/`develop`), or on explicit user override, create a new `docs/context/<feature>-<date>/CONTEXT.md` from [`templates/CONTEXT.md`](../../../templates/CONTEXT.md) and register it in `docs/context/CONTEXT-MAP.md` ([`templates/CONTEXT-MAP.md`](../../../templates/CONTEXT-MAP.md)). If `HEAD` is an already-merged feature branch, note that `plan` must branch from fresh `origin/main` rather than nesting.
 - Inspect only codebase files relevant to the request; record facts as `path:line` pointers (never paste file contents). Include initial goal, actors, scope, non-goals, evidence links, open unknowns, and `grill_status: pending`.
 
-### 2. Trigger `grill-with-docs` (`status: grilling` — Mandatory Default)
+### 2. Trigger `grill-with-docs` (`status: grilling`, Mandatory Default)
 
 - Hand off `CONTEXT.md` and `CONTEXT-MAP.md` to [`grill-with-docs`](../../engineering/grill-with-docs/SKILL.md) to interrogate the user one decision branch at a time (1–3 questions per turn, stopping to wait for user replies).
 - Let `grill-with-docs` record confirmed decisions in `CONTEXT.md`, create `docs/glossary.md` only when terms are ambiguous, and set `grill_status: completed` once no blocking unknowns remain.
@@ -53,16 +53,16 @@ docs/
 
 ### 4. Sync & Prune (Anti-Bloat Pass)
 
-- Ensure every accepted ADR is linked via a **1-line row** in both `CONTEXT.md` and `CONTEXT-MAP.md`—never copy ADR rationale into `CONTEXT.md`.
+- Ensure every accepted ADR is linked via a **1-line row** in both `CONTEXT.md` and `CONTEXT-MAP.md`. Never copy ADR rationale into `CONTEXT.md`.
 - Delete resolved Q&A transcripts and superseded notes from `CONTEXT.md`; keep only final decisions, constraints, and links.
 
-### 5. Ready Gate & Jump to `plan` (`status: ready` — Stop & Confirm)
+### 5. Ready Gate & Jump to `plan` (`status: ready`, Stop & Confirm)
 
 - Audit `CONTEXT.md` against [`references/discovery-readiness.md`](./references/discovery-readiness.md) and verify `grill_status` is `completed` (or `user-opted-out`) with zero unapproved ADRs.
-- **Stop and present** the concise goal, scope, non-goals, and key decisions for explicit user confirmation. When grilling ends with **zero** ADR forks needed, present this confirmation immediately in the final grill summary so the user can confirm scope and `status: ready` in one turn rather than back-to-back pauses. Only after confirmation, set `status: ready` and jump to [`plan`](../plan/SKILL.md) using [`references/handoff.md`](./references/handoff.md).
+- **Stop and present** the concise goal, scope, non-goals, and key decisions for explicit confirmation. If grilling ends with zero ADR forks, include this confirmation in the final grill summary so the user confirms once. Only after confirmation, set `status: ready` and jump to [`plan`](../plan/SKILL.md) using [`references/handoff.md`](./references/handoff.md).
 
 ## Anti-Bloat & Token-Efficiency Rules
 
-- **Link, never duplicate:** Reference `path:line`, `rules/`, `principles/`, and `docs/adr/` by link—never copy full files, manuals, or ADR bodies.
+- **Link, never duplicate:** Reference `path:line`, `rules/`, `principles/`, and `docs/adr/` by link without copying files, manuals, or ADR bodies.
 - **Hard budgets:** `CONTEXT-MAP.md` ≤ 60 lines; `CONTEXT.md` ≤ 120 lines; create `docs/` files only when genuinely needed.
 - **No implementation plans:** Keep `CONTEXT.md` focused on _what_, _why_, and _boundaries_; leave task breakdown and file-by-file execution steps to `plan`.

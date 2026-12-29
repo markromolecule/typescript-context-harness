@@ -33,7 +33,7 @@ tags: ["database", "prisma", "kysely", "migrations", "indexing", "pagination"]
 ## Core Responsibilities
 
 - **Schema & Safe Migrations ([`schema-db.md`](../../rules/typescript/database/schema-db.md)):** Own `schema.prisma`, expand/migrate/contract additive rollouts, deliberate nullability/defaults, generated SQL review, and regenerating both Prisma Client and `prisma-kysely` types.
-- **Prisma ORM vs. Kysely Discipline:** Default to Prisma Client with explicit `select` and `$transaction` for standard CRUD; escalate to Kysely for complex multi-table joins, dynamic filters, CTEs/window functions, aggregations/facets, high-volume cursor pagination, and bulk mutations.
+- **Prisma ORM vs. Kysely Discipline:** Default to Prisma Client with explicit `select` and `$transaction` for standard CRUD. Escalate to Kysely for complex joins, dynamic filters, CTEs, aggregations, high-volume cursor pagination, and bulk writes.
 - **Single-Engine Transactions ([`data-access-via-db.md`](../../rules/typescript/database/data-access-via-db.md)):** Inject client/transaction handles explicitly and keep every atomic multi-write invariant on one engine/connection.
 - **Query Performance & Indexing ([`query-optimization-and-pagination.md`](../../rules/typescript/database/query-optimization-and-pagination.md)):** Enforce `limit + 1` cursor/keyset pagination, bounded DTO limits, ESR composite index order, decoupled facet counts, and `EXPLAIN ANALYZE` verification.
 - **Isolated Persistence Testing ([`testing-data-access-layer.md`](../../rules/typescript/database/testing-data-access-layer.md)):** Verify constraints, ordering, pagination, soft deletes, and transaction rollbacks against real migrations in isolated test databases.

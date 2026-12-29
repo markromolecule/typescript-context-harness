@@ -13,7 +13,7 @@ tags: [task]
 
 # {{task_id}}: {{title}}
 
-> **Token Budget:** Execution roadmap only (target ≤ 70 lines). Link `CONTEXT.md` and ADRs—never duplicate product requirements or ADR prose here.
+> **Token Budget:** Execution roadmap only (target ≤ 70 lines). Link `CONTEXT.md` and ADRs; never duplicate product requirements or ADR prose here.
 
 ## 1. Context & Decisions (Source of Truth)
 
@@ -34,8 +34,8 @@ tags: [task]
 
 | Phase | File                             | Goal              | Depends On | Verification      | Commit | Status    |
 | ----- | -------------------------------- | ----------------- | ---------- | ----------------- | ------ | --------- |
-| `01`  | [`01-<desc>.md`](./01-<desc>.md) | `<phase outcome>` | `—`        | `<exact command>` | `—`    | `planned` |
-| `02`  | [`02-<desc>.md`](./02-<desc>.md) | `<phase outcome>` | `01`       | `<exact command>` | `—`    | `planned` |
+| `01`  | [`01-<desc>.md`](./01-<desc>.md) | `<phase outcome>` | `-`        | `<exact command>` | `-`    | `planned` |
+| `02`  | [`02-<desc>.md`](./02-<desc>.md) | `<phase outcome>` | `01`       | `<exact command>` | `-`    | `planned` |
 
 ## 4. Risks & Blockers
 

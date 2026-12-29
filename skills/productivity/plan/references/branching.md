@@ -38,7 +38,7 @@ Determine the branch mode before creating or switching branches:
    ```bash
    git push -u origin <type>/<task#>-<feature-slug>
    ```
-   Follow [`rules/global/git-commit.md`](../../../../rules/global/git-commit.md) — never force-push or push without authorization.
+   Follow [`rules/global/git-commit.md`](../../../../rules/global/git-commit.md): never force-push or push without authorization.
 5. **Record in plan files:** Write (or preserve in Amend Mode) `target_branch`, `task_branch`, and `base_commit` in `TASK.md` and every phase file (`01-<desc>.md`, etc.).
 
 ## Downstream Guard

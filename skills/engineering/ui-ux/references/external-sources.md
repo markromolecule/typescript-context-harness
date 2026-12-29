@@ -16,7 +16,7 @@ Follow steps 1 → 3 in order; stop as soon as you have verified upstream guidan
 
 1. **Check locally installed upstream skills first (highest fidelity):**
    - Look for `apple-design/SKILL.md` and `ui-ux-pro-max/SKILL.md` in host skill directories (`.agents/skills/`, `.claude/skills/`, `.cursor/skills/`, `~/.agents/skills/`, `~/.claude/skills/`).
-   - When `ui-ux-pro-max` is installed locally, run its bundled local search CLI to query domain-matched palettes, font pairings, UI styles, UX guidelines, and stack rules before proposing tokens.
+   - When `ui-ux-pro-max` is installed locally, run its local search CLI to query palettes, font pairings, UI styles, and stack rules before proposing tokens.
    - When `apple-design` is installed locally, read its relevant sections for gesture/sheet physics, springs, materials, and optical typography.
 2. **Fetch live canonical sources on demand (when online):**
    - **Apple HIG topic routing:** Fetch **only** the specific `.md` topic page needed (never scrape the entire HIG):
@@ -26,10 +26,10 @@ Follow steps 1 → 3 in order; stop as soon as you have verified upstream guidan
      - Typography & dynamic scaling: `.../human-interface-guidelines/typography.md`
      - Materials, translucency & depth: `.../human-interface-guidelines/materials.md`
      - Motion, gestures & components: `.../human-interface-guidelines/motion.md`, `.../components.md`
-   - **Missing upstream skill:** If `apple-design` or `ui-ux-pro-max` is not installed locally, consult its canonical `ui-skills.com` page (when online) and offer the exact `npx skills add` install command above so the host repo gains full offline + CLI access.
+   - **Missing upstream skill:** If `apple-design` or `ui-ux-pro-max` is not installed, check its `ui-skills.com` page online and offer the `npx skills add` command above.
 3. **Offline / air-gapped non-negotiable floor (fallback only):**
    - Explicitly note which upstream source could not be loaded and print the install command(s) for later.
-   - Never silently fall back to generic Tailwind defaults or AI slop—enforce the minimum craft floor below alongside [`design-grill-and-ux.md`](./design-grill-and-ux.md):
+   - Never fall back to generic Tailwind defaults or AI slop. Enforce the minimum craft floor below alongside [`design-grill-and-ux.md`](./design-grill-and-ux.md):
      - **Accessibility:** WCAG AA contrast (≥ 4.5:1 body, ≥ 3:1 large/UI), semantic landmarks/roles, visible `:focus-visible` rings, non-color status cues.
      - **Ergonomics:** Mobile-first base styles, no horizontal overflow at `320–390px`, ≥ 44×44pt (iOS) / ≥ 48×48dp (Android) tap targets, safe-area insets, ≥ 16px mobile inputs.
      - **Visual & Stability Hygiene:** Semantic `DESIGN.md` tokens only (zero hardcoded hex/magic spacing), single vector SVG icon family (zero emojis as icons), explicit media dimensions (`CLS < 0.1`).

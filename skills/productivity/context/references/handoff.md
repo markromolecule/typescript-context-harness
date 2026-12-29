@@ -7,7 +7,7 @@ Pre-Plan (Interactive ⏸):  context (draft) ──► grill-with-docs (grilling
 Post-Plan (Per-Phase):     execute (Phase 01..N: verify + atomic commit each) ──► test ──► review ──► Pre-PR Review Gate (⏸ default) ──► ship (pr-agent: grouped PR + CI/review loop → Merge-Ready)
 ```
 
-> **`⏸` = Mandatory Stop-and-Wait Turn Boundary.** Coordinate every pre-plan stage in order, **pausing and waiting for explicit user input** at every `⏸` gate. Once the user approves `TASK.md` in `plan`, [`execute`](../../execute/SKILL.md) runs Phases `01 → N` continuously with **one atomic Conventional Commit per verified phase**, chains `test` and `review`, and pauses at the **Pre-PR Review Gate (`⏸`)** so the user can review each phase commit locally before [`ship`](../../ship/SKILL.md) groups them into one PR (or chains straight into `ship` when full auto-ship is explicitly opted in at `TASK.md` approval).
+> **`⏸` = Mandatory Stop-and-Wait Turn Boundary.** Run every pre-plan stage in order and wait for user input at every `⏸` gate. After `TASK.md` approval, [`execute`](../../execute/SKILL.md) runs Phases `01 → N` with one atomic commit per phase, chains `test` and `review`, and pauses at the Pre-PR Review Gate before [`ship`](../../ship/SKILL.md) unless auto-ship was opted in.
 
 ## Stage Transitions & Documentation Outputs
 
@@ -26,16 +26,16 @@ Post-Plan (Per-Phase):     execute (Phase 01..N: verify + atomic commit each) �
 ## Default Path vs. Explicit User Opt-Out Fast Path
 
 - **Default path (mandatory):** `context (draft) → grill-with-docs (⏸ Q&A) → adr (if fork, ⏸ approval) → context (⏸ confirm → ready) → plan (⏸ approval)`.
-- **Explicit user opt-out fast path:** Permitted **only** when the user explicitly opts out (e.g., "skip grill / fast path") **and** zero blocking unknowns or architectural forks exist: record `grill_status: user-opted-out` in `CONTEXT.md`, skip `grill-with-docs`, `adr`, and `glossary.md`, **still stop for Ready Gate confirmation**, then hand off to `plan`. If a material fork exists, refuse the fast path and run `grill-with-docs` + `adr`.
+- **Explicit user opt-out fast path:** Permitted only when the user opts out ("skip grill / fast path") AND zero blocking unknowns or forks exist. Record `grill_status: user-opted-out`, skip `grill-with-docs`, `adr`, and `glossary.md`, and still stop at Ready Gate. Refuse the fast path if a material fork exists.
 
 ## Handoff Rules (Preventing Drift, Silent Skips & Context Bloat)
 
 1. **`context` owns state:** Every jump returns state to `CONTEXT.md` (`status`, `grill_status`) and `CONTEXT-MAP.md` so downstream skills never chase scattered chat history.
 2. **Never fabricate user decisions:** Every `⏸` boundary ends the turn until the user explicitly answers or confirms.
 3. **Pass pointers, not prose:** Pass only file paths (`CONTEXT-MAP.md`, `CONTEXT.md`, linked `ADR-NNNN` paths, optional `glossary.md`) between skills.
-4. **Skip empty supporting docs, not grilling:** Skip `adr` when no architectural fork exists and skip `glossary.md` when no domain term is ambiguous—never silently skip `grill-with-docs`.
+4. **Skip empty supporting docs, not grilling:** Skip `adr` when no fork exists and skip `glossary.md` when no term is ambiguous. Never silently skip `grill-with-docs`.
 5. **Never leak raw Q&A:** Prune resolved grill discussions from `CONTEXT.md` before jumping to `plan`.
-6. **Re-sync in place on change (Amend Mode):** When already on an unmerged `<type>/<NNN>-<slug>` branch (or when `plan`/mid-feature work uncovers a missing requirement or new fork), `/context` defaults to **Amend Mode**—updating the existing `CONTEXT.md` in place, running targeted `grill-with-docs` / `adr` on the delta, re-confirming `ready`, and handing back to `plan` in **Re-plan Mode** (reusing the same `TASK.md`, `<task#>`, and `task_branch` without creating duplicate contexts or nested branches).
+6. **Re-sync in place on change (Amend Mode):** When on an unmerged `<type>/<NNN>-<slug>` branch (or when scope changes mid-feature), `/context` defaults to **Amend Mode**. Update `CONTEXT.md` in place, grill the delta, re-confirm `ready`, and re-plan in place on the same `TASK.md` and `task_branch`.
 
 ## Handoff Payload to `plan`
 
@@ -59,10 +59,10 @@ The workflow concludes when [`plan`](../../plan/SKILL.md) creates the task branc
 
    | Phase | File           | Goal              | Depends On | Verification                 |
    | ----- | -------------- | ----------------- | ---------- | ---------------------------- |
-   | `01`  | `01-<desc>.md` | `<phase outcome>` | `—`        | `<exact test/check command>` |
+   | `01`  | `01-<desc>.md` | `<phase outcome>` | `-`        | `<exact test/check command>` |
 
 3. **Per-Phase Execution Contract (in each `01-<desc>.md`, `02-<desc>.md`, ...):**
    - **Objective & Prerequisites:** Single clear outcome, prerequisite phase, and `task_branch` guard.
    - **Scope & Files:** Explicit `In Scope` / `Out of Scope` file paths and applicable `rules/typescript/` + `principles/` links.
    - **Tasks & Verification:** Concrete checklist items, test cases, and runnable CLI verification commands ready for `test` / `execute`.
-4. **Approval Gate (`⏸`):** Stop and ask the user to approve or adjust the phased plan. Approving `TASK.md` launches [`execute`](../../execute/SKILL.md) to run Phases `01 → N` with **one atomic Conventional Commit per verified phase**, chain `test` and `review`, and pause at the **Pre-PR Review Gate (`⏸`)** with a per-phase commit table before [`ship`](../../ship/SKILL.md) pushes and opens 1 grouped PR (unless the user explicitly opts into full auto-ship at `TASK.md` approval; never `main`, never force-push, never auto-merge, never auto-tag).
+4. **Approval Gate (`⏸`):** Stop and ask the user to approve or adjust the phased plan. Approving `TASK.md` launches [`execute`](../../execute/SKILL.md) to run Phases `01 → N` (one atomic commit per phase), chain `test` and `review`, and pause at the Pre-PR Review Gate before [`ship`](../../ship/SKILL.md). Full auto-ship runs only when opted in at approval (never `main`, never force-push, never auto-merge, never auto-tag).

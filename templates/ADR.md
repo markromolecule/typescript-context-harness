@@ -9,7 +9,7 @@ featureContext: ../context/<feature>-<date>/CONTEXT.md
 
 # ADR-NNNN: <Short Decision Title>
 
-> **Token Budget:** Compact 1-3-1 record (target ≤ 80 lines). Capture the decision, tradeoffs, and verification—link to `CONTEXT.md` for feature background.
+> **Token Budget:** Compact 1-3-1 record (target ≤ 80 lines). Capture the decision, tradeoffs, and verification; link to `CONTEXT.md` for feature background.
 
 ## 1. Context & Problem (Define)
 
@@ -17,7 +17,7 @@ featureContext: ../context/<feature>-<date>/CONTEXT.md
 - **Constraints:** <hard limits, existing contracts, rules/principles>
 - **Success Condition:** <what the chosen option must guarantee>
 
-## 2. Options Considered (Compare — 3 Viable Approaches)
+## 2. Options Considered (Compare: 3 Viable Approaches)
 
 | Option          | How It Works | Pros         | Cons / Risks | Best When     |
 | --------------- | ------------ | ------------ | ------------ | ------------- |
