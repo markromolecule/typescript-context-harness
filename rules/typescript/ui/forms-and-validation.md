@@ -30,7 +30,7 @@ alwaysApply: false
 - Validate on submit and after a field has been meaningfully interacted with. Do not show errors while a user is still typing an untouched value.
 - Identify the field and describe the problem in text with a concrete correction. Do not rely on color, icons, or a toast alone.
 - Associate errors and descriptions programmatically with their controls and set invalid state accessibly.
-- On failed submission, preserve every valid value, show a form-level summary when multiple or non-field errors exist, and move focus to the summary or first invalid field.
+- On failed submit, keep every valid value and move focus to the summary or first invalid field. Show a form-level summary when multiple or non-field errors occur.
 - Map expected server errors to the relevant field or form message; reserve generic failure messages for genuinely unexpected errors.
 
 ## Submit safely
@@ -43,9 +43,9 @@ alwaysApply: false
 
 ## Verification
 
-Test keyboard-only completion, mobile input behavior, autofill, valid submission, each meaningful validation class, server conflict errors, retry, duplicate-submit prevention, unsaved-change handling, and screen-reader error/status announcements.
+Test keyboard-only completion, mobile input, autofill, valid submit, and each validation rule. Also test server conflicts, retries, duplicate-submit locks, unsaved warnings, and screen-reader announcements.
 
 ## Governing Principles
 
-- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md) — Ask only for fields required for the current outcome, use progressive disclosure, and share one authoritative validation schema across client and server where practical.
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Keep schema validation, form state management, and field-level error presentation distinct from transport submission and global notifications.
+- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md): Ask only for required fields, reveal advanced fields progressively, and share one validation schema across client and server.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Keep schema validation, form state, and field errors separate from transport submission and global toasts.

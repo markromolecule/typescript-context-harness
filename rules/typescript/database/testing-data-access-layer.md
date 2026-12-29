@@ -46,5 +46,5 @@ Keep fixtures typed and close to the adapter. Run the narrow test first, then th
 
 ## Governing Principles
 
-- [Liskov Substitution Principle](../../../principles/liskov-substitution.md) — Verify that database and API adapters uphold externally observable behavioral contracts (constraints, ordering, empty states, and error classes) under real migrations and boundary mocks.
-- [Dependency Inversion Principle](../../../principles/dependency-inversion.md) — Mock at the external network or isolated database boundary rather than patching internal functions under test.
+- [Liskov Substitution Principle](../../../principles/liskov-substitution.md): Verify that database and API adapters uphold observable contracts (constraints, ordering, empty states, errors) under real migrations and mocks.
+- [Dependency Inversion Principle](../../../principles/dependency-inversion.md): Mock at the external network or isolated database boundary instead of patching internal functions under test.

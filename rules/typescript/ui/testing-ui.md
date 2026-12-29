@@ -47,13 +47,13 @@ expect(await screen.findByRole("alert")).toHaveTextContent(
 
 ## Boundary mocking and failure coverage
 
-- Intercept HTTP traffic at the network boundary (e.g., MSW or Playwright route interception) instead of mocking internal hooks or fetch helpers—ensure mocked responses match real API DTO schemas.
+- Intercept HTTP calls at the network boundary (MSW or Playwright routes) instead of mocking internal hooks or fetch helpers. Keep mocked responses aligned with real API DTO schemas.
 - Cover every critical UI state: initial loading/skeleton, empty state, validation error with preserved input, server error + retry recovery, and duplicate-submit prevention.
 - Verify keyboard-only navigation (`Tab`, `Enter`, `Escape`) and focus restoration for dialogs, drawers, menus, and forms.
 - Never use arbitrary fixed `sleep`/`waitForTimeout` delays; await deterministic DOM/network state assertions.
 
 ## Governing Principles
 
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Test each component or user journey through its public rendered contract rather than asserting internal hook/state mechanics.
-- [Dependency Inversion Principle](../../../principles/dependency-inversion.md) — Mock external HTTP responses at the network boundary (MSW/route interceptors) instead of patching internal application modules.
-- [Liskov Substitution Principle](../../../principles/liskov-substitution.md) — Keep network test fixtures faithful to production API DTO schemas and error envelopes.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Test each component or user journey through its rendered output instead of asserting internal hook or state mechanics.
+- [Dependency Inversion Principle](../../../principles/dependency-inversion.md): Mock HTTP responses at the network boundary (MSW or route interceptors) instead of patching internal modules.
+- [Liskov Substitution Principle](../../../principles/liskov-substitution.md): Keep network test fixtures faithful to production API DTO schemas and error envelopes.

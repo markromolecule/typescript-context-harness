@@ -17,7 +17,7 @@ Frontend architecture, visual craft, testing, and interaction standards that pai
 | [`code-organization.md`](code-organization.md)       | Organize frontend code by ownership, dependency direction, and stable public boundaries.                                                                                     |
 | [`dialogs-and-overlays.md`](dialogs-and-overlays.md) | Choose and implement dialogs, sheets, popovers, and confirmations without trapping users in unnecessary interruption.                                                        |
 | [`forms-and-validation.md`](forms-and-validation.md) | Design efficient, accessible forms that prevent mistakes, preserve user effort, and make recovery clear.                                                                     |
-| [`frontend.md`](frontend.md)                         | Enforce styling guidelines for typography, color, spacing, layout, responsiveness, and motion to eliminate generic LLM styling and ensure premium craftsmanship.             |
+| [`frontend.md`](frontend.md)                         | Enforce typography, color, spacing, layout, responsive, and motion rules to avoid generic LLM styling.                                                                       |
 | [`interaction-feedback.md`](interaction-feedback.md) | Make asynchronous UI state visible, local, recoverable, and proportionate to the user's action.                                                                              |
 | [`testing-ui.md`](testing-ui.md)                     | Verify frontend components and user journeys with behavior-first accessible queries, network-boundary mocks, and explicit loading, error, and keyboard-interaction coverage. |
 

@@ -39,12 +39,12 @@ alwaysApply: false
 
 - Keep multi-write domain invariants inside a single Prisma `$transaction` and pass the transaction client (`tx`) to every participating repository function.
 - Never mix Prisma and Kysely across separate connections inside the same atomic transaction; keep each atomic unit on one engine (see `data-access-via-db.md`).
-- Translate known `Prisma.PrismaClientKnownRequestError` codes (e.g., `P2002` unique conflict, `P2025` record not found) into the host's chosen domain failure representation (`Result` or typed domain error per [`error-handling.md`](../common/error-handling.md)); let unexpected errors propagate.
+- Map known `Prisma.PrismaClientKnownRequestError` codes (`P2002`, `P2025`) to the host's domain error convention (`Result` or typed error per [`error-handling.md`](../common/error-handling.md)). Let unexpected errors propagate.
 - Never return raw Prisma models directly from HTTP controllers; map through explicit DTO mappers (`dto-and-serialization.md`).
 
 ## Governing Principles
 
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Keep Prisma focused on schema ownership and straightforward ORM CRUD while escalating complex SQL workloads to Kysely.
-- [Interface Segregation Principle](../../../principles/interface-segregation.md) — Use explicit `select` projections instead of fetching entire records or deep `include` graphs.
-- [Dependency Inversion Principle](../../../principles/dependency-inversion.md) — Inject `PrismaClient` or `Prisma.TransactionClient` handles explicitly for atomic composition and isolated testing.
-- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md) — Prefer direct, readable Prisma CRUD over hand-written SQL builders for routine entity operations.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Keep schema ownership and standard CRUD in Prisma; route complex SQL workloads to Kysely.
+- [Interface Segregation Principle](../../../principles/interface-segregation.md): Use explicit `select` projections instead of fetching entire records or deep `include` graphs.
+- [Dependency Inversion Principle](../../../principles/dependency-inversion.md): Inject `PrismaClient` or `Prisma.TransactionClient` handles explicitly for atomic composition and isolated testing.
+- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md): Use direct Prisma CRUD over hand-written SQL builders for routine entity writes.

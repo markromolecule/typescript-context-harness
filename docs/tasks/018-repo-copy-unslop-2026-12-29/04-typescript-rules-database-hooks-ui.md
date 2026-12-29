@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "04"
 task_branch: "refactor/018-repo-copy-unslop"
 base_commit: "b91d9fe"
-status: planned
+status: done
 commit: ""
 created: "2026-12-29"
 tags: [task, phase, rules]
@@ -36,10 +36,10 @@ tags: [task, phase, rules]
 
 ## Tasks
 
-- [ ] `04.1`: Rewrite prose and frontmatter descriptions in `rules/typescript/database/*.md` for Pass 1 and Pass 2 compliance.
-- [ ] `04.2`: Rewrite prose and frontmatter descriptions in `rules/typescript/hooks/*.md` for Pass 1 and Pass 2 compliance.
-- [ ] `04.3`: Rewrite `rules/typescript/ui/*.md` (removing redundant summaries in `frontend.md:62,76,98`, aligning transition timing to `<300ms`, and preserving all visual specs).
-- [ ] `04.4`: Run `pnpm sync:indexes` and verify all links and schemas.
+- [x] `04.1`: Rewrite prose and frontmatter descriptions in `rules/typescript/database/*.md` for Pass 1 and Pass 2 compliance.
+- [x] `04.2`: Rewrite prose and frontmatter descriptions in `rules/typescript/hooks/*.md` for Pass 1 and Pass 2 compliance.
+- [x] `04.3`: Rewrite `rules/typescript/ui/*.md` (removing redundant summaries in `frontend.md:62,76,98`, aligning transition timing to `<300ms`, and preserving all visual specs).
+- [x] `04.4`: Run `pnpm sync:indexes` and verify all links and schemas.
 
 ## Verification
 
