@@ -2,7 +2,7 @@
 title: "Repo-Wide Copy Unslop (shut-up-shakespeare)"
 type: task
 task_id: "018"
-status: in-progress
+status: done
 created: "2026-12-29"
 context_brief: "../../context/repo-copy-unslop-2026-12-29/CONTEXT.md"
 target_branch: "main"
@@ -51,4 +51,4 @@ tags: [task, documentation, anti-slop]
 - [x] Task branch created and verified (`refactor/018-repo-copy-unslop`)
 - [x] User approved phase breakdown before `execute` starts
 - [x] All phases verified and committed atomically (`pnpm typecheck`, `pnpm format:check`, `pnpm validate:strict`, `pnpm test`)
-- [ ] Per-phase commits reviewed (Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `main`
+- [x] Per-phase commits reviewed (Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `main`

@@ -1,7 +1,7 @@
 ---
 feature: repo-copy-unslop
 date: 2026-12-29
-status: ready
+status: shipped
 grill_status: completed
 owner: pm-agent
 reviewers: [architect-agent]

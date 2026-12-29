@@ -10,9 +10,8 @@ updated: 2026-12-29
 
 ## Active Feature Contexts
 
-| Feature            | Status  | Context Brief                                                                        | Task Plan                                                     | Task Branch                     | Owner Agent |
-| ------------------ | ------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------- | ------------------------------- | ----------- |
-| `repo-copy-unslop` | `ready` | [`repo-copy-unslop-2026-12-29/CONTEXT.md`](./repo-copy-unslop-2026-12-29/CONTEXT.md) | [`TASK.md`](../tasks/018-repo-copy-unslop-2026-12-29/TASK.md) | `refactor/018-repo-copy-unslop` | `pm-agent`  |
+| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
+| ------- | ------ | ------------- | --------- | ----------- | ----------- |
 
 ## Architecture Decision Records (`docs/adr/`)
 
