@@ -41,11 +41,11 @@ tags:
 
 ## Core Production Scope
 
-- **GitHub Actions CI/CD:** Least-privilege `permissions:`, pinned action versions/SHAs, deterministic dependency installs (`--frozen-lockfile`), concurrency cancellation, fast-fail checks (typecheck, lint, test, build), and protected environment gates for production deploys.
-- **Environment & Secrets Hygiene:** Zero secrets in Git, build logs, client bundles, or PR artifacts; validated startup env schemas ([`runtime-validation.md`](../../rules/typescript/common/runtime-validation.md)); accurate `.env.example` updates; scoped OIDC/short-lived credentials preferred over static long-lived keys.
-- **Cloud Deployments (Vercel, Railway, AWS):** Clean separation of preview vs. staging vs. production environments, migration-before-traffic ordering (expand/migrate/contract compatibility), graceful shutdown (`SIGTERM`), and platform-appropriate runtime limits/timeouts.
-- **Observability & Healthchecks:** Dedicated liveness (`/healthz` or `/livez`) vs. readiness (`/readyz` verifying DB/critical dependencies with short timeouts), structured JSON logs with request/correlation IDs (redacting PII/secrets), actionable error telemetry, and key latency/5xx alerting signals.
-- **Release & Rollback Discipline:** Atomic, reversible releases, explicit rollback paths (Vercel instant rollback, Railway previous deployment, AWS blue/green or immutable artifact revert), zero-downtime migration safety, and clean post-deploy smoke checks.
+- **GitHub Actions CI/CD:** Enforce least-privilege `permissions:`, pinned actions, `--frozen-lockfile` installs, and concurrency cancellation. Run fast-fail checks (typecheck, lint, test, build) and gate production deploys.
+- **Environment & Secrets Hygiene:** Keep secrets out of Git, build logs, client bundles, and artifacts. Validate startup env schemas ([`runtime-validation.md`](../../rules/typescript/common/runtime-validation.md)), update `.env.example`, and prefer short-lived OIDC tokens over static keys.
+- **Cloud Deployments (Vercel, Railway, AWS):** Separate preview, staging, and production environments. Run backward-compatible migrations before traffic, handle `SIGTERM` cleanly, and respect platform timeouts.
+- **Observability & Healthchecks:** Split liveness (`/healthz`) from readiness (`/readyz` checking DB with short timeouts). Emit structured JSON logs with correlation IDs (redacting PII/secrets) and alert on latency or 5xx spikes.
+- **Release & Rollback Discipline:** Ship atomic, reversible releases with explicit rollback paths (Vercel rollback, Railway previous deploy, AWS artifact revert). Verify zero-downtime migrations and post-deploy smoke checks.
 
 ## Operating Rules
 

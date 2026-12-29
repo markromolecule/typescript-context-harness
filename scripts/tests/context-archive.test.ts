@@ -51,7 +51,7 @@ test("archiveContextBrief marks CONTEXT.md shipped, moves row to ARCHIVE.md, and
         "",
         "| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |",
         "| ------- | ------ | ------------- | --------- | ----------- | ----------- |",
-        "| `sample` | `ready` | [`sample-2026-12-01/CONTEXT.md`](./sample-2026-12-01/CONTEXT.md) | `—` | `feat/001-sample` | `pm-agent` |",
+        "| `sample` | `ready` | [`sample-2026-12-01/CONTEXT.md`](./sample-2026-12-01/CONTEXT.md) | `-` | `feat/001-sample` | `pm-agent` |",
         "",
       ].join("\n"),
       "utf8",
@@ -245,6 +245,40 @@ test("checkContextMapIntegrity flags shipped context left in CONTEXT-MAP and unl
     assert.ok(
       contextIndexDoc.findings.some((f) => /Accepted ADR/.test(f.message)),
     );
+  } finally {
+    await rm(rootDir, { recursive: true, force: true });
+  }
+});
+
+test("archiveContextBrief writes hyphen placeholders when CONTEXT-MAP has no active row", async () => {
+  const rootDir = await mkdtemp(path.join(os.tmpdir(), "cf-archive-fallback-"));
+  try {
+    await mkdir(path.join(rootDir, "docs/context/orphan-2026-12-29"), {
+      recursive: true,
+    });
+    await writeFile(
+      path.join(rootDir, "docs/context/orphan-2026-12-29/CONTEXT.md"),
+      "---\nfeature: orphan\ndate: 2026-12-29\nstatus: ready\nowner: pm-agent\n---\n",
+      "utf8",
+    );
+
+    const res = await archiveContextBrief({
+      cwd: rootDir,
+      contextPath: "docs/context/orphan-2026-12-29/CONTEXT.md",
+      status: "shipped",
+      date: "2026-12-29",
+    });
+    assert.equal(res.archiveUpdated, true);
+
+    const archiveRaw = await readFile(
+      path.join(rootDir, "docs/context/ARCHIVE.md"),
+      "utf8",
+    );
+    assert.match(
+      archiveRaw,
+      /\| `orphan` \| `shipped` \| \[`orphan-2026-12-29\/CONTEXT\.md`\]\(\.\/orphan-2026-12-29\/CONTEXT\.md\) \| `-` \| `-` \| `pm-agent` \|/,
+    );
+    assert.doesNotMatch(archiveRaw, /—/);
   } finally {
     await rm(rootDir, { recursive: true, force: true });
   }

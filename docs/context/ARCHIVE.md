@@ -1,7 +1,7 @@
 ---
 title: Archived Feature Contexts
 type: context-archive
-updated: 2026-12-21
+updated: 2026-12-29
 ---
 
 # Archived Feature Contexts
@@ -29,3 +29,4 @@ Completed and archived feature contexts moved out of [`CONTEXT-MAP.md`](./CONTEX
 | `ui-ux-skill-and-design-template`              | `shipped` | [`CONTEXT.md`](./ui-ux-skill-and-design-template-2026-12-21/CONTEXT.md)                                                                      | [`TASK.md`](../tasks/015-ui-ux-skill-and-design-template-2026-12-21/TASK.md)              | `feat/015-ui-ux-skill-and-design-template`              | `pm-agent`  |
 | `ship-changelog-release-and-readme-fix`        | `shipped` | [`CONTEXT.md`](./ship-changelog-release-and-readme-fix-2026-12-21/CONTEXT.md)                                                                | [`TASK.md`](../tasks/016-ship-changelog-release-and-readme-fix-2026-12-21/TASK.md)        | `feat/016-ship-changelog-release-and-readme-fix`        | `pm-agent`  |
 | `per-phase-atomic-commits`                     | `shipped` | [`CONTEXT.md`](./per-phase-atomic-commits-2026-12-21/CONTEXT.md)                                                                             | [`TASK.md`](../tasks/017-per-phase-atomic-commits-2026-12-21/TASK.md)                     | `feat/017-per-phase-atomic-commits`                     | `pm-agent`  |
+| `repo-copy-unslop`                             | `shipped` | [`repo-copy-unslop-2026-12-29/CONTEXT.md`](./repo-copy-unslop-2026-12-29/CONTEXT.md)                                                         | [`TASK.md`](../tasks/018-repo-copy-unslop-2026-12-29/TASK.md)                             | `refactor/018-repo-copy-unslop`                         | `pm-agent`  |

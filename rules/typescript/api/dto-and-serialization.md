@@ -40,6 +40,6 @@ Malformed input must not reach the service. Keep request parsing and validation 
 
 ## Governing Principles
 
-- [Interface Segregation Principle](../../../principles/interface-segregation.md) — Whitelist only the fields each public response contract requires instead of exposing full internal or persistence records.
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Keep transport request DTOs, domain values, persistence inputs, and serialized public outputs strictly separated by boundary.
-- [Law of Demeter and Tell, Don't Ask](../../../principles/law-of-demeter-tell-dont-ask.md) — Apply the documented DTO and serialization mapper exception when projecting passive nested payloads while keeping domain models encapsulated.
+- [Interface Segregation Principle](../../../principles/interface-segregation.md): Whitelist only the fields each public response requires instead of exposing full persistence records.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Separate request DTOs, domain values, persistence inputs, and serialized public outputs by boundary.
+- [Law of Demeter and Tell, Don't Ask](../../../principles/law-of-demeter-tell-dont-ask.md): Use the DTO mapper exception for passive payloads while keeping domain models encapsulated.

@@ -38,6 +38,6 @@ alwaysApply: true
 
 ## Governing Principles
 
-- [Law of Demeter and Tell, Don't Ask](../../../principles/law-of-demeter-tell-dont-ask.md) — Restrict cross-module imports to explicit public API entry points rather than reaching into internal sub-paths.
-- [Interface Segregation Principle](../../../principles/interface-segregation.md) — Keep barrel files narrow and scoped to public module boundaries instead of monolithic aggregate re-exports that couple unrelated consumers.
-- [Dependency Inversion Principle](../../../principles/dependency-inversion.md) — Break circular dependencies by extracting shared foundational contracts into lower-level modules.
+- [Law of Demeter and Tell, Don't Ask](../../../principles/law-of-demeter-tell-dont-ask.md): Restrict cross-module imports to public API entry points instead of internal sub-paths.
+- [Interface Segregation Principle](../../../principles/interface-segregation.md): Scope barrel files to public module boundaries instead of aggregate re-exports that couple unrelated callers.
+- [Dependency Inversion Principle](../../../principles/dependency-inversion.md): Break circular dependencies by moving shared contracts into lower-level modules.

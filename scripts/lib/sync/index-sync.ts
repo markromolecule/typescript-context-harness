@@ -63,7 +63,7 @@ function summarizeTypeScriptFile(raw: string, targetRel: string): string {
       ? truncateSummary(`Unit tests: ${testMatch[1]}`)
       : "Unit test suite";
   }
-  const helpMatch = /"[a-z0-9.-]+\.ts — ([^"]+)"/i.exec(raw);
+  const helpMatch = /"[a-z0-9.-]+\.ts [-—] ([^"]+)"/i.exec(raw);
   if (helpMatch?.[1] !== undefined) {
     return truncateSummary(helpMatch[1]);
   }

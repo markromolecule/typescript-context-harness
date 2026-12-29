@@ -6,7 +6,7 @@ tags: [context-engineering, typescript, submodule, index]
 
 # TypeScript Context Factory
 
-A version-controlled, schema-validated **context engineering factory** that equips TypeScript repositories and AI coding agents (Claude Code, Codex, Cursor, Antigravity, Gemini CLI) with shared engineering principles, opinionated full-stack TypeScript rules, specialized agents, executable skills, templates, and automated drift guards.
+A version-controlled, schema-validated **context engineering factory** for TypeScript repositories and AI coding agents (Claude Code, Codex, Cursor, Antigravity, Gemini CLI). It provides shared engineering principles, TypeScript rules, specialized agents, skills, templates, and drift checks.
 
 **Designed to be mounted as a Git submodule at the top of your application repository (`.context-factory/`).**
 
@@ -44,7 +44,7 @@ Post-Plan (Per-Phase):     /execute (Phase 01..N: verify + atomic commit each) �
 Opt-In Release (Gated ⏸):  /ship release vX.Y.Z (promote CHANGELOG → sync version → annotated Git tag → ⏸ confirm before tag push)
 ```
 
-Interactive pre-plan checkpoints align scope and architecture decisions upfront; approving `TASK.md` runs Phases `01 → N` with **one hook-passing Conventional Commit per phase**, chains `/test` and `/review`, and pauses at the **Pre-PR Review Gate** so you can review each phase commit locally before `/ship` groups them into one PR (or opt into full auto-ship). Every shipped PR records user-facing changes under `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md) without prematurely firing release pipelines; Git release tags (`vX.Y.Z`) are cut only via explicit opt-in. Read the full details in [`docs/guide/workflow-guide.md`](docs/guide/workflow-guide.md).
+Interactive pre-plan checkpoints align scope and architecture upfront. Approving `TASK.md` runs Phases `01 → N` with one hook-passing Conventional Commit per phase and chains `/test` and `/review`. Execution then pauses at the **Pre-PR Review Gate** before `/ship` opens one grouped PR (unless full auto-ship is opted in). Every shipped PR updates `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md), and Git release tags (`vX.Y.Z`) run only on explicit request. Read the full details in [`docs/guide/workflow-guide.md`](docs/guide/workflow-guide.md).
 
 ---
 
@@ -65,7 +65,7 @@ principles/ ◄──bi-link──► rules/ (global + TS domains) ──► age
 | [`.github/AUTOMATION.md`](.github/AUTOMATION.md) | Automated CI/CD, PR hygiene, dependency updates, security scanning, and scheduled maintenance workflows that keep the TypeScript Context Factory validated and healthy.                                                                                                                          |
 | [`agents`](agents)                               | Role-specific, single-source agent definitions (`agents/<agent-name>/AGENT.md`), validated by `schemas/agent.schema.json` and `agent-integrity.ts` (`ADR-0012`).                                                                                                                                 |
 | [`docs`](docs)                                   | Guides, architecture decisions, feature discovery briefs, and phased execution plans for the TypeScript Context Factory.                                                                                                                                                                         |
-| [`docs/guide`](docs/guide)                       | Step-by-step onboarding and operational guides for mounting `typescript-context-factory` as a top-level Git submodule in your TypeScript repository, syncing skills to your AI tools, and running the full delivery workflow.                                                                    |
+| [`docs/guide`](docs/guide)                       | Guides for mounting `typescript-context-factory` as a Git submodule, syncing skills to AI tools, and running the delivery workflow.                                                                                                                                                              |
 | [`evals`](evals)                                 | Evaluation suites, fixtures, and rubrics verifying that rules, principles, skills, and agents reliably uphold pre-plan gates and post-plan autonomous delivery standards.                                                                                                                        |
 | [`principles`](principles)                       | Canonical software architecture and clean-code principles that anchor every TypeScript rule, code review, and refactor in this factory. Each principle tracks freshness (`created`, `lastVerified`, `reviewAfter`) and is bidirectionally synced with `rules/typescript/` via `sync-indexes.ts`. |
 | [`rules`](rules)                                 | Modular Markdown rules that translate canonical engineering principles into concrete, scope-targeted TypeScript and delivery standards for AI coding agents and engineers.                                                                                                                       |

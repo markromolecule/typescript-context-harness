@@ -34,6 +34,6 @@ Test key stability, disabled behavior, success, mapped errors, cancellation wher
 
 ## Governing Principles
 
-- [Dependency Inversion Principle](../../../principles/dependency-inversion.md) — Keep raw API and database access outside query hooks by injecting or importing typed data adapters.
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Focus each query hook on a single resource or use case without mirroring authoritative server state into local component state.
-- [Interface Segregation Principle](../../../principles/interface-segregation.md) — Narrow cached server payloads with `select` or focused return contracts when consumers only need a slice of the response.
+- [Dependency Inversion Principle](../../../principles/dependency-inversion.md): Keep raw API and database access outside query hooks by importing or injecting typed data adapters.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Focus each query hook on one resource without mirroring server state into local component state.
+- [Interface Segregation Principle](../../../principles/interface-segregation.md): Narrow cached server payloads with `select` when callers only need a slice of the response.

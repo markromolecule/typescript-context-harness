@@ -6,7 +6,7 @@ tags: [rules, global, workflow, context-engineering]
 
 # Global Rules (`rules/global/`)
 
-Language-agnostic behavioral and delivery rules that govern decision-making, naming, commits, and pull requests across every repository using this factory.
+Language-agnostic rules for decisions, naming, plain writing, commits, and pull requests across repositories using this factory.
 
 ## Rules
 
@@ -17,6 +17,7 @@ Language-agnostic behavioral and delivery rules that govern decision-making, nam
 | [`1-3-1-rule.md`](1-3-1-rule.md)                 | Compare one problem statement, three viable approaches, and one recommendation for material technical decisions.                                                            |
 | [`git-commit.md`](git-commit.md)                 | Create focused, reviewable Conventional Commits and Conventional Commit Pull Request titles while shipping repository changes safely without modifying unrelated user work. |
 | [`naming-conventions.md`](naming-conventions.md) | Apply predictable TypeScript, file, route, database, and test names while respecting framework conventions.                                                                 |
+| [`plain-writing.md`](plain-writing.md)           | Write plain, fact-based docs, UI copy, and code comments with zero em-dashes, AI filler, inflated words, or redundant prose.                                                |
 
 <!-- factory-index:end -->
 

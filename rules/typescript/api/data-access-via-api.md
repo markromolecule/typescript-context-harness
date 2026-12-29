@@ -29,6 +29,6 @@ Name operations for domain intent (`getUser`, `searchUsers`) and keep endpoint d
 
 ## Governing Principles
 
-- [Dependency Inversion Principle](../../../principles/dependency-inversion.md) — Isolate external HTTP transport behind domain-intent adapter functions and accept `fetch`, clock, or client dependencies for testable boundaries.
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Confine base URLs, authentication, timeouts, retries, and response decoding to the adapter while keeping business and caching policy above it.
-- [Interface Segregation Principle](../../../principles/interface-segregation.md) — Expose narrow, domain-intent operations (`getUser`, `searchUsers`) instead of leaking raw endpoint or transport surfaces to callers.
+- [Dependency Inversion Principle](../../../principles/dependency-inversion.md): Isolate HTTP transport behind domain-intent adapters and inject `fetch`, clock, or client dependencies for testing.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Keep base URLs, auth, timeouts, retries, and decoding in the adapter; keep business and caching policy above it.
+- [Interface Segregation Principle](../../../principles/interface-segregation.md): Expose narrow domain operations (`getUser`, `searchUsers`) instead of raw transport surfaces.

@@ -32,7 +32,7 @@ alwaysApply: false
 - Move focus inside on open, contain the tab sequence, support `Escape` when dismissal is safe, provide a visible close action, and restore focus logically on close.
 - Choose initial focus deliberately: first useful field for simple entry, heading for dense content, or least destructive action for hard-to-reverse confirmation.
 - Keep primary and secondary actions visible without obscuring fields. Use one visually dominant action.
-- On small screens, allow the dialog or sheet to use available height, keep the title/actions reachable, respect safe areas and the virtual keyboard, and scroll the content region rather than the page behind it.
+- On small screens, let the overlay use available height and keep titles and actions reachable. Respect safe areas and virtual keyboards, scrolling inner content rather than the background page.
 
 ## Data-entry behavior
 
@@ -45,10 +45,10 @@ alwaysApply: false
 
 ## Verification
 
-Test open and close focus, tab containment, `Escape`, outside interaction, unsaved dismissal, long content, virtual-keyboard layout, mutation failure, success focus, nested-overlay prevention, reduced motion, and screen-reader naming.
+Test focus on open and close, tab trapping, `Escape`, outside clicks, unsaved dismissal, and long content. Also verify keyboard layout, mutation failure, nested-overlay blocking, reduced motion, and accessible naming.
 
 ## Governing Principles
 
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Scope each modal dialog to one focused task without nesting overlays, moving long or multi-step flows to dedicated routes.
-- [Open/Closed Principle](../../../principles/open-closed.md) — Compose dialog, sheet, and popover containers with `children` and slot props rather than overloading a single overlay with variant boolean flags.
-- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md) — Prefer inline editing or immediate actions with undo over unnecessary confirmation dialogs and nested modal flows.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Scope each modal to one focused task without nesting overlays; move multi-step flows to routes.
+- [Open/Closed Principle](../../../principles/open-closed.md): Compose dialog, sheet, and popover containers with `children` and slot props instead of variant boolean flags.
+- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md): Prefer inline editing or immediate undo over confirmation dialogs and nested modals.

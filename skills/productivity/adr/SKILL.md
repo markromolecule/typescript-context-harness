@@ -30,7 +30,7 @@ Analyze a material architectural choice using the [1-3-1 Decision Framework](../
 ### 1. Check Existing Decisions & Evidence
 
 - Scan `docs/adr/` and `docs/context/CONTEXT-MAP.md` to check prior accepted decisions and determine the next sequential ID (`ADR-NNNN`).
-- Inspect the relevant codebase paths, [`principles/`](../../../principles/), and [`rules/typescript/`](../../../rules/typescript/)—separate verified facts from assumptions.
+- Inspect the relevant codebase paths, [`principles/`](../../../principles/), and [`rules/typescript/`](../../../rules/typescript/). Separate verified facts from assumptions.
 
 ### 2. Run the 1-3-1 Comparison
 
@@ -43,7 +43,7 @@ Analyze a material architectural choice using the [1-3-1 Decision Framework](../
 
 - Scaffold from [`templates/ADR.md`](../../../templates/ADR.md) (target ≤ 80 lines) with `status: proposed`.
 - Link `featureContext` back to `docs/context/<feature>-<date>/CONTEXT.md` when triggered from a feature context.
-- Present the 1-3-1 options and recommendation to the user and **wait for explicit approval** before marking `status: accepted` (or marking a replaced ADR `superseded` with a link to the new one).
+- Present the 1-3-1 options and recommendation to the user and **wait for explicit approval**. Only then mark `status: accepted` (or mark a replaced ADR `superseded` with a link to the new one).
 
 ### 4. Sync Accepted Decision Back to `context` (Anti-Bloat Handoff)
 

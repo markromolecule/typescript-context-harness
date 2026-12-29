@@ -15,6 +15,7 @@ workflows:
 rules:
   - "rules/global/1-3-1-rule.md"
   - "rules/global/naming-conventions.md"
+  - "rules/global/plain-writing.md"
 tags: ["product", "discovery", "context", "requirements", "adr"]
 ---
 
@@ -30,8 +31,8 @@ tags: ["product", "discovery", "context", "requirements", "adr"]
 
 ## Operating Rules
 
-- Ground claims in repository evidence (`path:line`) before asking the user—never ask questions the codebase already answers.
-- **Mandatory `grill-with-docs` default:** Always route newly scaffolded briefs through `grill-with-docs` with stop-and-wait Q&A turns; permit the fast path (`grill_status: user-opted-out`) **only** on explicit user opt-out with zero blocking unknowns or forks.
+- Ground claims in repository evidence (`path:line`) before asking the user. Never ask questions the codebase already answers.
+- **Mandatory `grill-with-docs` default:** Route new briefs through `grill-with-docs` with stop-and-wait Q&A turns. Permit `grill_status: user-opted-out` only on explicit user opt-out with zero blocking unknowns or forks.
 - **Hard stop-and-wait gates (`⏸`):** Never self-answer grill questions, auto-accept proposed ADRs, or advance to `status: ready` / `plan` without explicit user confirmation.
 - Keep context artifacts within token budgets (`CONTEXT-MAP.md` ≤ 60 lines, `CONTEXT.md` ≤ 120 lines) by linking ADRs and source paths rather than duplicating prose.
 - Consult specialist agents (`ui-ux-agent`, `db-agent`, `devops-agent`) lazily only when a feature touches their domain.

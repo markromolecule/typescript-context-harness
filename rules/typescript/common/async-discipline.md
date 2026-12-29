@@ -24,12 +24,12 @@ alwaysApply: true
 ## Concurrency pooling and database protection
 
 - When executing concurrent operations against rate-limited APIs, file systems, or databases, strictly prohibit unbounded `Promise.all` across large collections.
-- Use concurrency pool limiters (e.g., `p-limit` with a default concurrency of 10–25) or chunked iteration to prevent exhausting database connection pools and hitting network socket limits.
+- Limit concurrency with a pool limiter (e.g., `p-limit` at 10-25) or chunked iteration so batch work does not exhaust database pools or network sockets.
 
 ## Abort signals and cancellation
 
 - Accept and propagate `AbortSignal` across all asynchronous I/O functions, network requests, long polling, and database queries.
-- Propagate request cancellation through documented driver APIs where supported. Do not invent AbortSignal parameters or claim a database query stopped merely because the HTTP request ended; use supported timeouts and suppress stale results when cancellation is unavailable.
+- Propagate cancellation through documented driver APIs when supported. Never invent `AbortSignal` parameters or assume a DB query stopped when HTTP closed; set timeouts and discard stale results instead.
 - Check `signal.aborted` or listen to `signal.addEventListener("abort", ...)` before beginning expensive async work or between sequential batch iterations.
 - Respect timeout signals (`AbortSignal.timeout(ms)`) for external HTTP calls and downstream RPC operations.
 
@@ -45,5 +45,5 @@ Test promise rejection handling, AbortSignal cancellation behavior on client dis
 
 ## Governing Principles
 
-- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md) — Prefer clear, deterministic async flows (`Promise.all`, bounded concurrency pools, explicit cancellation) over hidden background work or convoluted orchestration.
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Keep external network I/O and heavy CPU work outside open database transactions so persistence boundaries stay short and focused.
+- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md): Use explicit async flows (`Promise.all`, bounded pools, cancellation) over hidden background work or complex coordination.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Keep network I/O and heavy CPU work outside open database transactions so persistence boundaries stay short.

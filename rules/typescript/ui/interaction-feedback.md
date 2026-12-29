@@ -26,5 +26,5 @@ Verify slow, offline, timeout, partial, retry, background-refresh, duplicate-act
 
 ## Governing Principles
 
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Keep loading, empty, success, and error feedback local to the initiating control or content while reserving global toasts for cross-page outcomes.
-- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md) — Provide direct, proportionate states (inline feedback, concise progress indicators, undo for reversible actions) without flashing loaders or heavy confirmation flows.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Keep loading, empty, success, and error feedback next to the control; reserve global toasts for cross-page outcomes.
+- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md): Use inline feedback, concise progress indicators, and undo for reversible actions instead of flashing loaders or extra confirmations.

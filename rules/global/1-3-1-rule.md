@@ -11,19 +11,17 @@ alwaysApply: false
 
 Use this framework only when a real decision remains. Do not force it onto routine edits, direct factual questions, or tasks whose approach is already specified.
 
-## 1 — Define
+## 1: Define
 
 - State the problem, evidence, constraints, and success condition in one compact section. Separate verified facts from assumptions.
 
-## 3 — Compare
+## 3: Compare
 
-Offer exactly three viable approaches. For each, state:
+Offer three materially different viable approaches. For each option, state how it works, its advantages, its costs or failure modes, and when to choose it.
 
-- State how it works, advantages, costs and failure modes, and when to choose it for each of the three viable approaches.
+Do not pad the list with an obviously weak choice.
 
-Make the options materially different. Do not pad the list with an obviously inferior choice.
-
-## 1 — Recommend
+## 1: Recommend
 
 - Choose one approach and justify it against current constraints, maintenance burden, reversibility, and complexity. Give concrete next steps and validation criteria.
 

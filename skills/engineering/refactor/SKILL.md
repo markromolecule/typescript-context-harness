@@ -11,7 +11,7 @@ Refactor TypeScript code to improve readability, scalability, and maintainabilit
 
 - **Primary Owner:** [`architect-agent`](../../../agents/architect-agent/AGENT.md).
 - **Manual:** `/refactor <file_or_module>`, `[REFACTOR]`, or requests to clean up, split, or modularize code.
-- **Proactive:** When a file mixes responsibilities (e.g., controller running SQL or business rules, UI component owning fetch/business logic, god-service) or grows past ~200 lines with multiple reasons to change.
+- **Proactive:** Use when a file mixes concerns (controller running SQL, UI component owning fetches, god-service) or grows past ~200 lines with multiple reasons to change.
 
 ## Procedure
 
@@ -36,7 +36,7 @@ For each smell in the target file, state **what rule/principle it violates** and
   - Extract input schemas to `<operation>.schema.ts` and response whitelisting to `<operation>.mapper.ts` (ISP).
   - Extract business policy, transactions, or auth decisions to `<operation>.service.ts` with injected dependencies (SRP, DIP).
   - Extract persistence queries to `<operation>.data.ts` with explicit column projections (SRP, ISP).
-  - **KISS check:** For a policy-free simple read, call `<operation>.data.ts` directly from the controller—do **not** add a pass-through service.
+  - **KISS check:** For a policy-free simple read, call `<operation>.data.ts` directly from the controller. Do not add a pass-through service.
 - **Frontend:**
   - Extract state, effects, and data fetching into focused hooks (`use<Feature>.ts`).
   - Split complex views into composed presentational components with narrow props (ISP, Composition).
@@ -50,7 +50,7 @@ For each smell in the target file, state **what rule/principle it violates** and
 
 ### 4. Extract & Sync Imports
 
-- Place extracted files using the host's module convention (operation-first `src/modules/<feature>/<operation>/` by default, or existing layer folders) with action-first names and role suffixes (`.schema.ts`, `.mapper.ts`, `.errors.ts`, `.service.ts`, `.data.ts`)—never generic `helpers.ts`, `handler.ts`, or `manager.ts`.
+- Place extracted files using the host's convention (`src/modules/<feature>/<operation>/` or existing layer folders) with action-first names and role suffixes (`.schema.ts`, `.mapper.ts`, `.errors.ts`, `.service.ts`, `.data.ts`). Never use generic `helpers.ts`, `handler.ts`, or `manager.ts`.
 - Enforce strict dependency direction:
   - **Backend:** `routes → controllers → services → data`
   - **Frontend:** `features/routes → hooks/services → adapters` and `composed components → UI primitives`
@@ -61,7 +61,7 @@ For each smell in the target file, state **what rule/principle it violates** and
 
 - Run `pnpm typecheck` (`tsc --noEmit`), formatting/lint checks (`pnpm format:check`), and all affected tests (`pnpm test`).
 - If coverage is missing for extracted boundaries, follow [api/testing.md](../../../rules/typescript/api/testing.md) or [testing-data-access-layer.md](../../../rules/typescript/database/testing-data-access-layer.md).
-- Fix any regression or revert cleanly—never weaken assertions.
+- Fix any regression or revert cleanly. Never weaken assertions.
 
 ## Quality Gates
 

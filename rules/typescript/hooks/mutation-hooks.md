@@ -26,18 +26,18 @@ alwaysApply: false
 
 When implementing optimistic mutations, follow the strict 3-stage lifecycle protocol:
 
-1. **`onMutate(variables)` — Snapshot and apply optimistic patch:**
-   - Cancel any outgoing refetches on the affected query keys to prevent overwriting optimistic state: `await queryClient.cancelQueries({ queryKey })`.
-   - Snapshot previous query cache data: `const previousData = queryClient.getQueryData(queryKey)`.
-   - Apply an immutable optimistic update to the cache: `queryClient.setQueryData(queryKey, (old) => patch(old, variables))`.
+1. **`onMutate(variables)`: Snapshot and apply optimistic patch:**
+   - Cancel outgoing refetches on affected query keys to avoid overwriting optimistic state: `await queryClient.cancelQueries({ queryKey })`.
+   - Snapshot previous cache data: `const previousData = queryClient.getQueryData(queryKey)`.
+   - Apply an immutable optimistic update: `queryClient.setQueryData(queryKey, (old) => patch(old, variables))`.
    - Return the snapshot context: `return { previousData }`.
 
-2. **`onError(err, variables, context)` — Deterministic rollback:**
-   - Immediately revert the cache to the previous snapshot: `if (context?.previousData) queryClient.setQueryData(queryKey, context.previousData)`.
-   - Trigger localized error notification or user feedback.
+2. **`onError(err, variables, context)`: Deterministic rollback:**
+   - Revert the cache to the snapshot: `if (context?.previousData) queryClient.setQueryData(queryKey, context.previousData)`.
+   - Trigger localized error feedback.
 
-3. **`onSettled(data, error, variables, context)` — Narrow invalidation:**
-   - Invalidate _only the narrowest_ affected query keys to synchronize with the authoritative server state: `queryClient.invalidateQueries({ queryKey })`.
+3. **`onSettled(data, error, variables, context)`: Narrow invalidation:**
+   - Invalidate only the narrowest affected query keys to sync with server state: `queryClient.invalidateQueries({ queryKey })`.
 
 ## Direct cache updates vs. invalidation
 
@@ -55,5 +55,5 @@ Test mutation success, expected error handling, snapshot rollback on server fail
 
 ## Governing Principles
 
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Restrict mutation hooks to cache coordination, optimistic snapshots, rollbacks, and lifecycle callbacks while keeping navigation in caller components and transport in adapters.
-- [Dependency Inversion Principle](../../../principles/dependency-inversion.md) — Delegate raw network calls to typed data adapters rather than embedding concrete transport clients directly inside hooks.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Restrict mutation hooks to cache updates, rollbacks, and lifecycle callbacks; keep navigation in callers and transport in adapters.
+- [Dependency Inversion Principle](../../../principles/dependency-inversion.md): Delegate raw network calls to typed data adapters instead of embedding transport clients inside hooks.

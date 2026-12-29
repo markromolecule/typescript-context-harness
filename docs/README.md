@@ -12,12 +12,12 @@ Guides, architecture decisions, feature discovery briefs, and phased execution p
 
 <!-- factory-index:start -->
 
-| Entry                | Summary                                                                                                                                                                                                                       |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`adr`](adr)         | Compact, user-approved 1-3-1 records capturing material, hard-to-reverse architectural choices for the TypeScript Context Factory. Every ADR follows `templates/ADR.md` (≤ 80 lines) and is created via `adr`.                |
-| [`context`](context) | Token-efficient feature discovery briefs (`CONTEXT.md`, ≤ 120 lines) produced by `context` and `grill-with-docs` before planning begins.                                                                                      |
-| [`guide`](guide)     | Step-by-step onboarding and operational guides for mounting `typescript-context-factory` as a top-level Git submodule in your TypeScript repository, syncing skills to your AI tools, and running the full delivery workflow. |
-| [`tasks`](tasks)     | Sequential, phased implementation plans (`TASK.md` + `01-*.md` … `0N-*.md`) scaffolded by `plan` from `ready` context briefs and executed autonomously via `execute`.                                                         |
+| Entry                | Summary                                                                                                                                                                                                        |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`adr`](adr)         | Compact, user-approved 1-3-1 records capturing material, hard-to-reverse architectural choices for the TypeScript Context Factory. Every ADR follows `templates/ADR.md` (≤ 80 lines) and is created via `adr`. |
+| [`context`](context) | Token-efficient feature discovery briefs (`CONTEXT.md`, ≤ 120 lines) produced by `context` and `grill-with-docs` before planning begins.                                                                       |
+| [`guide`](guide)     | Guides for mounting `typescript-context-factory` as a Git submodule, syncing skills to AI tools, and running the delivery workflow.                                                                            |
+| [`tasks`](tasks)     | Sequential, phased implementation plans (`TASK.md` + `01-*.md` … `0N-*.md`) scaffolded by `plan` from `ready` context briefs and executed autonomously via `execute`.                                          |
 
 <!-- factory-index:end -->
 

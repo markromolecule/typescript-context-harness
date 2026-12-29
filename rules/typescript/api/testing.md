@@ -41,6 +41,6 @@ Keep test mechanics such as migrations, fixtures, network interception, and retr
 
 ## Governing Principles
 
-- [Liskov Substitution Principle](../../../principles/liskov-substitution.md) — Ensure fake dependencies used in service unit tests match the validation, authorization, and error semantics of real adapters.
-- [Dependency Inversion Principle](../../../principles/dependency-inversion.md) — Leverage injected dependencies so services can be unit-tested in isolation without real persistence or transport layers.
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Assign clear test ownership per architectural boundary (controller, service, data, route) and do not require tests for absent layers.
+- [Liskov Substitution Principle](../../../principles/liskov-substitution.md): Make fake dependencies in service tests match the validation, auth, and error behavior of real adapters.
+- [Dependency Inversion Principle](../../../principles/dependency-inversion.md): Use injected dependencies so services can be unit-tested in isolation without live persistence or transport.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Assign clear test ownership per boundary (controller, service, data, route) without testing absent layers.

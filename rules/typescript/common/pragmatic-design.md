@@ -18,7 +18,7 @@ alwaysApply: true
 
 ## Present-need scope and minimal implementation
 
-- Implement only what active requirements or accepted contracts demand (YAGNI). Ban speculative generic repositories, pass-through wrappers, and strategy hierarchies built for hypothetical variants; introduce an abstraction only when a second concrete implementation or documented contract warrants it.
+- Implement only what active requirements or accepted contracts demand (YAGNI). Ban speculative generic repositories and pass-through wrappers. Add an abstraction only when a second real variant or contract needs it.
 - Favor straight-line code, standard library APIs, and declarative schemas over custom pipelines, reflective metaprogramming, or premature micro-frameworks (KISS).
 
 ## Composition and behavioral delegation
@@ -85,7 +85,7 @@ export const toEmailResponse = (dto: {
 
 ## Governing Principles
 
-- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md) — Choose the clearest, most direct implementation for present requirements over custom pipelines or premature indirection.
-- [Composition over Inheritance](../../../principles/composition-over-inheritance.md) — Assemble focused collaborator functions and objects when real variation exists rather than deep class hierarchies.
-- [Law of Demeter and Tell, Don't Ask](../../../principles/law-of-demeter-tell-dont-ask.md) — Command domain state owners directly while permitting nested reads on passive DTOs, schema validators, mappers, and fluent pipelines.
-- [Open/Closed Principle](../../../principles/open-closed.md) — Introduce polymorphic strategies only when actual variants or accepted contracts require extension.
+- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md): Pick the clearest direct implementation for current requirements over custom pipelines or early indirection.
+- [Composition over Inheritance](../../../principles/composition-over-inheritance.md): Combine small collaborator functions and objects when real variation exists instead of deep class hierarchies.
+- [Law of Demeter and Tell, Don't Ask](../../../principles/law-of-demeter-tell-dont-ask.md): Tell domain state owners what to do; allow nested reads on passive DTOs, parsers, mappers, and fluent pipelines.
+- [Open/Closed Principle](../../../principles/open-closed.md): Add polymorphic strategies only when real variants or accepted contracts require extension.

@@ -17,7 +17,7 @@ import { pathExists } from "./lib/utils/fs.ts";
 import { getStringField } from "./lib/utils/records.ts";
 
 const HELP_TEXT = [
-  "check-gates.ts — Deterministic pre-plan, pre-execute, and pre-ship workflow gate checks",
+  "check-gates.ts - Deterministic pre-plan, pre-execute, and pre-ship workflow gate checks",
   "",
   "Usage:",
   "  node scripts/check-gates.ts --gate <pre-plan|pre-execute|pre-ship> [options]",

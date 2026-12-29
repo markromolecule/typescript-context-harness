@@ -5,7 +5,7 @@ import { validateContextRepository } from "./lib/loaders/context-loader.ts";
 import { resolveFactoryRoot } from "./lib/utils/paths.ts";
 
 const HELP_TEXT = [
-  "validate.ts — Validate schemas, frontmatter, skills, agents, evals, and cross-references",
+  "validate.ts - Validate schemas, frontmatter, skills, agents, evals, and cross-references",
   "",
   "Usage:",
   "  node scripts/validate.ts [--strict] [--json]",

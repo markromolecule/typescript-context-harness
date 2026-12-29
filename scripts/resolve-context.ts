@@ -9,7 +9,7 @@ import {
 import { resolveFactoryRoot } from "./lib/utils/paths.ts";
 
 const HELP_TEXT = [
-  "resolve-context.ts — Deterministically resolve minimal rules, principles, and specialists for touched files or target layers",
+  "resolve-context.ts - Deterministically resolve minimal rules, principles, and specialists for touched files or target layers",
   "",
   "Usage:",
   "  node scripts/resolve-context.ts [--files <csv>] [--layers <csv>] [--diff <base>] [--no-always] [--all-principles] [--json]",

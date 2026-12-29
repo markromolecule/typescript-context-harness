@@ -49,6 +49,6 @@ alwaysApply: true
 
 ## Governing Principles
 
-- [Open/Closed Principle](../../../principles/open-closed.md) — Model closed domain states with discriminated unions and `assertNever` exhaustiveness checks so new variants safely enforce updates at compile time.
-- [Liskov Substitution Principle](../../../principles/liskov-substitution.md) — Preserve behavioral and type-contract soundness by prohibiting `any`, unsafe `as Type` casts, and silent type suppressions.
-- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md) — Keep generics focused on real uniform type relationships and ban speculative, deeply recursive type acrobatics.
+- [Open/Closed Principle](../../../principles/open-closed.md): Model closed domain states with discriminated unions and `assertNever` checks so new variants trigger compile errors.
+- [Liskov Substitution Principle](../../../principles/liskov-substitution.md): Preserve type-contract soundness by banning `any`, unsafe `as Type` casts, and silent type suppressions.
+- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md): Limit generics to real uniform type relationships and avoid speculative recursive type gymnastics.

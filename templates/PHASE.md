@@ -25,15 +25,15 @@ tags: [task, phase]
 ## Scope & Files
 
 - **In Scope:**
-  - `{{file_path}}` — {{responsibility}}
+  - `{{file_path}}`: {{responsibility}}
 - **Out of Scope:**
   - {{explicit_boundary}}
 - **Applicable Rules & Principles:** {{links_to_rules_and_principles}}
 
 ## Tasks
 
-- [ ] {{task_id_1}} — {{concrete_change}}
-- [ ] {{task_id_2}} — {{concrete_change}}
+- [ ] {{task_id_1}}: {{concrete_change}}
+- [ ] {{task_id_2}}: {{concrete_change}}
 
 ## Verification
 

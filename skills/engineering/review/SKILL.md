@@ -1,13 +1,13 @@
 ---
 name: review
-description: Perform a holistic diff review for bugs, TypeScript rules, architectural principles, modularity, scalability, and UI DESIGN.md compliance, auto-fixing violations and re-verifying before shipping (/review, [REVIEW]).
+description: Perform a full diff review for bugs, TypeScript rules, architectural principles, modularity, scalability, and UI DESIGN.md compliance, auto-fixing violations and re-verifying before shipping (/review, [REVIEW]).
 compatibility: Requires rules/typescript/common/pragmatic-design.md and skills/engineering/refactor/SKILL.md
 tags: [review, quality, typescript, principles, architecture]
 ---
 
-# Holistic Rule & Principle Code Review
+# Full Rule & Principle Code Review
 
-Audit the branch diff for bugs, security gaps, `rules/typescript/` compliance, `principles/` alignment, modularity/scalability, and UI craft—auto-remediating issues and re-verifying before shipping.
+Audit the branch diff for bugs, security gaps, `rules/typescript/`, `principles/`, modularity, and UI craft. Auto-fix violations and re-verify before shipping.
 
 ## Agent Role Ownership
 
@@ -28,7 +28,7 @@ Evaluate the diff across five lenses:
 1. **Correctness & Security:** Logic bugs, edge cases, error/async discipline, boundary runtime validation, auth/tenant isolation, no leaked internals or secrets.
 2. **TypeScript Rules & Principles:** Strict type safety (no `any` or unsafe casts), dependency direction (`routes → controllers → services → data`, `apps/* → packages/*`), [SRP](../../../principles/single-responsibility.md), [DIP](../../../principles/dependency-inversion.md), [ISP](../../../principles/interface-segregation.md), [KISS](../../../principles/kiss.md).
 3. **Modularity & Maintainability:** No mixed-responsibility files, circular imports, N+1 queries, dead code, or speculative abstractions.
-4. **Test Integrity (Anti-Sugarcoating):** Audit new/changed tests against [`adversarial-testing.md`](../test/references/adversarial-testing.md)—flag mock-echo assertions, copy-paste expected-value math, boundary-bypassing mocks, weak assertions, or missing negative/failure coverage, and rewrite tautological tests via [`test`](../test/SKILL.md).
+4. **Test Integrity (Anti-Sugarcoating):** Audit changed tests against [`adversarial-testing.md`](../test/references/adversarial-testing.md). Flag mock-echo assertions, copy-paste expected math, boundary-bypassing mocks, weak assertions, or missing negative cases, and rewrite them via [`test`](../test/SKILL.md).
 5. **UI Craft (If UI Touched):** Verify strict adherence to repo-root `DESIGN.md` tokens, anti-slop rules, and accessible interactive states.
 
 ### 3. Auto-Fix Violations & Re-Verify (≤ 3 Attempts)
@@ -39,11 +39,11 @@ Evaluate the diff across five lenses:
 
 ### 4. Report Concise Review Verdict
 
-Summarize any findings and fixes in a compact `Severity | File:Line | Rule/Principle | Fix / Status` table, then proceed to the Pre-PR Review Gate (`⏸` default in [`execute`](../../productivity/execute/SKILL.md)) or directly to [`ship`](../../productivity/ship/SKILL.md) when full auto-ship was explicitly authorized.
+Summarize findings and fixes in a compact `Severity | File:Line | Rule/Principle | Fix / Status` table. Proceed to the Pre-PR Review Gate (`⏸` default in [`execute`](../../productivity/execute/SKILL.md)) or [`ship`](../../productivity/ship/SKILL.md) if full auto-ship was approved.
 
 ## Quality Gates
 
 - Zero unresolved bugs, security issues, or `rules/typescript/` / `principles/` violations remain in the diff.
 - Any review-driven refactor preserves public contracts and passes all affected tests, typecheck, and formatting checks.
 - UI changes comply with repo-root `DESIGN.md` (when applicable).
-- **No-Echo discipline:** Output only the compact `Severity | File:Line | Rule/Principle | Fix / Status` verdict table—never restate rule prose.
+- **No-Echo discipline:** Output only the compact `Severity | File:Line | Rule/Principle | Fix / Status` verdict table without restating rule prose.

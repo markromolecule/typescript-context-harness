@@ -16,7 +16,7 @@ alwaysApply: false
 
 # Prisma and Kysely Schema
 
-- Use Prisma as the single source of truth for schema ownership, migrations, and seeders; generate both Prisma Client (standard CRUD per `prisma-orm.md`) and `prisma-kysely` `DB` types (complex SQL per `kysely-queries.md`).
+- Use Prisma as the single source for schema, migrations, and seeders. Generate both Prisma Client (`prisma-orm.md`) and `prisma-kysely` `DB` types (`kysely-queries.md`).
 - Keep the `prisma-kysely` generator output inside the database package and never hand-edit generated types.
 - Configure connection URLs through `prisma.config.ts` for Prisma 7+; keep secrets out of source control.
 - Prefer additive, backward-compatible migrations. Split destructive changes into expand/migrate/contract phases.
@@ -29,5 +29,5 @@ After a schema change, run generation, typecheck all consumers, exercise the mig
 
 ## Governing Principles
 
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Keep schema definition and migration ownership in Prisma while isolating generated Prisma Client and `prisma-kysely` runtime types inside the database package.
-- [Open/Closed Principle](../../../principles/open-closed.md) — Favor additive, backward-compatible expand/migrate/contract migrations that evolve schemas safely without breaking running consumers.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Keep schema and migration ownership in Prisma while isolating generated Prisma Client and `prisma-kysely` types inside `packages/db`.
+- [Open/Closed Principle](../../../principles/open-closed.md): Prefer additive expand/migrate/contract migrations that evolve schemas without breaking running consumers.

@@ -1,6 +1,6 @@
 # Git Submodule Setup Guide
 
-Add `typescript-context-factory` as a **Git submodule at the top of your TypeScript repository** so your whole team and every AI coding agent share the exact same versioned principles, rules, agents, skills, and templates.
+Add `typescript-context-factory` as a **Git submodule** at your repo root so your team and AI agents share the same versioned rules, skills, and templates.
 
 > **Navigation:** [Guides Hub (`README.md`)](./README.md) · [Workflow Guide](./workflow-guide.md) · [Architecture & Relationships](./architecture-and-relationships.md) · [Maintenance](./maintenance.md)
 
@@ -28,7 +28,7 @@ git add .gitmodules .context-factory
 git commit -m "chore: add typescript-context-factory submodule"
 ```
 
-> **Custom mount paths work too:** `.context-factory/` is the recommended default so it stays out of your app's `src/` tree, but [`scripts/lib/utils/paths.ts`](../../scripts/lib/utils/paths.ts) resolves the factory root automatically if you mount it under another top-level folder name.
+> **Custom mount paths work too:** `.context-factory/` keeps the submodule outside `src/`, and [`scripts/lib/utils/paths.ts`](../../scripts/lib/utils/paths.ts) resolves custom top-level folder names automatically.
 
 ---
 
@@ -42,7 +42,7 @@ pnpm --dir .context-factory install --frozen-lockfile
 
 ---
 
-## 3. Bootstrap Your Host Repo (One Command — Recommended)
+## 3. Bootstrap Your Host Repo (One Command, Recommended)
 
 From your **host repository root**, run [`scripts/bootstrap-host.ts`](../../scripts/bootstrap-host.ts) (or let your AI agent run it once). It syncs all 10 skills with portable links, cleans stale managed copies, and safely wires a marked `AGENTS.md` block + `@AGENTS.md` `CLAUDE.md` pointer without overwriting custom host instructions:
 
@@ -56,7 +56,7 @@ node .context-factory/scripts/bootstrap-host.ts --targets codex,claude
 
 To sync **only** skills (without touching `AGENTS.md`/`CLAUDE.md`), use [`scripts/sync-skills.ts`](../../scripts/sync-skills.ts):
 
-### Option A — Project-Scoped Sync (Recommended for Teams)
+### Option A: Project-Scoped Sync (Recommended for Teams)
 
 Run from your **host repository root**:
 
@@ -79,7 +79,7 @@ node .context-factory/scripts/sync-skills.ts --targets all
 | `antigravity` | `.agents/skills/`      | `~/.gemini/antigravity/skills/` |
 | `gemini`      | `.gemini/skills/`      | `~/.gemini/skills/`             |
 
-### Option B — Global Sync (One-Time Across All Repos)
+### Option B: Global Sync (One-Time Across All Repos)
 
 Run once from a local clone or submodule:
 
@@ -104,7 +104,7 @@ node .context-factory/scripts/sync-skills.ts --global --targets all
 
 ### Add a Lean Intent-Gating `AGENTS.md` + Thin `CLAUDE.md` Pointer
 
-Keep canonical instructions in your host repo's root `AGENTS.md` and import it from `CLAUDE.md` (`@AGENTS.md`) so agents never drift, never duplicate `rules/` prose, and strictly separate Q&A/alignment from `/context`-gated implementation:
+Keep instructions in root `AGENTS.md` and import them from `CLAUDE.md` (`@AGENTS.md`). This avoids rule drift and separates Q&A from `/context`-gated edits:
 
 **Host `AGENTS.md`:**
 

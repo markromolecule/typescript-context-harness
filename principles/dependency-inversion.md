@@ -30,8 +30,8 @@ appliesTo:
   - rules/typescript/ui/testing-ui.md
 supersedes: []
 sources:
-  - "Robert C. Martin — The Dependency Inversion Principle, C++ Report (1996)"
-  - "Robert C. Martin — Clean Architecture (2017), Ch. 11: DIP"
+  - "Robert C. Martin - The Dependency Inversion Principle, C++ Report (1996)"
+  - "Robert C. Martin - Clean Architecture (2017), Ch. 11: DIP"
 tags: [solid, dip, dependency-inversion, architecture, principles]
 ---
 
@@ -66,7 +66,7 @@ graph TD
 
 ## Invariants & Rules in TypeScript
 
-1. **High-Level Domain Ownership:** Core business services (`OrderService`, `PaymentService`) must import and depend on domain interfaces or ports, never on concrete ORM clients (e.g., Prisma, Kysely), SDK instances, or third-party APIs directly.
+1. **High-Level Domain Ownership:** Core business services (`OrderService`, `PaymentService`) depend on domain interfaces or ports. Never import concrete ORM clients, SDK instances, or third-party APIs directly.
 2. **Constructor Parameter Injection:** Concrete implementations must be passed into classes or factory functions via constructor parameters or parameter objects:
 
    ```typescript
@@ -78,8 +78,8 @@ graph TD
    }
    ```
 
-3. **Frontend Context as Inversion Mechanism:** In React, avoid hardcoding singleton API clients inside UI components; inject dependencies via React Context providers, custom hooks, or props to facilitate isolated storybook rendering and unit testing.
-4. **Pragmatic Persistence Boundaries:** Port and adapter abstractions are required when crossing real architectural boundaries (e.g. payment SDKs, multi-backend persistence, or isolated domain testing). For direct policy-free reads where no domain rules or runtime variations exist, simple direct data access functions are accepted without creating artificial port contracts.
+3. **Frontend Context as Inversion Mechanism:** Avoid hardcoding singleton API clients inside React components. Inject dependencies via Context providers, custom hooks, or props to simplify isolated rendering and unit tests.
+4. **Pragmatic Persistence Boundaries:** Use port and adapter abstractions at real boundaries (payment SDKs, multi-backend storage, isolated domain tests). For simple policy-free reads with no variation, direct data access functions are fine without extra port wrappers.
 
 ## Cross-References
 

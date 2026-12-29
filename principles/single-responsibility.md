@@ -39,8 +39,8 @@ appliesTo:
   - rules/typescript/ui/testing-ui.md
 supersedes: []
 sources:
-  - "Robert C. Martin — Clean Architecture (2017), Ch. 7: SRP"
-  - "David L. Parnas — On the Criteria To Be Used in Decomposing Systems into Modules, CACM (1972)"
+  - "Robert C. Martin - Clean Architecture (2017), Ch. 7: SRP"
+  - "David L. Parnas - On the Criteria To Be Used in Decomposing Systems into Modules, CACM (1972)"
 tags: [solid, srp, single-responsibility, architecture, principles]
 ---
 
@@ -54,7 +54,7 @@ In modern software engineering (as formulated by Robert C. Martin), a "reason to
 
 > _"A module should be responsible to one, and only one, actor."_
 
-When a single unit conflates multiple reasons to change—such as combining database query execution, business calculation, and HTTP response formatting—changes requested by one stakeholder (e.g. database schema change) risk inadvertently breaking features governed by another (e.g. billing calculations).
+When one module mixes SQL queries, billing math, and HTTP formatting, a schema change can break billing features owned by a different stakeholder.
 
 ## Architectural Boundaries & Responsibility Separation
 
@@ -73,7 +73,7 @@ In full-stack TypeScript systems, responsibility boundaries must be partitioned 
 1. **One Actor per Module:** A file must not serve distinct business actors (e.g., accounting reporting logic and user authentication logic in the same class).
 2. **Layer Isolation:** UI components must never perform direct database operations or heavy domain algorithms. Custom hooks or services must isolate state and effects.
 3. **Cohesion over Size:** SRP is not merely about line count; high cohesion means all internal methods and fields collaborate toward a single unified purpose.
-4. **Refactoring Trigger:** If modifying feature X requires editing a file that is also touched when modifying unrelated feature Y, that file violates SRP and must be decomposed using [`refactor`](../skills/engineering/refactor/SKILL.md).
+4. **Refactoring Trigger:** Split a file using [`refactor`](../skills/engineering/refactor/SKILL.md) if changing feature X forces edits to a file shared with unrelated feature Y.
 5. **Cohesion over Artificial File Splits:** SRP mandates responsibility separation by actor and business capability, not arbitrary one-file-per-function fragmentation. For policy-free simple operations, cohesive functions may reside within the same operation module without creating empty pass-through classes or dedicated hooks for trivial local state.
 
 ## Cross-References

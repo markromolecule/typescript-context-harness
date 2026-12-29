@@ -9,7 +9,7 @@ Use this while writing or auditing `docs/context/<feature>-<date>/CONTEXT.md` (s
 - Primary journey plus applicable edge, failure, abuse, concurrency, and lifecycle scenarios with expected outcome and recovery.
 - Explicit scope and non-goals (with brief exclusion rationale when it protects downstream planning).
 - Evidence inventory: `path:line` or URL, verification state (`verified`, `assumption`, `unknown`, or `conflict`), and 1-line consequence. Mark proposed files as new rather than inspected.
-- Linked ADRs (`docs/adr/ADR-NNNN-*.md`) as 1-line rows—never duplicate full 1-3-1 analysis.
+- Linked ADRs (`docs/adr/ADR-NNNN-*.md`) as 1-line rows without duplicating 1-3-1 analysis.
 - Open unknowns/blockers: question, owner, whether it blocks `ready`, and resolution.
 
 ## Token-Efficiency Checks

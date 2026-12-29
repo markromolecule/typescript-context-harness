@@ -69,6 +69,6 @@ Test cursor pagination forward and backward traversals, limit boundary capping (
 
 ## Governing Principles
 
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Keep standard CRUD in Prisma (`prisma-orm.md`), route complex SQL and high-volume queries to Kysely (`kysely-queries.md`), and decouple list queries from facet or total count aggregations.
-- [Interface Segregation Principle](../../../principles/interface-segregation.md) — Project only required columns (`select`) at public boundaries instead of using `selectAll()` or unbounded `include` trees.
-- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md) — Prefer direct `limit + 1` cursor seeks and ESR-aligned indexes over complex offset scans or full-table `COUNT(*)` queries.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Keep standard CRUD in Prisma, route complex SQL to Kysely, and separate list queries from facet counts.
+- [Interface Segregation Principle](../../../principles/interface-segregation.md): Project only required columns (`select`) at public boundaries instead of `selectAll()` or unbounded `include` trees.
+- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md): Prefer `limit + 1` cursor seeks and ESR indexes over offset scans or full-table `COUNT(*)` queries.

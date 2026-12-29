@@ -45,6 +45,6 @@ Test request validation, authorization, success mapping, expected domain errors,
 
 ## Governing Principles
 
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Keep routes and controllers strictly focused on HTTP transport, boundary validation, auth gates, and response mapping while delegating business policy to services and persistence to data functions.
-- [Open/Closed Principle](../../../principles/open-closed.md) — Extend route behavior through composable middleware rather than modifying core handler logic.
-- [Dependency Inversion Principle](../../../principles/dependency-inversion.md) — Keep policy-bearing operations behind service abstractions while allowing direct controller-to-data reads only for policy-free queries.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Keep routes and controllers on HTTP transport, validation, auth, and response mapping. Delegate policy to services and persistence to data functions.
+- [Open/Closed Principle](../../../principles/open-closed.md): Extend route behavior through composable middleware instead of editing core handler logic.
+- [Dependency Inversion Principle](../../../principles/dependency-inversion.md): Put policy-bearing operations behind service abstractions. Allow direct controller-to-data reads only for policy-free queries.

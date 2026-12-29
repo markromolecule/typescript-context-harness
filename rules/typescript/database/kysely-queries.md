@@ -26,8 +26,8 @@ alwaysApply: false
 
 ## When to Use Kysely
 
-- Use **Kysely** for complex multi-table joins, composable dynamic filters, CTEs/window functions, aggregations and facet counts, high-volume cursor/keyset pagination, and bulk mutations where SQL control matters.
-- Stay on [`prisma-orm.md`](./prisma-orm.md) for straightforward single-entity CRUD, unique lookups, and routine domain writes—do not reach for Kysely boilerplate when Prisma is simpler and already optimal.
+- Use **Kysely** for multi-table joins, dynamic filters, CTEs, window functions, facet aggregations, high-volume keyset pagination, and bulk writes.
+- Stay on [`prisma-orm.md`](./prisma-orm.md) for single-entity CRUD, unique lookups, and routine writes. Skip Kysely boilerplate when Prisma is simpler.
 
 ## Type Safety & Query Construction
 
@@ -39,12 +39,12 @@ alwaysApply: false
 ## Pagination, Indexing & Transactions
 
 - Follow [`query-optimization-and-pagination.md`](./query-optimization-and-pagination.md) for `limit + 1` cursor/keyset pagination, bounded limits, ESR composite indexes, and decoupled facet counts.
-- Keep atomic complex/bulk writes inside a single `db.transaction().execute(...)` handle—never split one atomic invariant across separate Kysely and Prisma connections.
+- Keep atomic complex or bulk writes inside one `db.transaction().execute(...)` handle. Never split one atomic invariant across Kysely and Prisma connections.
 - Inspect `EXPLAIN ANALYZE` on multi-join, reporting, and paginated queries to confirm index seeks over sequential scans.
 
 ## Governing Principles
 
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Scope Kysely to complex SQL, reporting, and bulk query workloads while leaving standard CRUD to Prisma ORM.
-- [Interface Segregation Principle](../../../principles/interface-segregation.md) — Project explicit columns via `select([...])` and prohibit `selectAll()` so callers never couple to unrelated columns.
-- [Dependency Inversion Principle](../../../principles/dependency-inversion.md) — Accept `Kysely<DB>` or `Transaction<DB>` handles explicitly instead of hidden globals.
-- [Law of Demeter and Tell, Don't Ask](../../../principles/law-of-demeter-tell-dont-ask.md) — Use Kysely's fluent query-builder pipelines (documented fluent-pipeline exception) while returning domain-oriented shapes instead of raw query internals.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Use Kysely for complex SQL, reporting, and bulk writes while keeping standard CRUD in Prisma.
+- [Interface Segregation Principle](../../../principles/interface-segregation.md): Select explicit columns with `select([...])` and ban `selectAll()` so callers never couple to unused fields.
+- [Dependency Inversion Principle](../../../principles/dependency-inversion.md): Accept `Kysely<DB>` or `Transaction<DB>` handles explicitly instead of hidden globals.
+- [Law of Demeter and Tell, Don't Ask](../../../principles/law-of-demeter-tell-dont-ask.md): Use Kysely fluent query chains (fluent-pipeline exception) while returning domain shapes instead of raw internals.

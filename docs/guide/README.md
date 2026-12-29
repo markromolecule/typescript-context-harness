@@ -6,7 +6,7 @@ tags: [docs, guide, submodule, onboarding]
 
 # Developer Guides (`docs/guide/`)
 
-Step-by-step onboarding and operational guides for mounting `typescript-context-factory` as a top-level Git submodule in your TypeScript repository, syncing skills to your AI tools, and running the full delivery workflow.
+Guides for mounting `typescript-context-factory` as a Git submodule, syncing skills to AI tools, and running the delivery workflow.
 
 ## 60-Second Submodule Quickstart
 
@@ -27,6 +27,7 @@ Then start your next feature in your AI client by running `/context`.
 
 | Entry                                                                    | Summary                                |
 | ------------------------------------------------------------------------ | -------------------------------------- |
+| [`UNSLOP-MAP.md`](UNSLOP-MAP.md)                                         | Unslop Audit Map                       |
 | [`architecture-and-relationships.md`](architecture-and-relationships.md) | Architecture & Component Relationships |
 | [`maintenance.md`](maintenance.md)                                       | Maintenance & Contributing Guide       |
 | [`submodule-setup.md`](submodule-setup.md)                               | Git Submodule Setup Guide              |

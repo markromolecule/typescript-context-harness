@@ -159,6 +159,23 @@ test("renderIndexTable strips embedded relative Markdown links and escapes pipes
     assert.match(tsTable, /Real module summary\./);
     assert.doesNotMatch(tsTable, /src\/\*\*/);
 
+    await writeFile(
+      path.join(rootDir, "scripts/cli-tool.ts"),
+      'const HELP = "cli-tool.ts - Run local checks cleanly";\nexport { HELP };\n',
+      "utf8",
+    );
+    await writeFile(
+      path.join(rootDir, "scripts/legacy-tool.ts"),
+      'const HELP = "legacy-tool.ts — Legacy separator support";\nexport { HELP };\n',
+      "utf8",
+    );
+    const cliTable = await renderIndexTable(rootDir, "scripts/README.md", [
+      "scripts/cli-tool.ts",
+      "scripts/legacy-tool.ts",
+    ]);
+    assert.match(cliTable, /Run local checks cleanly/);
+    assert.match(cliTable, /Legacy separator support/);
+
     await mkdir(path.join(rootDir, ".github"), { recursive: true });
     await writeFile(
       path.join(rootDir, ".github/AUTOMATION.md"),

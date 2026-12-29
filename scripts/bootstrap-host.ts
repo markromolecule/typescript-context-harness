@@ -6,7 +6,7 @@ import { ALL_TARGET_IDS, parseTargetList } from "./lib/targets.ts";
 import { resolveFactoryRoot } from "./lib/utils/paths.ts";
 
 const HELP_TEXT = [
-  "bootstrap-host.ts — One-step host repository setup: sync skills and wire lean AGENTS.md / CLAUDE.md pointers",
+  "bootstrap-host.ts - One-step host repository setup: sync skills and wire lean AGENTS.md / CLAUDE.md pointers",
   "",
   "Usage:",
   "  node .context-factory/scripts/bootstrap-host.ts [--targets <list>] [--dry-run]",

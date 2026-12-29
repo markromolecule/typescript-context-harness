@@ -90,10 +90,10 @@ Within `hooks/` directories (both in `src/features/<feature>/hooks/` and `src/ho
 - Avoid pinning architecture rules to exact library versions. Follow the repository lockfile and migration plan. Verify route loading, server/client boundaries, and production builds after structural changes.
 - Each feature slice must export only through its `index.ts`; no deep imports from outside the feature are permitted.
 - Do not impose one framework's folder conventions (e.g. `app/`, `pages/`) on a project using a different framework.
-- **Monorepo / Turborepo workspaces:** `src/` and `app/` apply per workspace app or package root (e.g., `apps/web/src/`, `packages/ui/src/`). Follow [`monorepo-turborepo.md`](./monorepo-turborepo.md) for shared `packages/*` tiers, `"exports"` boundaries, and `turbo.json` hygiene—never import across sibling `apps/*` or import server/database packages (`packages/db`) into UI packages.
+- **Monorepo / Turborepo workspaces:** `src/` and `app/` apply per workspace root (`apps/web/src/`, `packages/ui/src/`). Follow [`monorepo-turborepo.md`](./monorepo-turborepo.md) for `packages/*` tiers and `"exports"`. Never import sibling `apps/*` or import `packages/db` into UI packages.
 
 ## Governing Principles
 
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Partition vertical feature slices and hooks by domain ownership and lifecycle responsibility (query, mutation, interaction, shared utility).
-- [Law of Demeter and Tell, Don't Ask](../../../principles/law-of-demeter-tell-dont-ask.md) — Enforce each feature slice's `index.ts` export barrier so external consumers never reach into internal feature files.
-- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md) — Start from the chosen framework's native directory conventions without imposing foreign structure or version-pinned ceremony.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Split vertical feature slices and hooks by domain ownership and lifecycle (query, mutation, interaction, utility).
+- [Law of Demeter and Tell, Don't Ask](../../../principles/law-of-demeter-tell-dont-ask.md): Enforce each slice's `index.ts` barrier so callers never import internal feature files.
+- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md): Start from the chosen framework's native folders without adding foreign layout ceremony.

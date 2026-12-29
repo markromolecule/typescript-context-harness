@@ -7,7 +7,7 @@ import {
 } from "./lib/sync/context-archive.ts";
 
 const HELP_TEXT = [
-  "archive-context.ts — Mark a shipped/archived CONTEXT.md and move its CONTEXT-MAP.md row to ARCHIVE.md",
+  "archive-context.ts - Mark a shipped/archived CONTEXT.md and move its CONTEXT-MAP.md row to ARCHIVE.md",
   "",
   "Usage:",
   "  node scripts/archive-context.ts --context <path> [--status shipped|archived] [--dry-run]",
