@@ -249,3 +249,37 @@ test("checkContextMapIntegrity flags shipped context left in CONTEXT-MAP and unl
     await rm(rootDir, { recursive: true, force: true });
   }
 });
+
+test("archiveContextBrief writes hyphen placeholders when CONTEXT-MAP has no active row", async () => {
+  const rootDir = await mkdtemp(path.join(os.tmpdir(), "cf-archive-fallback-"));
+  try {
+    await mkdir(path.join(rootDir, "docs/context/orphan-2026-12-29"), {
+      recursive: true,
+    });
+    await writeFile(
+      path.join(rootDir, "docs/context/orphan-2026-12-29/CONTEXT.md"),
+      "---\nfeature: orphan\ndate: 2026-12-29\nstatus: ready\nowner: pm-agent\n---\n",
+      "utf8",
+    );
+
+    const res = await archiveContextBrief({
+      cwd: rootDir,
+      contextPath: "docs/context/orphan-2026-12-29/CONTEXT.md",
+      status: "shipped",
+      date: "2026-12-29",
+    });
+    assert.equal(res.archiveUpdated, true);
+
+    const archiveRaw = await readFile(
+      path.join(rootDir, "docs/context/ARCHIVE.md"),
+      "utf8",
+    );
+    assert.match(
+      archiveRaw,
+      /\| `orphan` \| `shipped` \| \[`orphan-2026-12-29\/CONTEXT\.md`\]\(\.\/orphan-2026-12-29\/CONTEXT\.md\) \| `-` \| `-` \| `pm-agent` \|/,
+    );
+    assert.doesNotMatch(archiveRaw, /—/);
+  } finally {
+    await rm(rootDir, { recursive: true, force: true });
+  }
+});

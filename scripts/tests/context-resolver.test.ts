@@ -396,3 +396,31 @@ test("precision routing prevents user.ts/backend false positives, catches packag
   });
   assert.equal(fullPrinciples.principles.length, 8);
 });
+
+test("plain-writing global rule routes on documentation layer and Markdown files without triggering ui-ux-agent on backend code", async () => {
+  const factoryRoot = resolveFactoryRoot();
+
+  const docsLayer = await resolveContextForFiles({
+    factoryRoot,
+    files: [],
+    layers: ["documentation"],
+    includeAlways: false,
+  });
+  assert.ok(docsLayer.rules.includes("rules/global/plain-writing.md"));
+
+  const readmeMatch = await resolveContextForFiles({
+    factoryRoot,
+    files: ["README.md"],
+    includeAlways: false,
+  });
+  assert.ok(readmeMatch.rules.includes("rules/global/plain-writing.md"));
+  assert.deepEqual(readmeMatch.specialists, []);
+
+  const backendService = await resolveContextForFiles({
+    factoryRoot,
+    files: ["apps/api/src/modules/orders/create-order.service.ts"],
+  });
+  assert.ok(
+    !backendService.specialists.includes("agents/ui-ux-agent/AGENT.md"),
+  );
+});
