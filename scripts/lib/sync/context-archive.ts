@@ -150,7 +150,7 @@ export async function archiveContextBrief(
 
   const archiveRow =
     extractedRow ??
-    `| \`${feature}\` | \`${status}\` | [\`${relativeFromContextDir.slice(2)}\`](${relativeFromContextDir}) | \`—\` | \`—\` | \`${owner}\` |`;
+    `| \`${feature}\` | \`${status}\` | [\`${relativeFromContextDir.slice(2)}\`](${relativeFromContextDir}) | \`-\` | \`-\` | \`${owner}\` |`;
 
   const existingArchive = (await pathExists(archivePath))
     ? (await readFile(archivePath, "utf8")).replace(/\r\n/g, "\n")

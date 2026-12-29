@@ -2,7 +2,7 @@
 title: "Repo-Wide Copy Unslop (shut-up-shakespeare)"
 type: task
 task_id: "018"
-status: approved
+status: in-progress
 created: "2026-12-29"
 context_brief: "../../context/repo-copy-unslop-2026-12-29/CONTEXT.md"
 target_branch: "main"
@@ -34,7 +34,7 @@ tags: [task, documentation, anti-slop]
 
 | Phase | File                                                                                     | Goal                                                        | Depends On | Verification                                                                                    | Commit | Status    |
 | ----- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------- | ------ | --------- |
-| `01`  | [`01-scripts-separators-and-tests.md`](./01-scripts-separators-and-tests.md)             | Clean CLI strings, parser regex, evals, and tests           | `-`        | `pnpm sync:indexes && pnpm typecheck && pnpm test && pnpm validate:strict && pnpm format:check` | `-`    | `planned` |
+| `01`  | [`01-scripts-separators-and-tests.md`](./01-scripts-separators-and-tests.md)             | Clean CLI strings, parser regex, evals, and tests           | `-`        | `pnpm sync:indexes && pnpm typecheck && pnpm test && pnpm validate:strict && pnpm format:check` | `done` | `done`    |
 | `02`  | [`02-principles-and-global-rules.md`](./02-principles-and-global-rules.md)               | Clean principles, global rules, and add `plain-writing.md`  | `01`       | `lint-copy.mjs --strict` + `pnpm sync:indexes && pnpm validate:strict && pnpm format:check`     | `-`    | `planned` |
 | `03`  | [`03-typescript-rules-api-and-common.md`](./03-typescript-rules-api-and-common.md)       | Clean `rules/typescript/api/` and `common/`                 | `02`       | `lint-copy.mjs --strict` + `pnpm sync:indexes && pnpm validate:strict && pnpm format:check`     | `-`    | `planned` |
 | `04`  | [`04-typescript-rules-database-hooks-ui.md`](./04-typescript-rules-database-hooks-ui.md) | Clean `rules/typescript/database/`, `hooks/`, and `ui/`     | `03`       | `lint-copy.mjs --strict` + `pnpm sync:indexes && pnpm validate:strict && pnpm format:check`     | `-`    | `planned` |

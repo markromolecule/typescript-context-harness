@@ -212,9 +212,8 @@ export async function resolveContextForFiles(
 }
 
 /**
- * Formats a `ResolvedContext` into an ultra-compact plain-text block designed
- * for minimal token overhead in skill invocations, including 1-line rule
- * descriptions so agents immediately see applicable TypeScript practices.
+ * Formats a `ResolvedContext` as a compact plain-text block with 1-line rule
+ * descriptions for skill invocations.
  */
 export function formatResolvedContextCompact(
   resolved: ResolvedContext,
@@ -227,7 +226,7 @@ export function formatResolvedContextCompact(
       const description = resolved.ruleDescriptions[rule];
       lines.push(
         description !== undefined && description.length > 0
-          ? `- ${rule} — ${description}`
+          ? `- ${rule} - ${description}`
           : `- ${rule}`,
       );
     }

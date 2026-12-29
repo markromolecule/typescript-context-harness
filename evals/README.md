@@ -24,5 +24,5 @@ Evaluation suites, fixtures, and rubrics verifying that rules, principles, skill
 ## Connected To
 
 - **Root Index:** [Repository Overview](../README.md)
-- **Schema & Validation:** [`schemas/eval.schema.json`](../schemas/eval.schema.json) — [`context-loader.ts`](../scripts/lib/loaders/context-loader.ts) verifies every `targetSkills`, `targetAgents`, and `targetRules` path exists on disk.
+- **Schema & Validation:** [`schemas/eval.schema.json`](../schemas/eval.schema.json). [`context-loader.ts`](../scripts/lib/loaders/context-loader.ts) verifies that every `targetSkills`, `targetAgents`, and `targetRules` path exists on disk.
 - **Evaluated Artifacts:** [`skills/`](../skills/README.md), [`agents/`](../agents/README.md), and [`rules/`](../rules/README.md)

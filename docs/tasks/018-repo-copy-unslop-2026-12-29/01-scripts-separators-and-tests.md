@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "01"
 task_branch: "refactor/018-repo-copy-unslop"
 base_commit: "b91d9fe"
-status: planned
+status: done
 commit: ""
 created: "2026-12-29"
 tags: [task, phase, scripts, evals]
@@ -38,10 +38,10 @@ tags: [task, phase, scripts, evals]
 
 ## Tasks
 
-- [ ] `01.1`: Replace `—` with `-` in CLI `HELP_TEXT` headers and formatter outputs across `scripts/`.
-- [ ] `01.2`: Update `scripts/lib/sync/index-sync.ts:66` regex and unit tests in `scripts/tests/` so summary extraction and assertions pass cleanly.
-- [ ] `01.3`: Audit `scripts/**/*.ts` comments for Pass 2 syntax narration or boilerplate JSDoc and trim any filler.
-- [ ] `01.4`: Clean `evals/README.md` and `evals/autonomous-delivery/eval.json:128` and run `pnpm sync:indexes`.
+- [x] `01.1`: Replace `—` with `-` in CLI `HELP_TEXT` headers and formatter outputs across `scripts/`.
+- [x] `01.2`: Update `scripts/lib/sync/index-sync.ts:66` regex and unit tests in `scripts/tests/` so summary extraction and assertions pass cleanly.
+- [x] `01.3`: Audit `scripts/**/*.ts` comments for Pass 2 syntax narration or boilerplate JSDoc and trim any filler.
+- [x] `01.4`: Clean `evals/README.md` and `evals/autonomous-delivery/eval.json:128` and run `pnpm sync:indexes`.
 
 ## Verification
 

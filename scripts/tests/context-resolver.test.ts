@@ -203,8 +203,8 @@ test("resolveContextForFiles unions files and layers and formats compact rule de
   assert.deepEqual(resolved.specialists, ["agents/devops-agent/AGENT.md"]);
 
   const compact = formatResolvedContextCompact(resolved);
-  assert.match(compact, /- rules\/typescript\/api\/service-layer\.md — .+/);
-  assert.match(compact, /- rules\/typescript\/common\/type-safety\.md — .+/);
+  assert.match(compact, /- rules\/typescript\/api\/service-layer\.md - .+/);
+  assert.match(compact, /- rules\/typescript\/common\/type-safety\.md - .+/);
 });
 
 test("non-backend tests/ folders (e.g. scripts/tests/) do not falsely trigger database rules or db-agent", async () => {

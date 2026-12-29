@@ -9,7 +9,7 @@ import { todayIsoDate } from "./lib/utils/fs.ts";
 import { resolveFactoryRoot } from "./lib/utils/paths.ts";
 
 const HELP_TEXT = [
-  "check-staleness.ts — Detect expired principle reviewAfter dates and stalled CONTEXT.md briefs",
+  "check-staleness.ts - Detect expired principle reviewAfter dates and stalled CONTEXT.md briefs",
   "",
   "Usage:",
   "  node scripts/check-staleness.ts [--max-draft-days <n>] [--as-of <YYYY-MM-DD>] [--json]",

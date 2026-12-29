@@ -51,7 +51,7 @@ test("archiveContextBrief marks CONTEXT.md shipped, moves row to ARCHIVE.md, and
         "",
         "| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |",
         "| ------- | ------ | ------------- | --------- | ----------- | ----------- |",
-        "| `sample` | `ready` | [`sample-2026-12-01/CONTEXT.md`](./sample-2026-12-01/CONTEXT.md) | `—` | `feat/001-sample` | `pm-agent` |",
+        "| `sample` | `ready` | [`sample-2026-12-01/CONTEXT.md`](./sample-2026-12-01/CONTEXT.md) | `-` | `feat/001-sample` | `pm-agent` |",
         "",
       ].join("\n"),
       "utf8",

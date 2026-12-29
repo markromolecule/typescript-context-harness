@@ -6,7 +6,7 @@ import { ALL_TARGET_IDS, parseTargetList } from "./lib/targets.ts";
 import { resolveFactoryRoot } from "./lib/utils/paths.ts";
 
 const HELP_TEXT = [
-  "sync-skills.ts — Export flat factory skills with portable links to AI client folders",
+  "sync-skills.ts - Export flat factory skills with portable links to AI client folders",
   "",
   "Usage:",
   "  node scripts/sync-skills.ts [--global] [--targets <list>] [--clean] [--dry-run]",
