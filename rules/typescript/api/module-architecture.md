@@ -65,11 +65,10 @@ src/modules/<feature>/
     └── <operation>.types.ts
 ```
 
-Add only files with a responsibility in the operation or layer. Use `types`, `errors`, `mapper`, `schema`, `policy`, `events`, and tests as role suffixes when they are needed; do not create empty files. Feature-root files are shared by multiple operations, never an alternate operation dump. `src/features/<feature>/` is an established-host compatibility root and follows the same shape when a host has adopted it.
+Add only files with a real responsibility; never create empty placeholders. Keep only shared concerns at the feature root. `src/features/<feature>/` follows the same shape when a host already uses it.
 
-- Organize the default backend shape as `src/modules/<feature>/<operation>/`. Preserve an established host's layer-based folder convention when it keeps the same responsibility and public-contract boundaries; keep only genuinely shared concerns at the feature root.
 - Expose cross-module behavior through the feature `index.ts`; do not use deep imports or sideways operation imports.
-- **Monorepo / Turborepo workspaces:** `src/` refers to each backend app or package's source root (e.g., `apps/api/src/modules/`, `packages/db/src/`). Follow [`monorepo-turborepo.md`](../common/monorepo-turborepo.md) for shared `packages/*` schemas/DTO contracts, `workspace:*` public exports, and strict one-way workspace DAG boundaries.
+- **Monorepo / Turborepo workspaces:** `src/` refers to each app or package source root (e.g., `apps/api/src/modules/`, `packages/db/src/`). Follow [`monorepo-turborepo.md`](../common/monorepo-turborepo.md) for shared `packages/*` contracts and one-way workspace DAG boundaries.
 
 ## Dependency direction
 
@@ -94,11 +93,11 @@ Use `testing.md` for operation-boundary test ownership and `testing-data-access-
 
 ## Verification
 
-Unit-test services with fake data dependencies, test controllers for validation and response mapping, test data behavior at its real boundary, and add a route integration test for authentication, authorization, and middleware composition.
+Unit-test services with fake data dependencies, test controllers for validation and response mapping, and test data functions at real boundaries. Add a route integration test for auth and middleware composition.
 
 ## Governing Principles
 
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Partition routes, controllers, services, data access, and DTOs by actor and boundary without creating empty placeholder layers.
-- [Dependency Inversion Principle](../../../principles/dependency-inversion.md) — Maintain strict downward dependency direction (`routes → controllers → services → data`) and isolate cross-module dependencies behind public contracts.
-- [Law of Demeter and Tell, Don't Ask](../../../principles/law-of-demeter-tell-dont-ask.md) — Consume other modules only through their public `index.ts` contract; prohibit deep or sideways imports into internal operations.
-- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md) — Create only files that carry a real responsibility and preserve established layer conventions rather than adding ceremony.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Partition routes, controllers, services, data access, and DTOs by boundary without empty placeholder layers.
+- [Dependency Inversion Principle](../../../principles/dependency-inversion.md): Keep strict downward imports (`routes → controllers → services → data`) and isolate cross-module calls behind public contracts.
+- [Law of Demeter and Tell, Don't Ask](../../../principles/law-of-demeter-tell-dont-ask.md): Consume other modules only through their public `index.ts` contract; ban deep or sideways imports.
+- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md): Create only files with a real responsibility and keep established layer layouts instead of adding ceremony.

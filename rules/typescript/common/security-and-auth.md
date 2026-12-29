@@ -28,7 +28,7 @@ alwaysApply: false
 
 ## Server-side authN, authZ, and tenant isolation
 
-- Authenticate callers at the transport boundary and enforce authorization policies in the service/domain layer—never trust client-supplied `userId`, `tenantId`, `role`, or `isAdmin` flags.
+- Authenticate callers at the transport boundary and enforce authorization in services. Never trust client-supplied `userId`, `tenantId`, `role`, or `isAdmin` flags.
 - Scope every multi-tenant read and mutation by the verified `actor.tenantId` inside the query/repository predicate so cross-tenant IDs fail closed (403/404).
 - Default-deny new endpoints, server actions, and webhook handlers; mark public routes explicitly.
 
@@ -69,6 +69,6 @@ Test unauthenticated access (401), cross-tenant/insufficient-role denial (403/40
 
 ## Governing Principles
 
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Separate transport authentication from domain authorization policies and tenant-scoped data predicates.
-- [Dependency Inversion Principle](../../../principles/dependency-inversion.md) — Inject verified `AuthActor` / policy boundaries into services rather than reading ambient global request state.
-- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md) — Enforce default-deny access and explicit tenant predicates over ad-hoc conditional bypasses.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Separate transport authentication from domain authorization policies and tenant-scoped data predicates.
+- [Dependency Inversion Principle](../../../principles/dependency-inversion.md): Inject verified `AuthActor` and policy boundaries into services instead of reading global request state.
+- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md): Enforce default-deny access and explicit tenant predicates over ad-hoc conditional bypasses.

@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "03"
 task_branch: "refactor/018-repo-copy-unslop"
 base_commit: "b91d9fe"
-status: planned
+status: done
 commit: ""
 created: "2026-12-29"
 tags: [task, phase, rules]
@@ -34,9 +34,9 @@ tags: [task, phase, rules]
 
 ## Tasks
 
-- [ ] `03.1`: Rewrite prose and frontmatter descriptions in `rules/typescript/api/*.md` to pass `lint-copy.mjs --strict` and Pass 2 deletion checks.
-- [ ] `03.2`: Rewrite prose and frontmatter descriptions in `rules/typescript/common/*.md` to pass `lint-copy.mjs --strict` and Pass 2 deletion checks.
-- [ ] `03.3`: Keep all `appliesTo`, `layers`, `principles`, and relative links intact, then run `pnpm sync:indexes`.
+- [x] `03.1`: Rewrite prose and frontmatter descriptions in `rules/typescript/api/*.md` to pass `lint-copy.mjs --strict` and Pass 2 deletion checks.
+- [x] `03.2`: Rewrite prose and frontmatter descriptions in `rules/typescript/common/*.md` to pass `lint-copy.mjs --strict` and Pass 2 deletion checks.
+- [x] `03.3`: Keep all `appliesTo`, `layers`, `principles`, and relative links intact, then run `pnpm sync:indexes`.
 
 ## Verification
 

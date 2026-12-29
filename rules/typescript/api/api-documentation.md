@@ -22,7 +22,7 @@ alwaysApply: false
 ## Interactive Contract (OpenAPI 3.1 via Scalar or Swagger)
 
 - Register every public and internal HTTP endpoint in the project's **OpenAPI 3.1** specification exposed via **Scalar** (preferred) or **Swagger UI**.
-- Derive request params, query, headers, body, and response schemas from the **same runtime validation schema** used by the route handler (`runtime-validation.md`, `dto-and-serialization.md`)—never hand-maintain duplicate JSON payload schemas.
+- Derive request params, query, headers, body, and response schemas from the route handler's runtime validation schema (`runtime-validation.md`, `dto-and-serialization.md`). Never hand-maintain duplicate JSON schemas.
 - Include accurate operation metadata: summary, domain tag, auth/security scheme, success status codes, and expected domain error responses (`400`, `401`, `403`, `404`, `409`, `429`).
 
 ## Scalable Markdown Layout (`docs/api/`)
@@ -34,7 +34,7 @@ alwaysApply: false
   └── <domain>/                  # e.g., auth/, users/, billing/
       └── <resource>.md          # Auth/RBAC, business rules, idempotency, error recovery & examples
   ```
-- Split responsibility to avoid drift: let **OpenAPI / Scalar** own exact field schemas while **`docs/api/<domain>/<resource>.md`** documents domain behavior, auth/RBAC matrix, idempotency/rate limits, error recovery, and runnable `curl`/TypeScript examples (scaffolded from `templates/FEATURE-DOC.md` when no host file exists).
+- Let **OpenAPI / Scalar** own exact field schemas. Keep domain behavior, auth/RBAC rules, idempotency, rate limits, error recovery, and `curl`/TypeScript examples in `docs/api/<domain>/<resource>.md` (from `templates/FEATURE-DOC.md`).
 - Update both OpenAPI metadata and the matching `docs/api/` files (including `docs/api/README.md` when adding a new domain/resource) in the **same commit/PR** as the endpoint change.
 
 ## Verification
@@ -44,5 +44,5 @@ alwaysApply: false
 
 ## Governing Principles
 
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Keep exact payload schemas in code-derived OpenAPI specs while `docs/api/` Markdown owns domain workflows, auth policy, and runnable examples.
-- [Interface Segregation Principle](../../../principles/interface-segregation.md) — Organize `docs/api/` by domain and resource so consumers and AI agents load only the endpoint documentation they need.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Keep payload schemas in code-derived OpenAPI specs; keep domain workflows, auth policy, and examples in `docs/api/`.
+- [Interface Segregation Principle](../../../principles/interface-segregation.md): Group `docs/api/` by domain and resource so consumers and agents load only the docs they need.

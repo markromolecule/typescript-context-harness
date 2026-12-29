@@ -18,8 +18,8 @@ alwaysApply: true
 ## Result patterns vs. typed domain errors
 
 - Prefer explicit Result types (`Result<T, E>` or `{ success: true, data: T } | { success: false, error: E }`) for expected business failures (e.g., `UserNotFound`, `InsufficientFunds`, `InvalidCredentials`).
-- Match an established host repository's domain-error convention consistently—do **not** mix `Result` returns and thrown custom domain errors inconsistently inside the same module.
-- Reserve exceptions (`throw new Error(...)`) for truly exceptional, unrecoverable system faults (e.g., network partition, disk failure, unexpected database disconnect), or when an established host standardizes on typed domain `Error` subclasses mapped centrally at HTTP boundaries.
+- Match an established host's domain-error convention. Never mix `Result` returns and thrown custom domain errors inside the same module.
+- Reserve exceptions (`throw new Error(...)`) for unrecoverable system faults (network partition, disk failure, DB disconnect). Use typed `Error` subclasses only when the host standardizes on them centrally.
 
 ## Safe catch blocks and error narrowing
 
@@ -34,6 +34,6 @@ alwaysApply: true
 
 ## Governing Principles
 
-- [Liskov Substitution Principle](../../../principles/liskov-substitution.md) — Keep error contracts predictable across implementations by returning consistent typed `Result` failures rather than throwing unexpected unchecked exceptions.
-- [Composition over Inheritance](../../../principles/composition-over-inheritance.md) — Apply the documented language-primitive exception when custom domain fault classes extend `Error`, while preferring discriminated `Result` unions over deep exception hierarchies.
-- [Dependency Inversion Principle](../../../principles/dependency-inversion.md) — Translate third-party SDK exceptions inside boundary adapters so high-level domain services depend only on domain error types.
+- [Liskov Substitution Principle](../../../principles/liskov-substitution.md): Keep error contracts predictable across implementations with consistent typed `Result` failures instead of unchecked throws.
+- [Composition over Inheritance](../../../principles/composition-over-inheritance.md): Extend `Error` only for custom domain faults; prefer discriminated `Result` unions over deep exception hierarchies.
+- [Dependency Inversion Principle](../../../principles/dependency-inversion.md): Map third-party SDK exceptions inside boundary adapters so domain services depend only on domain error types.

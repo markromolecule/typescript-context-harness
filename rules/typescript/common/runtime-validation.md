@@ -17,13 +17,12 @@ alwaysApply: true
 
 ## Zero-trust at system boundaries
 
-- Treat all external and boundary data as untrusted: HTTP request bodies, route parameters, query strings, headers, environment variables, database raw outputs, 3rd-party webhook payloads, and browser storage.
+- Treat all external data as untrusted: HTTP bodies, route params, query strings, headers, env vars, raw DB outputs, webhooks, and browser storage.
 - Parse boundary data using a schema validation library (e.g. Zod, Valibot, or ArkType) before passing the payload into domain services or business logic.
 
 ## Single source of truth
 
-- Derive TypeScript types directly from runtime schemas (e.g. `export type CreateUserDto = z.infer<typeof CreateUserSchema>`) rather than manually maintaining parallel interfaces.
-- Avoid duplicate manual interfaces that can silently drift from runtime validation rules.
+- Derive TypeScript types directly from runtime schemas (`export type CreateUserDto = z.infer<typeof CreateUserSchema>`) instead of maintaining duplicate interfaces that drift.
 
 ## Safe parsing and structured issues
 
@@ -33,11 +32,11 @@ alwaysApply: true
 
 ## Transformations and sanitization
 
-- Use schema transformations (`.transform()`, `.trim()`, `.toLowerCase()`, coercion) at the boundary layer so that domain models receive normalized, pristine data.
+- Normalize input at the boundary with schema transforms (`.transform()`, `.trim()`, `.toLowerCase()`, coercion) before domain code reads it.
 - Parse query/header values with explicit accepted representations and bounds. Do not use generic Boolean coercion for textual flags: the string "false" is truthy. Test false, zero, empty, missing, repeated, and malformed input where applicable.
 
 ## Governing Principles
 
-- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md) — Derive TypeScript types directly from declarative runtime schemas as a single source of truth instead of maintaining parallel interfaces or custom validation engines.
-- [Law of Demeter and Tell, Don't Ask](../../../principles/law-of-demeter-tell-dont-ask.md) — Apply the documented input-validation exception to traverse nested untrusted boundary payloads before handing normalized data to domain code.
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Confine zero-trust parsing, sanitization, and error formatting to the I/O boundary so domain logic operates on pristine typed models.
+- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md): Derive TypeScript types from declarative runtime schemas instead of parallel interfaces or custom validators.
+- [Law of Demeter and Tell, Don't Ask](../../../principles/law-of-demeter-tell-dont-ask.md): Use the input-validation exception to parse nested boundary payloads before passing normalized data to domain code.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Keep parsing, sanitization, and error formatting at the I/O boundary so domain code uses typed models.

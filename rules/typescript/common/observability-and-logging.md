@@ -46,7 +46,7 @@ logger.error({
 
 ## Healthchecks and graceful shutdown
 
-- Expose distinct liveness (`/healthz` — process alive, zero external I/O) and readiness (`/readyz` — verifies critical DB/dependency reachability with short timeouts, returning `503` when degraded).
+- Expose distinct liveness (`/healthz`: process alive, zero external I/O) and readiness (`/readyz`: checks DB and key dependencies with short timeouts, returns `503` when degraded).
 - Handle `SIGTERM` and `SIGINT` cleanly: stop accepting new traffic, drain in-flight requests/jobs within a bounded timeout, close DB/queue pools, and exit deterministically.
 - Propagate request/correlation IDs across outbound HTTP calls (`x-request-id` / `traceparent`) and background jobs so multi-service failures stay traceable.
 
@@ -56,6 +56,6 @@ Test log redaction on sensitive fields, `/healthz` vs. `/readyz` degraded respon
 
 ## Governing Principles
 
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Keep telemetry formatting, redaction, and liveness/readiness probes decoupled from core domain logic.
-- [Dependency Inversion Principle](../../../principles/dependency-inversion.md) — Inject narrow logger/telemetry abstractions instead of coupling services directly to concrete vendors or globals.
-- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md) — Favor concise structured JSON events and simple liveness/readiness probes over heavy custom logging wrappers.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Keep log formatting, redaction, and health probes separate from core domain logic.
+- [Dependency Inversion Principle](../../../principles/dependency-inversion.md): Inject narrow logger interfaces instead of coupling services to concrete vendors or globals.
+- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md): Use concise structured JSON events and simple health probes instead of custom logging wrappers.

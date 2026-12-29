@@ -30,7 +30,7 @@ Unit-test policy and orchestration with dependency fakes. Add integration tests 
 
 ## Governing Principles
 
-- [Single Responsibility Principle](../../../principles/single-responsibility.md) — Focus each service on cohesive business policy, invariants, and orchestration for a use case without leaking HTTP transport or persistence details.
-- [Dependency Inversion Principle](../../../principles/dependency-inversion.md) — Accept data ports, transaction contexts, and external collaborators explicitly rather than instantiating concrete clients inside services.
-- [Law of Demeter and Tell, Don't Ask](../../../principles/law-of-demeter-tell-dont-ask.md) — Model inputs and calls around domain intent and tell collaborators what operation to run instead of reaching through raw persistence structures.
-- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md) — Avoid pass-through services for simple, policy-free reads that need no orchestration or transaction boundary.
+- [Single Responsibility Principle](../../../principles/single-responsibility.md): Focus each service on cohesive business policy and invariants without leaking HTTP transport or persistence details.
+- [Dependency Inversion Principle](../../../principles/dependency-inversion.md): Accept data ports, transactions, and external collaborators explicitly instead of instantiating concrete clients inside services.
+- [Law of Demeter and Tell, Don't Ask](../../../principles/law-of-demeter-tell-dont-ask.md): Model inputs around domain intent and tell collaborators what to run instead of traversing persistence structures.
+- [Keep It Simple, Stupid (KISS)](../../../principles/kiss.md): Skip pass-through services for simple, policy-free reads that need no transaction or coordination.
