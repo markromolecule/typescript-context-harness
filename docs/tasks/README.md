@@ -31,6 +31,7 @@ Sequential, phased implementation plans (`TASK.md` + `01-*.md` … `0N-*.md`) sc
 | [`015-ui-ux-skill-and-design-template-2026-12-21/TASK.md`](015-ui-ux-skill-and-design-template-2026-12-21/TASK.md)                           | UI/UX Skill External Source Routing & Anti-Generic DESIGN.md                      |
 | [`016-ship-changelog-release-and-readme-fix-2026-12-21/TASK.md`](016-ship-changelog-release-and-readme-fix-2026-12-21/TASK.md)               | Ship Changelog & Opt-In Release Tagging + Root README Fix                         |
 | [`017-per-phase-atomic-commits-2026-12-21/TASK.md`](017-per-phase-atomic-commits-2026-12-21/TASK.md)                                         | Per-Phase Atomic Commits & Grouped PR Workflow                                    |
+| [`018-repo-copy-unslop-2026-12-29/TASK.md`](018-repo-copy-unslop-2026-12-29/TASK.md)                                                         | Repo-Wide Copy Unslop (shut-up-shakespeare)                                       |
 
 <!-- factory-index:end -->
 

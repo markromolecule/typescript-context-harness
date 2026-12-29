@@ -1,7 +1,7 @@
 ---
 title: Context Map
 type: context-map
-updated: 2026-12-21
+updated: 2026-12-29
 ---
 
 # Context Map
@@ -10,8 +10,9 @@ updated: 2026-12-21
 
 ## Active Feature Contexts
 
-| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
-| ------- | ------ | ------------- | --------- | ----------- | ----------- |
+| Feature            | Status  | Context Brief                                                                        | Task Plan                                                     | Task Branch                     | Owner Agent |
+| ------------------ | ------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------- | ------------------------------- | ----------- |
+| `repo-copy-unslop` | `ready` | [`repo-copy-unslop-2026-12-29/CONTEXT.md`](./repo-copy-unslop-2026-12-29/CONTEXT.md) | [`TASK.md`](../tasks/018-repo-copy-unslop-2026-12-29/TASK.md) | `refactor/018-repo-copy-unslop` | `pm-agent`  |
 
 ## Architecture Decision Records (`docs/adr/`)
 
