@@ -1,6 +1,6 @@
 # Maintenance & Contributing Guide
 
-How to validate, extend, and keep `typescript-context-factory` synchronized over time — both locally and through automated GitHub Actions.
+Validate, extend, and keep `typescript-context-factory` synchronized locally and through GitHub Actions.
 
 > **Navigation:** [Guides Hub (`README.md`)](./README.md) · [Submodule Setup](./submodule-setup.md) · [Workflow Guide](./workflow-guide.md) · [Architecture & Relationships](./architecture-and-relationships.md)
 
@@ -39,7 +39,7 @@ Because [`index-integrity.ts`](../../scripts/lib/validators/index-integrity.ts) 
 | What You Changed                                    | Required Companion Updates                                                                                                                                                                                       |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | New principle in `principles/`                      | Match [`principles.schema.json`](../../schemas/principles.schema.json), link it in [`principles/README.md`](../../principles/README.md), and ensure every `appliesTo` TypeScript rule links back in `principles` |
-| New global rule in `rules/global/`                  | Match [`global-rule.schema.json`](../../schemas/global-rule.schema.json) and link it in [`rules/global/README.md`](../../rules/global/README.md)                                                                 |
+| New global rule in `rules/global/`                  | Match [`global-rule.schema.json`](../../schemas/global-rule.schema.json), register in an owner `AGENT.md` `rules:`, then run `pnpm sync:indexes`                                                                 |
 | New TypeScript rule in `rules/typescript/<domain>/` | Match [`typescript-rule.schema.json`](../../schemas/typescript-rule.schema.json), register in an owner `AGENT.md` `rules:`, then run `pnpm sync:indexes` (auto-syncs `principles/*.md` & READMEs)                |
 | New agent in `agents/<name>/`                       | Create single-source `AGENT.md` (`ADR-0012`), ensure every listed `SKILL.md` links back, then run `pnpm sync:indexes`                                                                                            |
 | New skill in `skills/<category>/<name>/`            | Keep `SKILL.md` ≤ 120 lines, include `agents/openai.yaml`, link every `references/*.md`, sync owner `AGENT.md` `skills`, then run `pnpm sync:indexes`                                                            |

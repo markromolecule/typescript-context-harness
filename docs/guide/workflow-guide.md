@@ -14,8 +14,8 @@ Post-Plan (Autonomous):    /execute (Phase 01 → N) ──► /test (adversaria
 ```
 
 - **Pre-Plan (`⏸` Stop-and-Wait Gates):** Every discovery decision, architecture fork (`ADR`), Ready Gate, and phased `TASK.md` pauses for your explicit confirmation so nothing gets built on unverified assumptions.
-- **Post-Plan (Autonomous Execution):** Approving `TASK.md` launches continuous execution (`Phase 01 → N → test → review → ship`) on the isolated `task_branch` and pre-authorizes committing, pushing to `origin/<task_branch>`, and opening/updating a Conventional Commit PR via `gh` (never `main`, never force-push, never auto-merge).
-- **Circuit-Breaker:** Autonomous execution stops and escalates **only** if a fix still fails after 3 attempts, a new unapproved architectural fork or product edge case emerges, or a branch/secrets hygiene check fails.
+- **Post-Plan (Per-Phase Execution):** Approving `TASK.md` runs Phases `01 → N` with one atomic commit per phase and chains `/test` and `/review`. Execution pauses at the Pre-PR Review Gate before `/ship` unless full auto-ship is opted in (never `main`, never force-push, never auto-merge).
+- **Circuit-Breaker:** Execution stops and escalates if a fix fails after 3 attempts, a new unapproved fork or edge case appears, or branch/secret hygiene fails.
 
 See the full handoff contract in [`skills/productivity/context/references/handoff.md`](../../skills/productivity/context/references/handoff.md).
 
@@ -48,13 +48,13 @@ See the full handoff contract in [`skills/productivity/context/references/handof
 
 ### Engineering & Craft ([`skills/engineering/`](../../skills/engineering/README.md))
 
-| Skill                                                                   | When to Invoke                                              | Output / Guarantee                                                                                                 |
-| ----------------------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| [`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md) | Triggered automatically by `/context`                       | Stop-and-wait Q&A sharpening `CONTEXT.md` (`grill_status: completed`) + optional `glossary.md`                     |
-| [`/test`](../../skills/engineering/test/SKILL.md)                       | Auto-chains after Phase N (or standalone)                   | Targeted affected-module & adversarial E2E tests (never weaken failing assertions)                                 |
-| [`/review`](../../skills/engineering/review/SKILL.md)                   | Auto-chains after `/test` (or standalone)                   | Holistic diff audit for bugs, `rules/typescript/`, `principles/`, README/API docs, and `DESIGN.md` with auto-fixes |
-| [`/refactor`](../../skills/engineering/refactor/SKILL.md)               | Modularizing controllers, services, DB layers, hooks, or UI | Clean, contract-preserving extraction aligned with `rules/typescript/` & `principles/`                             |
-| [`/ui-ux`](../../skills/engineering/ui-ux/SKILL.md)                     | Auditing mood boards, grilling `DESIGN.md`, or reviewing UI | Canonical external UI/UX source routing + grilled repo-root `DESIGN.md` + anti-generic UX review                   |
+| Skill                                                                   | When to Invoke                                              | Output / Guarantee                                                                                             |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| [`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md) | Triggered automatically by `/context`                       | Stop-and-wait Q&A sharpening `CONTEXT.md` (`grill_status: completed`) + optional `glossary.md`                 |
+| [`/test`](../../skills/engineering/test/SKILL.md)                       | Auto-chains after Phase N (or standalone)                   | Targeted affected-module & adversarial E2E tests (never weaken failing assertions)                             |
+| [`/review`](../../skills/engineering/review/SKILL.md)                   | Auto-chains after `/test` (or standalone)                   | Full diff audit for bugs, `rules/typescript/`, `principles/`, README/API docs, and `DESIGN.md` with auto-fixes |
+| [`/refactor`](../../skills/engineering/refactor/SKILL.md)               | Modularizing controllers, services, DB layers, hooks, or UI | Clean, contract-preserving extraction aligned with `rules/typescript/` & `principles/`                         |
+| [`/ui-ux`](../../skills/engineering/ui-ux/SKILL.md)                     | Auditing mood boards, grilling `DESIGN.md`, or reviewing UI | Canonical external UI/UX source routing + grilled repo-root `DESIGN.md` + anti-generic UX review               |
 
 ---
 

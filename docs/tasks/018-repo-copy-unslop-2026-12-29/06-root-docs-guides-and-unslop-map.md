@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "06"
 task_branch: "refactor/018-repo-copy-unslop"
 base_commit: "b91d9fe"
-status: planned
+status: done
 commit: ""
 created: "2026-12-29"
 tags: [task, phase, docs, guides]
@@ -36,10 +36,10 @@ tags: [task, phase, docs, guides]
 
 ## Tasks
 
-- [ ] `06.1`: Unslop `README.md`, `AGENTS.md`, and run Pass 2 deletion checks on `docs/README.md`, `.github/AUTOMATION.md`, and `schemas/README.md`.
-- [ ] `06.2`: Unslop all 5 files under `docs/guide/`, preserving all runnable commands, tables, and ASCII architecture diagrams.
-- [ ] `06.3`: Author `docs/guide/UNSLOP-MAP.md` (<= 60 lines) listing all audited surfaces, verified fact pointers, and exempt historical paths.
-- [ ] `06.4`: Run `pnpm sync:indexes` and verify zero errors across the entire active surface with `lint-copy.mjs --strict`.
+- [x] `06.1`: Unslop `README.md`, `AGENTS.md`, and run Pass 2 deletion checks on `docs/README.md`, `.github/AUTOMATION.md`, and `schemas/README.md`.
+- [x] `06.2`: Unslop all 5 files under `docs/guide/`, preserving all runnable commands, tables, and ASCII architecture diagrams.
+- [x] `06.3`: Author `docs/guide/UNSLOP-MAP.md` (<= 60 lines) listing all audited surfaces, verified fact pointers, and exempt historical paths.
+- [x] `06.4`: Run `pnpm sync:indexes` and verify zero errors across the entire active surface with `lint-copy.mjs --strict`.
 
 ## Verification
 
