@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "02"
 task_branch: "refactor/018-repo-copy-unslop"
 base_commit: "b91d9fe"
-status: planned
+status: done
 commit: ""
 created: "2026-12-29"
 tags: [task, phase, principles, rules]
@@ -35,10 +35,10 @@ tags: [task, phase, principles, rules]
 
 ## Tasks
 
-- [ ] `02.1`: Apply `shut-up-shakespeare` Pass 1 and Pass 2 to all 8 files in `principles/` while preserving frontmatter `sources`, `rules`, and links.
-- [ ] `02.2`: Apply Pass 1 and Pass 2 to `rules/global/1-3-1-rule.md`, `git-commit.md`, and `naming-conventions.md`.
-- [ ] `02.3`: Create `rules/global/plain-writing.md` (`alwaysApply: false`, `appliesTo: ["**/*.md", "**/*.mdx", "**/*.ts", "**/*.tsx"]`, `layers: ["documentation", "ui", "components"]`).
-- [ ] `02.4`: Run `pnpm sync:indexes` so `rules/global/README.md` and `principles/README.md` stay current.
+- [x] `02.1`: Apply `shut-up-shakespeare` Pass 1 and Pass 2 to all 8 files in `principles/` while preserving frontmatter `sources`, `rules`, and links.
+- [x] `02.2`: Apply Pass 1 and Pass 2 to `rules/global/1-3-1-rule.md`, `git-commit.md`, and `naming-conventions.md`.
+- [x] `02.3`: Create `rules/global/plain-writing.md` (`alwaysApply: false`, `appliesTo: ["**/*.md", "**/*.mdx", "**/*.ts", "**/*.tsx"]`, `layers: ["documentation", "ui", "components"]`).
+- [x] `02.4`: Run `pnpm sync:indexes` so `rules/global/README.md` and `principles/README.md` stay current.
 
 ## Verification
 

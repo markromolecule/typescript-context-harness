@@ -11,6 +11,7 @@ workflows:
   - "opt-in-release-cut: promote-changelog -> sync-version -> annotated-tag -> confirm-before-tag-push"
 rules:
   - "rules/global/git-commit.md"
+  - "rules/global/plain-writing.md"
   - "rules/typescript/api/api-documentation.md"
 tags: ["pr", "ship", "ci-cd", "github", "git", "delivery", "release"]
 ---

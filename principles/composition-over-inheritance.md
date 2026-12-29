@@ -16,15 +16,15 @@ appliesTo:
   - rules/typescript/ui/code-organization.md
 supersedes: []
 sources:
-  - "Gamma, Helm, Johnson, Vlissides — Design Patterns: Elements of Reusable Object-Oriented Software (1994), Ch. 1"
-  - "Joshua Bloch — Effective Java (3rd ed.), Item 18: Favor composition over inheritance"
+  - "Gamma, Helm, Johnson, Vlissides - Design Patterns: Elements of Reusable Object-Oriented Software (1994), Ch. 1"
+  - "Joshua Bloch - Effective Java (3rd ed.), Item 18: Favor composition over inheritance"
 tags:
   [composition, inheritance, principles, architecture, typescript, clean-code]
 ---
 
 # Composition over Inheritance
 
-**Composition over Inheritance** establishes that polymorphic behavior and code reuse should be achieved by assembling discrete, focused collaborator functions or objects rather than constructing class inheritance hierarchies.
+**Composition over Inheritance** achieves code reuse by assembling small collaborator functions or objects instead of building class hierarchies.
 
 ## Core Mental Model & Definition
 

@@ -17,22 +17,20 @@ appliesTo:
   - rules/typescript/ui/testing-ui.md
 supersedes: []
 sources:
-  - "Barbara Liskov & Jeannette Wing — A Behavioral Notion of Subtyping, ACM TOPLAS (1994)"
-  - "Robert C. Martin — Clean Architecture (2017), Ch. 9: LSP"
+  - "Barbara Liskov & Jeannette Wing - A Behavioral Notion of Subtyping, ACM TOPLAS (1994)"
+  - "Robert C. Martin - Clean Architecture (2017), Ch. 9: LSP"
 tags: [solid, lsp, liskov-substitution, architecture, principles]
 ---
 
 # Liskov Substitution Principle (LSP)
 
-The **Liskov Substitution Principle** asserts that objects of a superclass or implementors of an interface should be **replaceable with instances of their subclasses or alternative implementations without altering the correctness or behavioral invariants of the program**.
+The **Liskov Substitution Principle** states that any subclass or alternative implementation must replace its base type without breaking correctness or invariants.
 
 ## Core Mental Model & Definition
 
-Formulated by Barbara Liskov in 1987:
+Barbara Liskov defined behavioral subtyping in 1987: if `S` is a subtype of `T`, replacing `T` with `S` must preserve all program properties.
 
-> _"If $S$ is a subtype of $T$, then objects of type $T$ may be replaced with objects of type $S$ without altering any of the desirable properties of the program (correctness, task performed, etc.)."_
-
-LSP extends beyond simple static type checking: it governs **behavioral subtyping** and semantic contracts.
+LSP goes beyond static type checks. It governs **behavioral subtyping** and runtime contracts.
 
 ## Behavioral Subtyping Contract Rules
 
@@ -50,7 +48,7 @@ When implementing an interface or extending a base class:
 ## Invariants & Rules in TypeScript
 
 1. **No Throwing `NotSupportedError`:** If a subtype throws an error indicating that an interface method is not supported (e.g. `ReadOnlyFile` implementing `File.write()`), the interface is poorly segregated and violates LSP.
-2. **Predictable Side Effects & Result Semantics:** An in-memory mock repository used in tests must exhibit identical business validation semantics, filtering behavior, and error results as the real database-backed repository.
+2. **Predictable Side Effects & Result Semantics:** In-memory test repositories must match the real repository's validation, filtering, and error behavior.
 3. **Avoid Subtype Type-Checking (`instanceof` branching):** If calling code must check `if (service instanceof SpecializedService)` to handle specific behaviors, polymorphism is broken and LSP is violated.
 
 ## Cross-References

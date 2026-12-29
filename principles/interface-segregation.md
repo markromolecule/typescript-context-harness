@@ -24,8 +24,8 @@ appliesTo:
   - rules/typescript/ui/code-organization.md
 supersedes: []
 sources:
-  - "Robert C. Martin — The Interface Segregation Principle, C++ Report (1996)"
-  - "Robert C. Martin — Clean Architecture (2017), Ch. 10: ISP"
+  - "Robert C. Martin - The Interface Segregation Principle, C++ Report (1996)"
+  - "Robert C. Martin - Clean Architecture (2017), Ch. 10: ISP"
 tags: [solid, isp, interface-segregation, architecture, principles]
 ---
 
@@ -35,9 +35,9 @@ The **Interface Segregation Principle** states that **clients should not be forc
 
 ## Core Mental Model & Definition
 
-> _"Many client-specific interfaces are better than one general-purpose interface."_ — Robert C. Martin
+> _"Many client-specific interfaces are better than one general-purpose interface."_ (Robert C. Martin)
 
-When an interface becomes a "fat interface" or "header dump" containing dozens of unrelated methods, any change to one method forces all consumers and implementors of that interface to recompile, retest, or implement dummy/no-op methods.
+A fat interface with unrelated methods couples every caller to every method. One change forces unrelated callers to recompile, retest, or stub no-op methods.
 
 ## Segregation in TypeScript & Modern Web Systems
 
@@ -61,7 +61,7 @@ Instead of passing an entire 30-field `UserRecord` object into an avatar compone
 
 1. **No Dummy Implementations:** If a class implementing an interface has empty methods or throws errors for unused methods, the interface MUST be segregated.
 2. **Client-Driven Interface Design:** Design interfaces from the perspective of the _consumer_, not the provider.
-3. **TypeScript Utility Types:** Utilize `Pick<T, K>` or segregated sub-types to narrow contracts rather than passing full domain models across presentation boundaries.
+3. **TypeScript Utility Types:** Use `Pick<T, K>` or narrow sub-types instead of passing full domain models across presentation boundaries.
 
 ## Cross-References
 

@@ -22,8 +22,8 @@ appliesTo:
   - rules/typescript/database/kysely-queries.md
 supersedes: []
 sources:
-  - "Karl Lieberherr & Ian Holland — Assuring Good Style for Object-Oriented Programs, IEEE Software (1989)"
-  - "Martin Fowler — TellDontAsk (martinfowler.com/bliki/TellDontAsk.html)"
+  - "Karl Lieberherr & Ian Holland - Assuring Good Style for Object-Oriented Programs, IEEE Software (1989)"
+  - "Martin Fowler - TellDontAsk (martinfowler.com/bliki/TellDontAsk.html)"
 tags:
   [
     law-of-demeter,
@@ -37,7 +37,7 @@ tags:
 
 # Law of Demeter and Tell, Don't Ask
 
-The **Law of Demeter (Principle of Least Knowledge)** and **Tell, Don't Ask** form a unified design principle: an entity should only communicate with its immediate collaborators and should tell those collaborators what operation to execute rather than interrogating their internal state to make decisions on their behalf.
+**Law of Demeter** and **Tell, Don't Ask** form one design rule. Talk only to immediate collaborators, and tell them what to do instead of inspecting their internal state.
 
 ## Core Mental Model & Combined Definition
 
@@ -47,7 +47,7 @@ The **Law of Demeter (Principle of Least Knowledge)** and **Tell, Don't Ask** fo
   3. Objects it directly instantiated;
   4. Its direct, immediate collaborators or held fields.
      It must not "reach through" an object graph (e.g., `a.getB().getC().doSomething()`) to interact with a collaborator's internal dependencies.
-- **Tell, Don't Ask:** Rather than asking an object for its data, examining that data, and performing operations on that data externally, the caller should tell the object that owns the data to execute the business action.
+- **Tell, Don't Ask:** Tell the object that owns the data to run the business action. Do not pull its state out and decide externally.
 - **Combined Intent:** Keep decision-making co-located with the state owner. This prevents ripple effects across data models when internal representations change.
 
 ## DTOs & Passive Data Structures vs. Domain Objects
@@ -55,7 +55,7 @@ The **Law of Demeter (Principle of Least Knowledge)** and **Tell, Don't Ask** fo
 A critical distinction governs the application of this combined principle:
 
 - **Domain Entities & Aggregates:** Encapsulate state, business rules, and behavior. Callers must **tell** them what to do. Reaching into domain internals to perform domain decisions is a direct violation.
-- **Data Transfer Objects (DTOs), Records, & Payloads:** Passive data carriers with public properties designed explicitly for transport, inspection, and transformation. Reading nested fields in a DTO, validating input with a schema, or projecting fields into an API response is **not** a violation of the Law of Demeter.
+- **Data Transfer Objects (DTOs), Records, & Payloads:** Passive data carriers expose public fields for transport and mapping. Reading nested DTO fields or parsing input with a schema does not violate Demeter.
 
 ## TypeScript Examples
 
@@ -113,9 +113,9 @@ export function mapUserDtoToResponse(dto: CreateUserDto): { email: string } {
 
 ## Invariants & Rules
 
-1. **Tell, Don't Ask for Domain State:** Do not inspect an object's internal fields to decide what that object should do; command the object to perform the action.
+1. **Tell, Don't Ask for Domain State:** Command the state owner to perform the action instead of reading its fields to decide outside.
 2. **One Dot per Navigation for Domain Collaborators:** Do not chain method calls through foreign domain objects (`a.b().c().d()`).
-3. **Fluent Builders & Stream Pipelines are Permitted:** Chained calls on fluent builders (`query.select().where().orderBy()`), promises, LINQ/RxJS streams, or array transformations (`arr.map().filter().reduce()`) return new representations of the same pipeline and do not violate Demeter.
+3. **Fluent Builders & Stream Pipelines are Permitted:** Chaining fluent builders (`query.select().where()`), promises, streams, or array methods (`arr.map().filter()`) does not violate Demeter.
 
 ## Documented Exceptions
 

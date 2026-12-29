@@ -19,6 +19,7 @@ workflows:
   - "context (draft) -> grill-with-docs (grilling ⏸) -> adr (proposed ⏸ -> accepted) -> context (ready ⏸) -> plan (tasks ⏸) -> execute (Phase 01..N atomic commits) -> test -> review -> pre-pr-review (⏸ default) -> ship"
 rules:
   - "rules/global/1-3-1-rule.md"
+  - "rules/global/plain-writing.md"
   - "rules/typescript/api/api-documentation.md"
   - "rules/typescript/api/controllers-and-routes.md"
   - "rules/typescript/api/data-access-via-api.md"

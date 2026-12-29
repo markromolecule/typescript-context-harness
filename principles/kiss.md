@@ -29,18 +29,18 @@ appliesTo:
   - rules/typescript/ui/interaction-feedback.md
 supersedes: []
 sources:
-  - "Clarence 'Kelly' Johnson — Lockheed Skunk Works design principle (1960)"
-  - "Andrew Hunt & David Thomas — The Pragmatic Programmer (20th Anniversary ed.)"
+  - "Clarence 'Kelly' Johnson - Lockheed Skunk Works design principle (1960)"
+  - "Andrew Hunt & David Thomas - The Pragmatic Programmer (20th Anniversary ed.)"
 tags: [kiss, principles, architecture, typescript, clean-code]
 ---
 
 # Keep It Simple, Stupid (KISS)
 
-**Keep It Simple, Stupid (KISS)** governs **how to implement** a required capability: choose the clearest, most direct, and readable design that satisfies the present requirement over clever, complex, or indirection-heavy constructs.
+**Keep It Simple, Stupid (KISS)** governs how you build a required feature. Pick the clearest, most direct design over clever or indirection-heavy code.
 
 ## Core Mental Model & Distinction
 
-- **KISS addresses execution complexity and readability:** Once a requirement is confirmed needed, KISS dictates that the solution should minimize cognitive overhead, indirection layers, and synthetic abstractions.
+- **KISS targets execution complexity and readability:** Once a feature is needed, minimize indirection layers and synthetic abstractions.
 - **Distinction from YAGNI:**
   - **YAGNI asks:** _"Is this capability necessary today?"_ (Eliminates unnecessary features and speculative extension points).
   - **KISS asks:** _"Is this the simplest way to implement the capability that is necessary today?"_ (Eliminates convoluted design, unnecessary layers, and meta-programming for present code).

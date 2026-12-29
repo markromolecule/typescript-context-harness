@@ -15,6 +15,7 @@ workflows:
 rules:
   - "rules/global/1-3-1-rule.md"
   - "rules/global/naming-conventions.md"
+  - "rules/global/plain-writing.md"
 tags: ["product", "discovery", "context", "requirements", "adr"]
 ---
 
