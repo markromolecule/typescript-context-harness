@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Pre-gated runtime verification skill [`verify`](./skills/engineering/verify/SKILL.md) (`/verify`, `[VERIFY]`) and playbook covering live API probes, Playwright/Selenium flows, and production readiness (`ADR-0020`).
+- Static anti-patch and production checks (`no-focused-or-skipped-test`, `no-error-stack-leak`, and `no-flaky-sleep`) in [`scripts/lib/rules/ts-rule-checker.ts`](./scripts/lib/rules/ts-rule-checker.ts) plus deterministic eval scenario `verify-root-cause-and-prod-checks` (`11` total).
 - Top-level workflow wrapper skill [`to-ship`](./skills/productivity/to-ship/SKILL.md) (`/to-ship`, `[TO-SHIP]`) triggering the full 2-checkpoint loop from `/context` through `/ship` (`pm-agent` owner, `architect-agent` and `pr-agent` collaborators).
 - Root MIT [`LICENSE`](./LICENSE) and `"license": "MIT"` metadata in `package.json`.
 - Inline rule checklists via `resolve-context.ts --checklist`, zero-dependency static TypeScript diff auditor [`scripts/check-rules.ts`](./scripts/check-rules.ts) (`pnpm check:rules`), and `pre-execute` phase rule-coverage checks (`ADR-0019`).
@@ -22,6 +24,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Strengthened [`execute`](./skills/productivity/execute/SKILL.md), [`test`](./skills/engineering/test/SKILL.md), [`review`](./skills/engineering/review/SKILL.md), and [`verify`](./skills/engineering/verify/SKILL.md) with a 4-line Root-Cause Brief before patching and banned symptom-masking fixes (`ADR-0020`).
+- Wired `/verify` after `/review` across [`to-ship`](./skills/productivity/to-ship/SKILL.md), [`templates/PR.md`](./templates/PR.md) (`Runtime Verify` row), agents, `host-bootstrap.ts`, root docs, and guides (`12` skills total).
 - Promoted `/to-ship` as the primary workflow entry point across [`AGENTS.md`](./AGENTS.md), [`README.md`](./README.md), developer guides, and `host-bootstrap.ts` while keeping `/context` and all 10 stage skills standalone-callable (11 skills total).
 - Simplified `/context` to one 2-checkpoint loop (adaptive grill, Checkpoint 1 Context + Plan approval, autonomous execution, Checkpoint 2 Pre-PR Review Gate) across all docs, skills, agents, and `host-bootstrap.ts` (`ADR-0018`).
 - Enabled `check-gates.ts --gate pre-ship` and `archive-context.ts` for both host repos and `typescript-context-factory` in `/ship` and `pr-agent` (`ADR-0018`).

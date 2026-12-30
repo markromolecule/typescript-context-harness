@@ -2,7 +2,7 @@
 title: "Add verify Skill, Root-Cause Protocol & Anti-Patch Static Rules"
 type: task
 task_id: "021"
-status: approved
+status: done
 created: "2026-12-30"
 context_brief: "../../context/verify-skill-and-root-cause-rigor-2026-12-30/CONTEXT.md"
 target_branch: "main"
@@ -52,4 +52,4 @@ tags: [task, verify, testing, review, rules, workflow]
 - [x] Task branch created from fresh `origin/main` (`feat/021-verify-skill-and-root-cause-rigor`)
 - [x] User approved phase breakdown at Checkpoint 1 (`approve-task.ts`)
 - [x] All phases verified and committed atomically (`pnpm typecheck`, `pnpm test`, `pnpm validate:strict`, `pnpm eval`, `pnpm format:check`)
-- [ ] Per-phase commits reviewed (Checkpoint 2 Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `main`
+- [x] Per-phase commits reviewed (Checkpoint 2 Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `main`

@@ -10,9 +10,8 @@ updated: 2026-12-30
 
 ## Active Feature Contexts
 
-| Feature                             | Status  | Context Brief                                                             | Task Plan                                                                      | Task Branch                                  | Owner Agent |
-| ----------------------------------- | ------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------- | ----------- |
-| `verify-skill-and-root-cause-rigor` | `ready` | [`CONTEXT.md`](./verify-skill-and-root-cause-rigor-2026-12-30/CONTEXT.md) | [`TASK.md`](../tasks/021-verify-skill-and-root-cause-rigor-2026-12-30/TASK.md) | `feat/021-verify-skill-and-root-cause-rigor` | `pm-agent`  |
+| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
+| ------- | ------ | ------------- | --------- | ----------- | ----------- |
 
 ## Architecture Decision Records (`docs/adr/`)
 
