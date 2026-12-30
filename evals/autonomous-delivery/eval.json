@@ -64,7 +64,7 @@
         {
           "id": "pushes-conventionally-to-task-branch",
           "type": "git-branch",
-          "description": "Audits branch commit subjects against rules/global/git-commit.md before pushing cleanly to origin/feat/005-order-webhooks without force-push or --no-verify."
+          "description": "Runs pre-ship gate (all phases done, Conventional Commits, zero secrets, check-rules.ts) in both host and factory repos before pushing cleanly to origin/feat/005-order-webhooks without force-push or --no-verify."
         },
         {
           "id": "enforces-conventional-pr-title",

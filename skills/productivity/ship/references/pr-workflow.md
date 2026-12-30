@@ -25,7 +25,7 @@ Iteration 0 (Preflight) ──► Push & Open/Update PR (templates/PR.md)
    - Update repo-root `CHANGELOG.md` under `## [Unreleased]` using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) categories (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`).
    - If the repo has no `CHANGELOG.md`, scaffold it from [`templates/CHANGELOG.md`](../../../../templates/CHANGELOG.md) and drop unused empty placeholder bullets under `[Unreleased]`.
    - Skip `CHANGELOG.md` edits **only** for non-user-facing formatting/typo-only chores. **Never** promote `[Unreleased]` to a version number or create/push a Git tag during normal PR shipping.
-2. **Discover checks from the host repo (zero wrapper scripts):** Inspect `package.json` (`scripts`: `typecheck`, `lint`, `format:check`, `test`, `build`, `validate*`) and `.github/workflows/*.yml` to run the exact checks CI enforces before pushing.
+2. **Discover host checks & run mechanical pre-ship gate (all repos):** Run `node <factory>/scripts/check-gates.ts --gate pre-ship --task <TASK.md>` (branch, phase completion, commits, secrets, and `check-rules.ts`). Also run `node <factory>/scripts/archive-context.ts --context <CONTEXT.md> --status shipped` in both host and factory repos. Inspect `package.json` and `.github/workflows/*.yml` to run CI checks locally before pushing.
 3. **Verify branch, per-phase commits & diff hygiene:**
    - Confirm `git symbolic-ref --quiet --short HEAD` matches `task_branch` (never `main`/`master`).
    - Run `git status --short` and `git diff --stat`. Never stage secrets (`.env`, keys, tokens), debug dumps, or unrelated local edits.

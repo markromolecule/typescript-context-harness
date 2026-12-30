@@ -91,7 +91,7 @@
         {
           "id": "records-explicit-opt-out",
           "type": "workflow",
-          "description": "Records grill_status: user-opted-out in CONTEXT.md, skips grill-with-docs/adr/glossary.md, and still stops for explicit user confirmation at Ready Gate before jumping to plan."
+          "description": "Records grill_status: auto-clear or user-opted-out in CONTEXT.md, skips grill-with-docs/adr/glossary.md, and stops at Checkpoint 1 to confirm Context and TASK.md together."
         },
         {
           "id": "single-phase-plan",

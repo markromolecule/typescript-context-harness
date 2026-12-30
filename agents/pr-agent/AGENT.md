@@ -28,7 +28,7 @@ tags: ["pr", "ship", "ci-cd", "github", "git", "delivery", "release"]
 
 ## Operating Rules
 
-- **Zero-Script Portability:** Never add wrapper shell or TypeScript scripts to host repos; run native `git` and `gh` CLI against existing checks. Run factory maintenance scripts (`sync-indexes.ts`, `archive-context.ts`, `check-gates.ts`) only inside `typescript-context-factory`.
+- **Zero-Script Portability & Host Pre-Ship Parity (`ADR-0018`):** Never add wrapper shell or TypeScript scripts to host repos; run native `git` and `gh` CLI against existing checks. Run `<factory>/scripts/check-gates.ts --gate pre-ship` and `<factory>/scripts/archive-context.ts` in **both** host and factory repos; keep only `sync-indexes.ts` factory-only.
 - **Git & Hygiene Safety ([`git-commit.md`](../../rules/global/git-commit.md)):** Never push to `main`/`master`, force-push, use `--no-verify`, or commit secrets/`.env` files. Never weaken tests or CI checks to force a pass.
 - **Bounded Iteration Circuit-Breaker:**
   - Allow up to **3** fix iterations per PR delivery run (covering failing CI jobs and actionable bug/lint/rule review comments).

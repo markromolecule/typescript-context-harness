@@ -6,7 +6,7 @@ compatibility: Requires templates/CONTEXT-MAP.md and templates/CONTEXT.md
 
 # Context Before Planning
 
-Establish a single, token-efficient source of truth for a feature and drive the interactive documentation workflow (`context → grill-with-docs → adr → context (ready) → plan`) defined in [`references/handoff.md`](./references/handoff.md).
+Establish a single, token-efficient source of truth for a feature and drive the 2-checkpoint loop (`context (adaptive grill + ADRs if forks) -> plan -> Checkpoint 1 approval -> execute -> test -> review -> pre-ship -> Checkpoint 2 Pre-PR Review -> ship`) defined in [`references/handoff.md`](./references/handoff.md).
 
 ## Agent Role Ownership
 
@@ -27,10 +27,10 @@ docs/
     └── ADR-NNNN-<slug>.md             # Created by adr skill for material tradeoffs
 ```
 
-## Mandatory Pre-Requisite Gate (Never Skip User Interrogation)
+## Adaptive Grill & Checkpoint 1 Gate
 
-- **Always run `grill-with-docs` by default** after scaffolding `CONTEXT.md`. Never self-answer open unknowns, assume user preferences, or race straight from `draft` to `plan` in a single turn.
-- **Explicit user opt-out only (Fast Path):** Skip `grill-with-docs` only when the user opts out ("skip grill / fast path") AND zero unknowns or forks exist. Record `grill_status: user-opted-out` and still pause at Step 5.
+- **Adaptive grill (`ADR-0018`):** Run [`grill-with-docs`](../../engineering/grill-with-docs/SKILL.md) whenever blocking unknowns, scope ambiguity, or architectural forks exist. Never self-answer open unknowns or assume user tradeoffs.
+- **Auto-clear fast path:** When the request is unambiguous with zero blocking unknowns and zero architectural forks, record `grill_status: auto-clear` (or `user-opted-out` on explicit opt-out). Set `status: ready` and proceed directly into `plan` so the user confirms context and phases together at **Checkpoint 1 (`⏸`)**.
 
 ## Procedure
 
@@ -41,10 +41,10 @@ docs/
   - **New Mode:** When on a base branch (`main`/`master`/`develop`), or on explicit user override, create a new `docs/context/<feature>-<date>/CONTEXT.md` from [`templates/CONTEXT.md`](../../../templates/CONTEXT.md) and register it in `docs/context/CONTEXT-MAP.md` ([`templates/CONTEXT-MAP.md`](../../../templates/CONTEXT-MAP.md)). If `HEAD` is an already-merged feature branch, note that `plan` must branch from fresh `origin/main` rather than nesting.
 - Inspect only codebase files relevant to the request; record facts as `path:line` pointers (never paste file contents). Include initial goal, actors, scope, non-goals, evidence links, open unknowns, and `grill_status: pending`.
 
-### 2. Trigger `grill-with-docs` (`status: grilling`, Mandatory Default)
+### 2. Run Adaptive `grill-with-docs` (`status: grilling`)
 
-- Hand off `CONTEXT.md` and `CONTEXT-MAP.md` to [`grill-with-docs`](../../engineering/grill-with-docs/SKILL.md) to interrogate the user one decision branch at a time (1–3 questions per turn, stopping to wait for user replies).
-- Let `grill-with-docs` record confirmed decisions in `CONTEXT.md`, create `docs/glossary.md` only when terms are ambiguous, and set `grill_status: completed` once no blocking unknowns remain.
+- If blocking unknowns or forks remain after grounding, hand off `CONTEXT.md` and `CONTEXT-MAP.md` to [`grill-with-docs`](../../engineering/grill-with-docs/SKILL.md) to ask 1-3 questions per branch (`⏸`).
+- If zero blocking unknowns or forks exist, record `grill_status: auto-clear` and proceed to Step 4 to combine confirmation with `plan` at Checkpoint 1.
 
 ### 3. Trigger `adr` for Architectural Forks (`status: proposed` → User Approval)
 
@@ -56,10 +56,10 @@ docs/
 - Ensure every accepted ADR is linked via a **1-line row** in both `CONTEXT.md` and `CONTEXT-MAP.md`. Never copy ADR rationale into `CONTEXT.md`.
 - Delete resolved Q&A transcripts and superseded notes from `CONTEXT.md`; keep only final decisions, constraints, and links.
 
-### 5. Ready Gate & Jump to `plan` (`status: ready`, Stop & Confirm)
+### 5. Ready Gate & Jump to `plan` (`status: ready`)
 
-- Audit `CONTEXT.md` against [`references/discovery-readiness.md`](./references/discovery-readiness.md) and verify `grill_status` is `completed` (or `user-opted-out`) with zero unapproved ADRs.
-- **Stop and present** the concise goal, scope, non-goals, and key decisions for explicit confirmation. If grilling ends with zero ADR forks, include this confirmation in the final grill summary so the user confirms once. Only after confirmation, set `status: ready` and jump to [`plan`](../plan/SKILL.md) using [`references/handoff.md`](./references/handoff.md).
+- Audit `CONTEXT.md` against [`references/discovery-readiness.md`](./references/discovery-readiness.md) and verify `grill_status` is `completed`, `auto-clear`, or `user-opted-out` with zero unapproved ADRs.
+- If ADRs were proposed, stop for ADR approval first. Otherwise set `status: ready`, run `node <factory>/scripts/check-gates.ts --gate pre-plan --context <CONTEXT.md>`, and jump to [`plan`](../plan/SKILL.md) so the user confirms context and phases together at **Checkpoint 1 (`⏸`)** via [`references/handoff.md`](./references/handoff.md).
 
 ## Anti-Bloat & Token-Efficiency Rules
 

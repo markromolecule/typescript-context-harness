@@ -40,14 +40,15 @@ Inspect `git diff <base_commit>...HEAD` for user-visible features, fixes, breaki
 
 - **`CHANGELOG.md` contract (mandatory on every user-facing PR):** Update repo-root `CHANGELOG.md` under `## [Unreleased]` (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`) with crisp, user-readable bullets. If `CHANGELOG.md` does not exist yet, scaffold it from [`templates/CHANGELOG.md`](../../../templates/CHANGELOG.md). Skip only for pure formatting/typo-only chores; **never** cut a version header or Git tag here.
 - **Host-first API & feature docs ([`api-documentation.md`](../../../rules/typescript/api/api-documentation.md)):** Register added/modified HTTP endpoints in the project's **OpenAPI 3.1 (Scalar/Swagger)** spec and update existing host docs (`docs/api/`, `docs/features/`, `README.md`) in place. If no host doc exists for a new public surface, scaffold from [`templates/FEATURE-DOC.md`](../../../templates/FEATURE-DOC.md).
-- **Factory-only maintenance (only inside `typescript-context-factory`):** Run `node scripts/sync-indexes.ts` when rules, principles, agents, skills, templates, ADRs, or guides change, and archive the shipped context via `node scripts/archive-context.ts --context <CONTEXT.md> --status shipped`. Never add custom scripts to consumer host repos.
+- **Context archival (all repos, `ADR-0018`):** Run `node <factory>/scripts/archive-context.ts --context <CONTEXT.md> --status shipped` in both host and factory repos when a `CONTEXT.md` exists.
+- **Factory-only index sync:** Inside `typescript-context-factory` only, run `node scripts/sync-indexes.ts` when rules, principles, agents, skills, templates, ADRs, or guides change. Never add custom wrapper scripts to consumer host repos.
 
 ### 2. Local Preflight & Hygiene Gate (Iteration 0)
 
 Before committing or pushing, verify every check exits `0`:
 
 - **Branch & diff hygiene:** Verify `git symbolic-ref --quiet --short HEAD` matches `task_branch` (never `main`/`master`); inspect `git status --short` and `git diff --stat` to confirm **zero** secrets (`.env`, API keys, tokens), debug logs, stray temp files, or unrelated edits.
-- **Factory-only pre-ship gate (conditional):** Inside `typescript-context-factory`, run `node scripts/check-gates.ts --gate pre-ship --task <TASK.md>`.
+- **Pre-ship mechanical gate (all repos, `ADR-0018`):** Run `node <factory>/scripts/check-gates.ts --gate pre-ship --task <TASK.md>` in **both** host repos (`.context-factory/scripts/check-gates.ts`) and `typescript-context-factory` (`scripts/check-gates.ts`) to verify branch isolation, completed phases, Conventional Commits, zero secrets, and `check-rules.ts` compliance.
 - **Host check discovery (zero scripts):** Discover and run declared checks from `package.json` and `.github/workflows/*.yml` (typecheck, lint/format, affected tests, build/validators).
 - Mark `TASK.md` `status: done` and check off completed verification gates.
 

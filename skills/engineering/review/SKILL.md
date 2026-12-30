@@ -19,7 +19,7 @@ Audit the branch diff for bugs, security gaps, `rules/typescript/`, `principles/
 
 ### 1. Inspect the Full Branch Diff
 
-- Run `git diff <base_commit>...HEAD` (or `git diff` when invoked standalone), resolve exact matching rules/principles/specialists via `node <factory>/scripts/resolve-context.ts --diff <base_commit>`, and open only the matching sections in [`references/review-checklist.md`](./references/review-checklist.md).
+- Run `git diff <base_commit>...HEAD` (or `git diff` standalone), resolve inline rule checklists via `node <factory>/scripts/resolve-context.ts --diff <base_commit> --checklist`, run static rule checks via `node <factory>/scripts/check-rules.ts --diff <base_commit>`, and open matching sections in [`references/review-checklist.md`](./references/review-checklist.md).
 
 ### 2. Audit Bugs, Rules, Principles & Scalability
 
@@ -43,7 +43,7 @@ Summarize findings and fixes in a compact `Severity | File:Line | Rule/Principle
 
 ## Quality Gates
 
-- Zero unresolved bugs, security issues, or `rules/typescript/` / `principles/` violations remain in the diff.
+- Zero unresolved bugs, security issues, `check-rules.ts` errors, or `rules/typescript/` / `principles/` violations remain in the diff.
 - Any review-driven refactor preserves public contracts and passes all affected tests, typecheck, and formatting checks.
 - UI changes comply with repo-root `DESIGN.md` (when applicable).
 - **No-Echo discipline:** Output only the compact `Severity | File:Line | Rule/Principle | Fix / Status` verdict table without restating rule prose.

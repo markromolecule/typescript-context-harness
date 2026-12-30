@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "05"
 task_branch: "feat/019-harness-hardening-and-automated-loop"
 base_commit: "afa6f0e"
-status: planned
+status: done
 commit: ""
 created: "2026-12-30"
 tags: [task, phase, skills, agents, host-bootstrap]
@@ -37,10 +37,10 @@ tags: [task, phase, skills, agents, host-bootstrap]
 
 ## Tasks
 
-- [ ] 05.1: Update `context`, `grill-with-docs`, `plan`, `execute`, `review`, and `ship` skills + references for the 2-checkpoint loop, adaptive grilling (`auto-clear`), `approve-task.ts`, `resolve-context --checklist`, `check-rules.ts`, and host `pre-ship` + `archive-context.ts` (keep every `SKILL.md <= 120` lines).
-- [ ] 05.2: Update `pm-agent`, `architect-agent`, and `pr-agent` `AGENT.md` workflows and operating rules (keep only `sync-indexes.ts` factory-only).
-- [ ] 05.3: Update `templates/CONTEXT.md` (`auto-clear`), `templates/TASK.md` (approval metadata, `<= 70` lines), `scripts/lib/sync/host-bootstrap.ts`, and `scripts/tests/host-bootstrap.test.ts`.
-- [ ] 05.4: Update `evals/*/eval.json` scenarios if needed and verify `pnpm eval -- --skip-static` stays green.
+- [x] 05.1: Update `context`, `grill-with-docs`, `plan`, `execute`, `review`, and `ship` skills + references for the 2-checkpoint loop, adaptive grilling (`auto-clear`), `approve-task.ts`, `resolve-context --checklist`, `check-rules.ts`, and host `pre-ship` + `archive-context.ts` (keep every `SKILL.md <= 120` lines).
+- [x] 05.2: Update `pm-agent`, `architect-agent`, and `pr-agent` `AGENT.md` workflows and operating rules (keep only `sync-indexes.ts` factory-only).
+- [x] 05.3: Update `templates/CONTEXT.md` (`auto-clear`), `templates/TASK.md` (approval metadata, `<= 70` lines), `scripts/lib/sync/host-bootstrap.ts`, and `scripts/tests/host-bootstrap.test.ts`.
+- [x] 05.4: Update `evals/*/eval.json` scenarios if needed and verify `pnpm eval -- --skip-static` stays green.
 
 ## Verification
 

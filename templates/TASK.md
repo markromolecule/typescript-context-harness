@@ -8,6 +8,9 @@ context_brief: "{{context_brief_path}}"
 target_branch: "{{target_branch}}"
 task_branch: "{{task_branch}}"
 base_commit: "{{base_commit}}"
+approved_plan_hash: "" # stamped by scripts/approve-task.ts after user approval
+approved_at: ""
+approved_by: ""
 tags: [task]
 ---
 
