@@ -29,13 +29,14 @@
 
 ## Verification Matrix
 
-| Check / Surface        | Command / Workflow                       | Status             | Notes                   |
-| ---------------------- | ---------------------------------------- | ------------------ | ----------------------- |
-| Typecheck              | `<e.g., pnpm typecheck>`                 | `pass` / `n/a`     | `<scope or clean>`      |
-| Lint & Format          | `<e.g., pnpm lint && pnpm format:check>` | `pass` / `n/a`     | `<scope or clean>`      |
-| Tests (Unit / E2E)     | `<e.g., pnpm test>`                      | `pass` / `n/a`     | `<affected suites>`     |
-| Build / Validators     | `<e.g., pnpm build / validate:strict>`   | `pass` / `n/a`     | `<notes>`               |
-| GitHub Actions CI & PR | `gh pr checks --watch`                   | `pending` → `pass` | `<iterations / reruns>` |
+| Check / Surface        | Command / Workflow                       | Status             | Notes                        |
+| ---------------------- | ---------------------------------------- | ------------------ | ---------------------------- |
+| Typecheck              | `<e.g., pnpm typecheck>`                 | `pass` / `n/a`     | `<scope or clean>`           |
+| Lint & Format          | `<e.g., pnpm lint && pnpm format:check>` | `pass` / `n/a`     | `<scope or clean>`           |
+| Tests (Unit / E2E)     | `<e.g., pnpm test>`                      | `pass` / `n/a`     | `<affected suites>`          |
+| Runtime Verify         | `<API probes / Playwright / prod audit>` | `pass` / `n/a`     | `<endpoints, browser, prod>` |
+| Build / Validators     | `<e.g., pnpm build / validate:strict>`   | `pass` / `n/a`     | `<notes>`                    |
+| GitHub Actions CI & PR | `gh pr checks --watch`                   | `pending` → `pass` | `<iterations / reruns>`      |
 
 ## Docs, Risks & Rollback
 

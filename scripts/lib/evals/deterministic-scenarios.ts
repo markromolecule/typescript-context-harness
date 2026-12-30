@@ -576,6 +576,109 @@ async function verifyCircuitBreakerAndBranchGuard(
   });
 }
 
+async function verifyRootCauseAndProdChecks(
+  factoryRoot: string,
+): Promise<DeterministicScenarioResult> {
+  const [verifySkill, verifyPlaybook] = await Promise.all([
+    readFile(
+      path.join(factoryRoot, "skills/engineering/verify/SKILL.md"),
+      "utf8",
+    ),
+    readFile(
+      path.join(
+        factoryRoot,
+        "skills/engineering/verify/references/verification-playbook.md",
+      ),
+      "utf8",
+    ),
+  ]);
+
+  const docsOk =
+    verifySkill.includes("Pre-Gate") &&
+    verifySkill.includes("Root-Cause Brief") &&
+    verifySkill.includes("Playwright") &&
+    verifyPlaybook.includes("Symptom") &&
+    verifyPlaybook.includes("Root Cause") &&
+    verifyPlaybook.includes("System Impact") &&
+    verifyPlaybook.includes("Permanent Fix") &&
+    verifyPlaybook.includes("/healthz") &&
+    verifyPlaybook.includes("waitForTimeout");
+
+  return withTempDir("cf-eval-verify-rules-", async (tempDir) => {
+    const routeFile = path.join(tempDir, "src/routes/orders.route.ts");
+    const e2eFile = path.join(tempDir, "e2e/orders.spec.ts");
+    const hostDir = path.join(tempDir, "host-repo");
+    await Promise.all([
+      mkdir(path.dirname(routeFile), { recursive: true }),
+      mkdir(path.dirname(e2eFile), { recursive: true }),
+      mkdir(hostDir, { recursive: true }),
+    ]);
+
+    await Promise.all([
+      writeFile(
+        routeFile,
+        [
+          "export function handleError(res: { status: (c: number) => { json: (b: unknown) => void } }, err: Error): void {",
+          "  res.status(500).json({ error: err.stack });",
+          "}",
+        ].join("\n"),
+        "utf8",
+      ),
+      writeFile(
+        e2eFile,
+        [
+          'test.skip("flaky e2e", async () => {',
+          "  await page.waitForTimeout(500);",
+          "});",
+        ].join("\n"),
+        "utf8",
+      ),
+    ]);
+
+    const ruleRes = await checkTypeScriptRules({
+      cwd: tempDir,
+      files: ["src/routes/orders.route.ts", "e2e/orders.spec.ts"],
+      strict: true,
+    });
+    const errorIds = new Set(ruleRes.errors.map((e) => e.ruleId));
+    const rulesOk =
+      !ruleRes.passed &&
+      errorIds.has("no-error-stack-leak") &&
+      errorIds.has("no-focused-or-skipped-test") &&
+      errorIds.has("no-flaky-sleep");
+
+    await bootstrapHostRepository({
+      factoryRoot,
+      hostRoot: hostDir,
+      targets: parseTargetList("codex"),
+    });
+    const [verifyExported, playbookExported, agentsContent] = await Promise.all(
+      [
+        pathExists(path.join(hostDir, ".agents/skills/verify/SKILL.md")),
+        pathExists(
+          path.join(
+            hostDir,
+            ".agents/skills/verify/references/verification-playbook.md",
+          ),
+        ),
+        readFile(path.join(hostDir, "AGENTS.md"), "utf8"),
+      ],
+    );
+    const exportOk =
+      verifyExported &&
+      playbookExported &&
+      agentsContent.includes("→ verify → pre-ship");
+
+    const ok = docsOk && rulesOk && exportOk;
+    return {
+      passed: ok,
+      details: ok
+        ? "Pre-gated verify skill, anti-patch/stack-leak static checks, and host export passed."
+        : `verify scenario failed (docsOk=${docsOk}, rulesOk=${rulesOk}, exportOk=${exportOk}, errors=${[...errorIds].join(",")}).`,
+    };
+  });
+}
+
 export const DETERMINISTIC_SCENARIO_VERIFIERS: Readonly<
   Record<string, DeterministicScenarioVerifier>
 > = {
@@ -594,4 +697,6 @@ export const DETERMINISTIC_SCENARIO_VERIFIERS: Readonly<
     verifyAdversarialTestPreservesSignal,
   "autonomous-delivery/circuit-breaker-and-branch-guard":
     verifyCircuitBreakerAndBranchGuard,
+  "autonomous-delivery/verify-root-cause-and-prod-checks":
+    verifyRootCauseAndProdChecks,
 };

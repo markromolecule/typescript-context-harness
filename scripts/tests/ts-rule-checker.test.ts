@@ -166,3 +166,44 @@ test("checkTypeScriptSource catches any inside template interpolations, Record<s
     .map((e) => e.line);
   assert.deepEqual(anyLines, [1, 3, 4]);
 });
+
+test("checkTypeScriptSource flags focused/skipped tests, HTTP stack leaks, and flaky E2E sleeps", () => {
+  const badTest = [
+    'test.only("focused", async () => {});',
+    'it.skip("skipped", async () => {});',
+    "await page.waitForTimeout(500);",
+    "await driver.sleep(250);",
+  ].join("\n");
+
+  const testRes = checkTypeScriptSource("e2e/checkout.spec.ts", badTest);
+  assert.deepEqual(
+    testRes.errors.map((e) => e.ruleId),
+    ["no-focused-or-skipped-test", "no-focused-or-skipped-test"],
+  );
+  assert.deepEqual(
+    testRes.warnings.map((w) => w.ruleId),
+    ["no-flaky-sleep", "no-flaky-sleep"],
+  );
+
+  const leakyHandler = [
+    "export function handleError(err: Error, res: { json: (body: unknown) => void; status: (code: number) => { json: (body: unknown) => void } }, reply: { code: (c: number) => { send: (b: unknown) => void } }) {",
+    "  res.json({ error: err.message, stack: err.stack });",
+    "  res.status(500).json({ error: err.stack });",
+    "  reply.code(500).send({ stack: err.stack });",
+    "}",
+  ].join("\n");
+  const leakRes = checkTypeScriptSource("src/api/errors.ts", leakyHandler);
+  assert.deepEqual(
+    leakRes.errors.map((e) => e.ruleId),
+    ["no-error-stack-leak", "no-error-stack-leak", "no-error-stack-leak"],
+  );
+
+  // Audited rule-allow suppresses cleanly when reason is provided.
+  const allowedE2e = [
+    "// rule-allow:no-flaky-sleep testing intentional debounce timer",
+    "await page.waitForTimeout(300);",
+  ].join("\n");
+  const allowedRes = checkTypeScriptSource("e2e/debounce.spec.ts", allowedE2e);
+  assert.deepEqual(allowedRes.errors, []);
+  assert.deepEqual(allowedRes.warnings, []);
+});

@@ -51,6 +51,26 @@ test("bootstrapHostRepository creates AGENTS.md, CLAUDE.md, and synced skills id
         `Broken exported to-ship link: ${link}`,
       );
     }
+    const exportedVerify = path.join(
+      hostRoot,
+      ".agents/skills/verify/SKILL.md",
+    );
+    const exportedVerifyPlaybook = path.join(
+      hostRoot,
+      ".agents/skills/verify/references/verification-playbook.md",
+    );
+    assert.equal(await pathExists(exportedVerify), true);
+    assert.equal(await pathExists(exportedVerifyPlaybook), true);
+    const verifyContent = await readFile(exportedVerify, "utf8");
+    const verifyLinks = extractRelativeMarkdownLinks(verifyContent);
+    assert.ok(verifyLinks.includes("references/verification-playbook.md"));
+    for (const link of verifyLinks) {
+      assert.equal(
+        await pathExists(path.resolve(path.dirname(exportedVerify), link)),
+        true,
+        `Broken exported verify link: ${link}`,
+      );
+    }
     assert.equal(
       await pathExists(path.join(hostRoot, ".agents/skills/context/SKILL.md")),
       true,
@@ -102,6 +122,7 @@ test("bootstrapHostRepository preserves custom host AGENTS.md and CLAUDE.md with
     );
     assert.match(agentsContent, /Keep billing isolated\./);
     assert.match(agentsContent, /Mandatory `\/to-ship` 2-checkpoint loop/);
+    assert.match(agentsContent, /→ verify → pre-ship/);
     assert.match(agentsContent, /Pre-PR Review Gate/);
     assert.match(agentsContent, /resolve-context\.ts .*--checklist/);
     assert.match(agentsContent, /approve-task\.ts/);

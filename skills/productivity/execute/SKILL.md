@@ -7,7 +7,7 @@ tags: [execute, autonomous, delivery, workflow, commits]
 
 # Autonomous Phased Execution (Per-Phase Atomic Commits)
 
-Run an approved `TASK.md` from **Phase 01 through Phase N** with one atomic Conventional Commit per verified phase, then chain `test` and `review`. Pause at the **Pre-PR Review Gate (`⏸`)** before `ship` unless full auto-ship was opted in.
+Run an approved `TASK.md` from **Phase 01 through Phase N** with one atomic Conventional Commit per verified phase, then chain `test`, `review`, and `verify`. Pause at the **Pre-PR Review Gate (`⏸`)** before `ship` unless full auto-ship was opted in.
 
 ## Agent Role Ownership
 
@@ -34,7 +34,7 @@ For each phase (`01-*.md`, `02-*.md`, …, `N-*.md`) whose status is not `done`:
 
 ### 2. Circuit-Breaker Policy (Hard Stop Only When Required)
 
-Auto-diagnose and fix failures within scope up to **3 attempts** per failing check. **Stop and escalate ONLY when:**
+Auto-diagnose and fix failures within scope up to **3 attempts** per failing check. Write a 4-line **Root-Cause Brief** (`Symptom | Root Cause | System Impact | Permanent Fix + Regression Test`) before patching any failure (never apply blind symptom patches). **Stop and escalate ONLY when:**
 
 1. A verification check, pre-commit hook, test, or fix still fails after **3 attempts** (report exact command, error output, and root-cause hypothesis).
 2. Implementation uncovers a **new architectural fork** or **unconsidered product edge case** not covered by `CONTEXT.md` or accepted ADRs.
@@ -45,9 +45,10 @@ Auto-diagnose and fix failures within scope up to **3 attempts** per failing che
 Once Phase N is verified and committed, continue automatically:
 
 1. **Adversarial End-to-End Testing ([`test`](../../engineering/test/SKILL.md)):** Run targeted affected-module & failure-seeking E2E tests (never weaken failing assertions). If files change, create one focused `test(<scope>): ...` commit (scoped staging).
-2. **Full Rule & Principle Review ([`review`](../../engineering/review/SKILL.md)):** Run `node <factory>/scripts/check-rules.ts --diff <base_commit>` and audit `git diff <base_commit>...HEAD` against `rules/typescript/`, `principles/`, bugs, modularity, and `DESIGN.md`; auto-fix violations and re-verify (≤ 3 attempts). Create one focused `fix(<scope>): ...` or `refactor(<scope>): ...` commit if files change.
-3. **Mechanical Pre-Ship Check & Checkpoint 2 (`⏸`, Default Stop Before `ship`):** Run `node <factory>/scripts/check-gates.ts --gate pre-ship --task <TASK.md>` (works in both host and factory repos). Unless full auto-ship was opted in at Checkpoint 1, stop before pushing and show the **Phase Commit Review Table** (`Phase | Commit SHA | Subject | Files`) from `git log --reverse <base_commit>..HEAD`. Let the user inspect commits (`git show <sha>`), request fixes, or confirm running [`ship`](../ship/SKILL.md) to open 1 grouped PR.
-4. **Auto-Ship Fast-Forward (Explicit Opt-In Only):** When the user explicitly approved full auto-ship in `plan`, hand off directly to [`ship`](../ship/SKILL.md) (`pr-agent`) without pausing.
+2. **Full Rule & Principle Review ([`review`](../../engineering/review/SKILL.md)):** Run `node <factory>/scripts/check-rules.ts --diff <base_commit>` and audit `git diff <base_commit>...HEAD` for bugs, rules, principles, anti-patch discipline, and `DESIGN.md`; auto-fix root causes and re-verify (≤ 3 attempts). Create one focused `fix(<scope>): ...` or `refactor(<scope>): ...` commit if files change.
+3. **Pre-Gated Runtime & Production Verification ([`verify`](../../engineering/verify/SKILL.md)):** Run live API/endpoint probes, Playwright or Selenium browser flows (via the adaptive surface matrix), and senior-engineer production-readiness checks. Fix any defect only after a Root-Cause Brief and regression test (≤ 3 attempts).
+4. **Mechanical Pre-Ship Check & Checkpoint 2 (`⏸`, Default Stop Before `ship`):** Run `node <factory>/scripts/check-gates.ts --gate pre-ship --task <TASK.md>` (works in both host and factory repos). Unless full auto-ship was opted in at Checkpoint 1, stop before pushing and show the **Phase Commit Review Table** (`Phase | Commit SHA | Subject | Files`) from `git log --reverse <base_commit>..HEAD`. Let the user inspect commits (`git show <sha>`), request fixes, or confirm running [`ship`](../ship/SKILL.md) to open 1 grouped PR.
+5. **Auto-Ship Fast-Forward (Explicit Opt-In Only):** When the user explicitly approved full auto-ship in `plan`, hand off directly to [`ship`](../ship/SKILL.md) (`pr-agent`) without pausing.
 
 ## Quality Gates
 

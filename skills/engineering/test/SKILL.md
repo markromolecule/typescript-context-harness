@@ -21,7 +21,7 @@ Test affected boundaries end-to-end and try to break the implementation to surfa
 
 Do **not** write tests solely to rubber-stamp the happy-path deliverables in `TASK.md`. Probe real end-to-end flows and adversarial failure modes:
 
-- **Bug inside agreed spec:** Fix the production code (≤ 3 attempts) and re-run affected tests until green.
+- **Bug inside agreed spec:** Write the 4-line **Root-Cause Brief** (`Symptom | Root Cause | System Impact | Permanent Fix + Regression Test` per [`verification-playbook.md`](../verify/references/verification-playbook.md)) before editing production code (≤ 3 attempts). Fix sibling callers and never slap on symptom patches (`?.` hacks, silent returns, `waitForTimeout`).
 - **Unconsidered product edge case / spec gap:** Keep the finding intact and escalate to the user (update `CONTEXT.md` / ADR) rather than guessing.
 - **Never** weaken assertions, skip tests, or delete legitimate failing checks just to force a pass.
 
@@ -43,7 +43,8 @@ Consult [`references/adversarial-testing.md`](./references/adversarial-testing.m
 
 ### 3. Verify Failure Sensitivity, Run Suites & Triage Failures
 
-- **Prove tests can fail (critical invariants):** Verify failure sensitivity on the 1-2 highest-risk invariants per contract via **TDD red→green** or a **Targeted Mutation Probe** ([`adversarial-testing.md`](./references/adversarial-testing.md)). Temporarily break the invariant, confirm the test fails, then revert and re-run green; rewrite any test that stays green.
+- **Verify root cause before writing fixes:** When a test fails, trace the root cause and check sibling callers before editing code. Never patch symptoms or skip tests.
+- **Verify failure sensitivity (critical invariants):** Confirm the 1-2 highest-risk invariants fail when broken via **TDD red→green** or a **Targeted Mutation Probe** ([`adversarial-testing.md`](./references/adversarial-testing.md)). Revert the probe and confirm green.
 - Execute only the affected test files/suites first, then run the full project test/typecheck gate if fast and applicable.
 - For any failure: diagnose root cause, distinguish **code bug** (fix & re-run, ≤ 3 attempts) vs. **unconsidered use case** (pause & escalate to user).
 - **Atomic test commit (on phased `task_branch`):** If test files changed, stage only those files and create one focused `test(<scope>): ...` commit before handing off to [`review`](../review/SKILL.md).

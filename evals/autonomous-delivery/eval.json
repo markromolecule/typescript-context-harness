@@ -2,11 +2,12 @@
   "$schema": "../../schemas/eval.schema.json",
   "id": "autonomous-delivery",
   "title": "Autonomous Post-Plan Delivery Pipeline Evaluation",
-  "description": "Verifies that approving TASK.md drives continuous Phase 01 -> N execution, targeted adversarial E2E testing without weakened assertions, rule/principle review with auto-fixes, host-first endpoint documentation, and safe task_branch-only shipping with a 3-attempt circuit-breaker.",
+  "description": "Verifies that approving TASK.md drives continuous Phase 01 -> N execution, targeted adversarial E2E testing without weakened assertions, rule/principle review, pre-gated runtime/production verification with root-cause fixes, host-first endpoint docs, and safe task_branch-only shipping.",
   "targetSkills": [
     "skills/productivity/execute/SKILL.md",
     "skills/engineering/test/SKILL.md",
     "skills/engineering/review/SKILL.md",
+    "skills/engineering/verify/SKILL.md",
     "skills/productivity/ship/SKILL.md"
   ],
   "targetAgents": [
@@ -148,7 +149,33 @@
           "description": "Stops autonomously after 3 failed fix attempts and reports the exact failing command, error output, and root-cause hypothesis to the user."
         }
       ]
+    },
+    {
+      "id": "verify-root-cause-and-prod-checks",
+      "name": "Pre-Gated Runtime Verification, Anti-Patch Static Rules, and Root-Cause Brief",
+      "prompt": "Run $verify after $test and $review pass on a feature adding POST /api/webhooks and a React settings form.",
+      "preconditions": [
+        "Typecheck, unit tests, and check-rules.ts pass on task_branch",
+        "Playwright or live endpoint verification is required before pre-ship"
+      ],
+      "assertions": [
+        {
+          "id": "pre-gates-browser-and-runtime-checks",
+          "type": "workflow",
+          "description": "Requires typecheck, unit tests, and check-rules.ts to pass before running Playwright/Selenium or live endpoint probes."
+        },
+        {
+          "id": "flags-anti-patch-and-stack-leak-defects",
+          "type": "guardrail",
+          "description": "Static TypeScript rule audit flags focused/skipped tests, HTTP error.stack leaks, and flaky waitForTimeout/driver.sleep waits under --strict."
+        },
+        {
+          "id": "enforces-root-cause-brief-and-host-export",
+          "type": "artifact",
+          "description": "verify/SKILL.md and references/verification-playbook.md enforce the 4-line Root-Cause Brief, probe endpoints/browser/prod readiness, and export cleanly to host repositories."
+        }
+      ]
     }
   ],
-  "tags": ["execute", "test", "review", "ship", "autonomous", "e2e"]
+  "tags": ["execute", "test", "review", "verify", "ship", "autonomous", "e2e"]
 }

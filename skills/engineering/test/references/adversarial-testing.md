@@ -15,7 +15,7 @@ Tests that only mirror the happy-path deliverable checklist confirm what you _al
 
 - **Prefer real integrated boundaries over over-mocking:** Exercise the real path end-to-end (route → validation → auth → service → DAL/test DB → DTO). Mock only true external I/O (third-party APIs, queues, clocks) via DIP/LSP-compliant fakes.
 - **Treat a failing test as a WIN:** When an adversarial or E2E test fails, you discovered either:
-  1. **A real bug within agreed behavior** → fix the production code cleanly and re-run affected tests (up to 3 attempts), **or**
+  1. **A real bug within agreed behavior** → write the 4-line Root-Cause Brief (`Symptom | Root Cause | System Impact | Permanent Fix + Regression Test`). Fix the defect across all callers (never patch symptoms) and re-run tests (up to 3 attempts), **or**
   2. **An unconsidered edge case or spec gap** not covered in `CONTEXT.md` / ADRs → preserve the finding/test and escalate to the user for a decision.
 - **Hard prohibition:** Never weaken assertions, add `.skip`, or delete a legitimate failing test just to make CI green.
 

@@ -36,6 +36,7 @@ updated: 2026-12-30
 | `ADR-0017` | Per-Phase Atomic Commits, Hook-Safe Phase Slicing & Pre-PR Review Gate                     | `accepted`   | [`ADR-0017-per-phase-atomic-commits-and-pre-pr-review-gate.md`](../adr/ADR-0017-per-phase-atomic-commits-and-pre-pr-review-gate.md)     | `per-phase-atomic-commits`                  |
 | `ADR-0018` | Two-Checkpoint Automated Loop, Hardened Gates & Host Pre-Ship Parity                       | `accepted`   | [`ADR-0018-two-checkpoint-automated-loop-and-hardened-gates.md`](../adr/ADR-0018-two-checkpoint-automated-loop-and-hardened-gates.md)   | `harness-hardening-and-automated-loop`      |
 | `ADR-0019` | Three-Layer Rule Enforcement & Hybrid Executable Eval Runner                               | `accepted`   | [`ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md`](../adr/ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md)       | `harness-hardening-and-automated-loop`      |
+| `ADR-0020` | Runtime Verify Stage, Root-Cause Protocol & Anti-Patch Static Checks                       | `accepted`   | [`ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md`](../adr/ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md)   | `verify-skill-and-root-cause-rigor`         |
 
 ## Key Codebase Pointers
 
