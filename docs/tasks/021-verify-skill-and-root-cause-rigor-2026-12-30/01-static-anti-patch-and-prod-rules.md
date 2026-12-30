@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "01"
 task_branch: "feat/021-verify-skill-and-root-cause-rigor"
 base_commit: "d367b32"
-status: planned
+status: done
 commit: ""
 created: "2026-12-30"
 tags: [task, phase, rules, static-analysis]
@@ -33,10 +33,10 @@ tags: [task, phase, rules, static-analysis]
 
 ## Tasks
 
-- [ ] 01.1: Add `no-focused-or-skipped-test` (error on `.only(` / `.skip(` in `*.test.ts` / `*.spec.ts`) to `scripts/lib/rules/ts-rule-checker.ts`.
-- [ ] 01.2: Add `no-error-stack-leak` (error on `.stack` sent inside HTTP response payloads in non-test files) and `no-flaky-sleep` (warning on `waitForTimeout(` or `setTimeout` sleep promises in test/E2E files).
-- [ ] 01.3: Register all 3 rule IDs in `KNOWN_ALLOWABLE_RULES` and verify `// rule-allow:<id> <reason>` support.
-- [ ] 01.4: Add unit tests in `scripts/tests/ts-rule-checker.test.ts` and self-audit `scripts/**/*.ts` with `--strict`.
+- [x] 01.1: Add `no-focused-or-skipped-test` (error on `.only(` / `.skip(` in `*.test.ts` / `*.spec.ts`) to `scripts/lib/rules/ts-rule-checker.ts`.
+- [x] 01.2: Add `no-error-stack-leak` (error on `.stack` sent inside HTTP response payloads in non-test files) and `no-flaky-sleep` (warning on `waitForTimeout(` or `setTimeout` sleep promises in test/E2E files).
+- [x] 01.3: Register all 3 rule IDs in `KNOWN_ALLOWABLE_RULES` and verify `// rule-allow:<id> <reason>` support.
+- [x] 01.4: Add unit tests in `scripts/tests/ts-rule-checker.test.ts` and self-audit `scripts/**/*.ts` with `--strict`.
 
 ## Verification
 

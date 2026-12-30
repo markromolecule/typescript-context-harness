@@ -12,9 +12,12 @@ export type StaticTsRuleId =
   | "no-packages-importing-apps"
   | "no-route-importing-db"
   | "no-hardcoded-secret"
+  | "no-focused-or-skipped-test"
+  | "no-error-stack-leak"
   | "invalid-rule-allow"
   | "no-double-cast"
-  | "no-console-log";
+  | "no-console-log"
+  | "no-flaky-sleep";
 
 export interface StaticRuleFinding {
   readonly ruleId: StaticTsRuleId;
@@ -51,6 +54,7 @@ interface MaskedSource {
 
 const TS_FILE_PATTERN = /\.[cm]?tsx?$/i;
 const TEST_FILE_PATTERN = /\.(?:test|spec)\.[cm]?tsx?$/i;
+const E2E_PATH_PATTERN = /(?:^|\/)(?:e2e|playwright|selenium)\//i;
 const ROUTE_OR_CONTROLLER_PATTERNS: readonly RegExp[] = [
   /(?:^|\/)(?:routes|controllers)\//i,
   /\.(?:route|routes|controller)\.[cm]?tsx?$/i,
@@ -65,14 +69,31 @@ const KNOWN_ALLOWABLE_RULES = new Set<string>([
   "no-packages-importing-apps",
   "no-route-importing-db",
   "no-hardcoded-secret",
+  "no-focused-or-skipped-test",
+  "no-error-stack-leak",
   "no-double-cast",
   "no-console-log",
+  "no-flaky-sleep",
 ]);
 
 const EXPLICIT_ANY_PATTERN =
   /(?:\bas\s+any\b|:\s*any\b|\bany\s*\[\s*\]|<\s*any\s*>|,\s*any\s*>|\bArray\s*<\s*any\s*>)/;
 const DOUBLE_CAST_PATTERN = /\bas\s+unknown\s+as\b/;
 const CONSOLE_LOG_PATTERN = /\bconsole\.log\s*\(/;
+const FOCUSED_OR_SKIPPED_TEST_PATTERNS: readonly RegExp[] = [
+  /\b(?:test|it|describe)\.(?:only|skip)\s*\(/,
+  /\b(?:fit|fdescribe|xit|xdescribe|xtest)\s*\(/,
+];
+const ERROR_STACK_LEAK_PATTERNS: readonly RegExp[] = [
+  /\b(?:res|reply|response)\.(?:json|send)\s*\([^)]*\.\s*stack\b/,
+  /\b(?:Response|NextResponse)\.json\s*\([^)]*\.\s*stack\b/,
+  /\bc\.json\s*\([^)]*\.\s*stack\b/,
+];
+const FLAKY_SLEEP_PATTERNS: readonly RegExp[] = [
+  /\bwaitForTimeout\s*\(/,
+  /\bdriver\.sleep\s*\(/,
+  /\bnew\s+Promise\s*\([^)]*\bsetTimeout\b/,
+];
 const IMPORT_SPECIFIER_PATTERN =
   /(?:from\s+|import\s*\(\s*|require\s*\(\s*)["']([^"']+)["']/g;
 const APPS_IMPORT_PATTERNS: readonly RegExp[] = [
@@ -490,6 +511,7 @@ export function checkTypeScriptSource(
   const rawLines = normalizedSource.split("\n");
   const maskedLines = masked.split("\n");
   const isTestFile = TEST_FILE_PATTERN.test(normalizedPath);
+  const isE2eFile = E2E_PATH_PATTERN.test(normalizedPath);
   const isCliScript =
     SCRIPTS_CLI_PATH_PATTERN.test(normalizedPath) ||
     (rawLines[0] ?? "").startsWith("#!");
@@ -566,7 +588,41 @@ export function checkTypeScriptSource(
       }
     }
 
-    // 6. Heuristic warnings
+    // 6. Test integrity & production error-leak checks
+    if (
+      (isTestFile || isE2eFile) &&
+      FOCUSED_OR_SKIPPED_TEST_PATTERNS.some((pattern) =>
+        pattern.test(maskedLine),
+      )
+    ) {
+      pushFinding({
+        ruleId: "no-focused-or-skipped-test",
+        severity: "error",
+        filePath: normalizedPath,
+        line: lineNo,
+        message:
+          "Do not commit focused (.only) or skipped (.skip) tests; fix the root cause instead.",
+        ruleRef: "rules/typescript/api/testing.md",
+      });
+    }
+
+    if (
+      !isTestFile &&
+      !isCliScript &&
+      ERROR_STACK_LEAK_PATTERNS.some((pattern) => pattern.test(maskedLine))
+    ) {
+      pushFinding({
+        ruleId: "no-error-stack-leak",
+        severity: "error",
+        filePath: normalizedPath,
+        line: lineNo,
+        message:
+          "Do not serialize error stack traces into HTTP responses; map typed safe errors.",
+        ruleRef: "rules/typescript/common/error-handling.md",
+      });
+    }
+
+    // 7. Heuristic warnings
     if (DOUBLE_CAST_PATTERN.test(maskedLine)) {
       pushFinding({
         ruleId: "no-double-cast",
@@ -588,6 +644,21 @@ export function checkTypeScriptSource(
         message:
           "Avoid console.log in application modules; use the structured logger.",
         ruleRef: "rules/typescript/common/observability-and-logging.md",
+      });
+    }
+
+    if (
+      (isTestFile || isE2eFile) &&
+      FLAKY_SLEEP_PATTERNS.some((pattern) => pattern.test(maskedLine))
+    ) {
+      pushFinding({
+        ruleId: "no-flaky-sleep",
+        severity: "warning",
+        filePath: normalizedPath,
+        line: lineNo,
+        message:
+          "Avoid fixed sleep waits (waitForTimeout/driver.sleep); await deterministic state or assertions.",
+        ruleRef: "rules/typescript/ui/testing-ui.md",
       });
     }
   }
