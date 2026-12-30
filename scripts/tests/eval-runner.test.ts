@@ -23,10 +23,10 @@ test("runEvalSuites executes all repository eval.json suites deterministically",
     (sum, suite) => sum + suite.scenarios.length,
     0,
   );
-  assert.equal(totalScenarios, 10);
+  assert.equal(totalScenarios, 11);
   assert.match(
     formatEvalReportCompact(report),
-    /PASS \[eval:deterministic\] 10\/10/,
+    /PASS \[eval:deterministic\] 11\/11/,
   );
 });
 

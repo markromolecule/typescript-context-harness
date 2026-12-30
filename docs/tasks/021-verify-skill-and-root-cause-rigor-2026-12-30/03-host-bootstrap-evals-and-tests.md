@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "03"
 task_branch: "feat/021-verify-skill-and-root-cause-rigor"
 base_commit: "d367b32"
-status: planned
+status: done
 commit: ""
 created: "2026-12-30"
 tags: [task, phase, scripts, evals, tests]
@@ -35,10 +35,10 @@ tags: [task, phase, scripts, evals, tests]
 
 ## Tasks
 
-- [ ] 03.1: Update `scripts/lib/sync/host-bootstrap.ts` to include `verify` in the managed workflow flow.
-- [ ] 03.2: Extend `scripts/tests/host-bootstrap.test.ts` to verify exported `verify/SKILL.md`, `verification-playbook.md`, all rewritten portable links, and `verify` in host `AGENTS.md`.
-- [ ] 03.3: Add `skills/engineering/verify/SKILL.md` and `verify-root-cause-and-prod-checks` to `evals/autonomous-delivery/eval.json`, implement its verifier in `deterministic-scenarios.ts`, and update `eval-runner.test.ts` count (`10` -> `11`).
-- [ ] 03.4: Run `pnpm typecheck && pnpm test && pnpm eval -- --skip-static && pnpm check:rules -- --diff origin/main --strict`.
+- [x] 03.1: Update `scripts/lib/sync/host-bootstrap.ts` to include `verify` in the managed workflow flow.
+- [x] 03.2: Extend `scripts/tests/host-bootstrap.test.ts` to verify exported `verify/SKILL.md`, `verification-playbook.md`, all rewritten portable links, and `verify` in host `AGENTS.md`.
+- [x] 03.3: Add `skills/engineering/verify/SKILL.md` and `verify-root-cause-and-prod-checks` to `evals/autonomous-delivery/eval.json`, implement its verifier in `deterministic-scenarios.ts`, and update `eval-runner.test.ts` count (`10` -> `11`).
+- [x] 03.4: Run `pnpm typecheck && pnpm test && pnpm eval -- --skip-static && pnpm check:rules -- --diff origin/main --strict`.
 
 ## Verification
 
