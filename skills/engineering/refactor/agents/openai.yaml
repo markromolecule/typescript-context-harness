@@ -1,4 +1,4 @@
 interface:
   display_name: "Modular Refactoring"
-  short_description: "Decompose complex code into modular, maintainable files"
-  default_prompt: "Use $refactor to modularize and decompose the specified code files while preserving contracts."
+  short_description: "Split mixed-concern TypeScript files into focused modules without breaking contracts"
+  default_prompt: "Use $refactor to load matched rules via resolve-context.ts, split oversized TypeScript files into clean modules, preserve public contracts, and verify checks."

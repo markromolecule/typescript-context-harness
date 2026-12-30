@@ -1,4 +1,4 @@
 interface:
   display_name: "Review"
-  short_description: "Audit branch diffs for bugs, TypeScript rules, principles, modularity, and DESIGN.md compliance with auto-fixes"
-  default_prompt: "Use $review to audit the branch diff against references/review-checklist.md, rules/typescript/, principles/, and DESIGN.md (if UI touched), auto-fix bugs and modularity/rule violations (up to 3 cycles) while re-running affected tests, and report a concise verdict."
+  short_description: "Audit diffs with check-rules.ts, TypeScript rules, anti-patch checks, and DESIGN.md"
+  default_prompt: "Use $review to run check-rules.ts and audit git diff against references/review-checklist.md, fix root causes across callers (<= 3 cycles), and hand off to $verify."

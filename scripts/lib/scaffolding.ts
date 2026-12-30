@@ -91,11 +91,36 @@ export async function scaffoldArtifact(
     const base = `${roots.skills}/productivity/${slug}`;
     files.set(
       `${base}/SKILL.md`,
-      `---\nname: ${slug}\ndescription: TODO: Describe when to use this skill.\ntags: [${slug}]\n---\n\n# ${title}\n\n## Workflow\n\n- TODO: Define the skill workflow.\n`,
+      [
+        "---",
+        `name: ${slug}`,
+        `description: "Describe what ${slug} does, when to use it, and when not to use it."`,
+        `tags: [${slug}]`,
+        "---",
+        "",
+        `# ${title}`,
+        "",
+        "State what this skill does in one direct sentence.",
+        "",
+        "## Role & Scope",
+        "",
+        "- **Owner:** [`architect-agent`](../../../agents/architect-agent/AGENT.md).",
+        "- **Use when:** State exact trigger conditions. **Do not use for:** State explicit exclusions.",
+        "",
+        "## Workflow",
+        "",
+        "1. **Step one:** Describe the first verifiable action.",
+        "",
+        "## Output & Guards",
+        "",
+        "- **Output:** State the exact output format or artifact.",
+        "- **Guards:** State non-negotiable failure and stop conditions.",
+        "",
+      ].join("\n"),
     );
     files.set(
       `${base}/agents/openai.yaml`,
-      `interface:\n  display_name: "${title}"\n  short_description: "TODO: Describe this skill in one short sentence."\n  default_prompt: "Use $${slug} to TODO: describe the requested workflow."\n`,
+      `interface:\n  display_name: "${title}"\n  short_description: "Describe ${slug} in under 120 characters"\n  default_prompt: "Use $${slug} to execute the verified ${slug} workflow and report the output."\n`,
     );
   } else if (kind === "rule") {
     if (options.domain !== undefined) validateSlug(options.domain, "domain");

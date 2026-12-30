@@ -5,6 +5,7 @@ import path from "node:path";
 import test from "node:test";
 
 import { scaffoldArtifact } from "../lib/scaffolding.ts";
+import { validateSkillIntegrity } from "../lib/validators/skill-integrity.ts";
 
 test("scaffoldArtifact creates every supported artifact with its companions", async () => {
   const rootDir = await mkdtemp(path.join(os.tmpdir(), "cf-scaffold-"));
@@ -31,10 +32,31 @@ test("scaffoldArtifact creates every supported artifact with its companions", as
       "skills/productivity/new-skill/SKILL.md",
       "skills/productivity/new-skill/agents/openai.yaml",
     ]);
-    assert.match(
-      await readFile(path.join(rootDir, skill.createdPaths[0]!), "utf8"),
-      /name: new-skill/,
+    const skillMd = await readFile(
+      path.join(rootDir, skill.createdPaths[0]!),
+      "utf8",
     );
+    assert.match(skillMd, /name: new-skill/);
+    assert.match(skillMd, /## Role & Scope/);
+    assert.match(skillMd, /## Workflow/);
+    assert.match(skillMd, /## Output & Guards/);
+    const { mkdir } = await import("node:fs/promises");
+    await mkdir(path.join(rootDir, "agents/architect-agent"), {
+      recursive: true,
+    });
+    const { writeFile } = await import("node:fs/promises");
+    await writeFile(
+      path.join(rootDir, "agents/architect-agent/AGENT.md"),
+      "---\nname: architect-agent\n---\n# Architect\n",
+      "utf8",
+    );
+    const skillCheck = await validateSkillIntegrity(
+      rootDir,
+      skill.createdPaths[0]!,
+      skillMd,
+      { name: "new-skill", tags: ["new-skill"] },
+    );
+    assert.deepEqual(skillCheck.findings, []);
 
     const globalRule = await scaffoldArtifact({
       rootDir,

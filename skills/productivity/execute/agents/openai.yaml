@@ -1,4 +1,4 @@
 interface:
   display_name: "Execute"
-  short_description: "Execute approved TASK.md phases with 1 atomic Conventional Commit per phase, test/review/verify, and Pre-PR Review Gate"
-  default_prompt: "Use $execute to verify HEAD matches task_branch, commit planning docs if uncommitted, run Phases 01 through N with one hook-passing Conventional Commit per verified phase, chain test, review, and verify, and pause at the Pre-PR Review Gate (or auto-ship if explicitly opted in)."
+  short_description: "Run approved TASK.md phases atomically, chain test/review/verify, and gate pre-ship"
+  default_prompt: "Use $execute after pre-execute passes to commit Phases 01..N atomically, chain $test, $review, and $verify, run pre-ship, and pause at Checkpoint 2."

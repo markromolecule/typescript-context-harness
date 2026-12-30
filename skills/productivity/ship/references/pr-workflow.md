@@ -1,127 +1,56 @@
-# Zero-Script PR & CI Verification Workflow (`pr-agent`)
+# Zero-Script PR, CI & Release Playbook (`pr-agent`)
 
-Run PR creation, CI verification, review triage, clean base sync, and Merge-Ready handoff with **native `git` and `gh` CLI only**. Add zero custom scripts to consumer repos.
+Run PR authoring, CI watching, review triage, base sync, and opt-in release tagging using native `git` and `gh` CLI only. Add zero custom wrapper scripts to host repos.
 
-```text
-Iteration 0 (Preflight) ──► Push & Open/Update PR (templates/PR.md)
-                                      │
-                                      ▼
-                     Watch CI & PR State (gh pr checks --watch)
-                                      │
-          ┌───────────────────────────┼───────────────────────────┐
-          ▼                           ▼                           ▼
-   All Checks Green            Failing Check / Review       Circuit-Breaker
-   & Reviews Resolved          or Base Branch BEHIND        (3 tries / repeat /
-          │                           │                      conflict / spec)
-          ▼                           ▼                           │
-  Update PR Matrix &          Triage → Fix Locally →              ▼
-  STOP at Merge-Ready         Commit fix(...) & Push       Halt & Escalate
-  (Never Auto-Merge)          ──► Re-watch (≤ 3 loops)     Diagnostic Brief
-```
+## 1. Preflight, `CHANGELOG.md` & PR Creation (Iteration 0)
 
-## 1. Iteration 0: Zero-Script Local Preflight, `CHANGELOG.md` & PR Authoring
+1. **`CHANGELOG.md` (`[Unreleased]` only):** Add user-readable bullets under `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, or `Security` (scaffold from [`templates/CHANGELOG.md`](../../../../templates/CHANGELOG.md) if missing). Skip only for typo or formatting-only chores. Never create or push a version tag during PR shipping.
+2. **Gates & archival (all repos):** Run `node <factory>/scripts/archive-context.ts --context <CONTEXT.md> --status shipped`, commit ship docs (`docs(ship): ...`), audit commit subjects via `git log --reverse --format="%h %s" <base_commit>..HEAD` against [`rules/global/git-commit.md`](../../../../rules/global/git-commit.md), and run `node <factory>/scripts/check-gates.ts --gate pre-ship --task <TASK.md>` plus repo CI checks from `package.json` and `.github/workflows/*.yml`.
+3. **Push & open 1 grouped PR:** Push via `git push -u origin <task_branch>` (no force-push, no `--no-verify`). Verify `gh auth status` and check for an existing PR (`gh pr view --json number,url,title`). Use a Conventional Commit `--title` (`<= 72` chars, no trailing period) and filled [`templates/PR.md`](../../../../templates/PR.md) (including `Phase Commits` and `Runtime Verify`) via `--body-file -`:
+   ```bash
+   gh pr create --base <target_branch> --title "<type>(<scope>): <subject>" --body-file - <<'EOF'
+   <filled templates/PR.md>
+   EOF
+   # Update existing PR:
+   gh pr edit --title "<type>(<scope>): <subject>" --body-file - <<'EOF'
+   <updated templates/PR.md>
+   EOF
+   ```
+   If `gh` is unavailable or unauthenticated, stop after pushing and print the Conventional Commit title, filled PR body, and copy-ready `gh pr create` command.
 
-1. **Document user-facing changes in `CHANGELOG.md` (`[Unreleased]` only, never tag here):**
-   - Update repo-root `CHANGELOG.md` under `## [Unreleased]` using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) categories (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`).
-   - If the repo has no `CHANGELOG.md`, scaffold it from [`templates/CHANGELOG.md`](../../../../templates/CHANGELOG.md) and drop unused empty placeholder bullets under `[Unreleased]`.
-   - Skip `CHANGELOG.md` edits **only** for non-user-facing formatting/typo-only chores. **Never** promote `[Unreleased]` to a version number or create/push a Git tag during normal PR shipping.
-2. **Discover host checks & run mechanical pre-ship gate (all repos):** Run `node <factory>/scripts/check-gates.ts --gate pre-ship --task <TASK.md>` (branch, phase completion, commits, secrets, and `check-rules.ts`). Also run `node <factory>/scripts/archive-context.ts --context <CONTEXT.md> --status shipped` in both host and factory repos. Inspect `package.json` and `.github/workflows/*.yml` to run CI checks locally before pushing.
-3. **Verify branch, per-phase commits & diff hygiene:**
-   - Confirm `git symbolic-ref --quiet --short HEAD` matches `task_branch` (never `main`/`master`).
-   - Run `git status --short` and `git diff --stat`. Never stage secrets (`.env`, keys, tokens), debug dumps, or unrelated local edits.
-   - Stage remaining ship-stage docs (`CHANGELOG.md`, docs, archive/indexes, `TASK.md` SHAs and `status: done`) via scoped `git add` into one `docs(...)` or `chore(ship): ...` commit if dirty. Keep all prior per-phase commits intact.
-   - Audit every branch commit subject (`git log --reverse --format="%h %s" <base_commit>..HEAD`) against [`rules/global/git-commit.md`](../../../../rules/global/git-commit.md); fix locally before pushing if any subject fails.
-4. **Push & open/update 1 grouped PR from [`templates/PR.md`](../../../../templates/PR.md):**
-   - Push cleanly: `git push -u origin <task_branch>` (never force-push, never `--no-verify`).
-   - Verify `gh auth status`. Check for an existing PR via `gh pr view --json number,url,title`.
-   - Use an explicit Conventional Commit PR title (`<type>(<optional-scope>): <subject>`, ≤ 72 chars, no trailing period). Fill [`templates/PR.md`](../../../../templates/PR.md) (including the **Phase Commits** table from `git log --reverse --format="%h %s" <base_commit>..HEAD`) via `--body-file -` so zero temp files remain:
-     ```bash
-     # New PR:
-     gh pr create --base <target_branch> --title "<type>(<scope>): <subject>" --body-file - <<'EOF'
-     <filled templates/PR.md body>
-     EOF
-
-     # Existing PR:
-     gh pr edit --title "<type>(<scope>): <subject>" --body-file - <<'EOF'
-     <updated templates/PR.md body>
-     EOF
-     ```
-   - **Host PR template hint:** Host repos may copy [`templates/PR.md`](../../../../templates/PR.md) verbatim to `.github/pull_request_template.md` during setup/bootstrapping; do not silently modify unrelated `.github/` files during an unrelated feature PR.
-   - **Fallback when `gh` is unavailable or unauthenticated:** Stop after `git push -u origin <task_branch>`. Output the Conventional Commit PR title, the filled `templates/PR.md` body, and a copy-ready `gh pr create` command.
-
-## 2. Watch CI/CD & Inspect PR State
-
-Run native `gh` CLI queries directly (no polling scripts or `sleep` loops):
+## 2. Native `gh` Watch & Inspection Commands
 
 ```bash
-# Wait for all CI/PR checks to settle (omit --fail-fast so parallel failures surface in 1 iteration)
 gh pr checks --watch
-
-# Inspect mergeability, branch drift, check rollup, and review decision
 gh pr view --json number,url,state,mergeStateStatus,reviewDecision,statusCheckRollup,reviews,comments
-
-# Fetch failing workflow logs directly when any check fails
 gh run list --branch <task_branch> --limit 5
 gh run view <run-id> --log-failed
-
-# Inspect inline PR review comments (bots & human reviewers)
 gh api repos/{owner}/{repo}/pulls/<number>/comments --jq '.[] | {id, path, line, user: .user.login, body}'
 ```
 
-## 3. Iteration Triage & Remediation Matrix (Max 3 Iterations)
+## 3. Triage & Remediation Matrix (`<= 3` Fix Cycles)
 
-Classify every failure or feedback item before editing code:
+| Signal                                    | Action                                                                                                         | Budget / Guard                               |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| **CI code, test, lint, or build failure** | Read `--log-failed`, reproduce locally, write Root-Cause Brief, fix root cause, commit `fix(...)`, push.       | `+1` fix cycle (max `3` total).              |
+| **PR title / metadata failure**           | Fix via `gh pr edit --title` or `--body-file -` and re-watch.                                                  | No commit; does not burn fix budget.         |
+| **Transient CI / infra flake**            | Confirm zero code/test defects in logs, then run `gh run rerun <run-id> --failed`.                             | Max `1` rerun; treat repeat as real failure. |
+| **Actionable review comment**             | Concrete bug, lint, or rule issue in scope: fix locally, add regression test, push `fix(...)`, reply with SHA. | Shares `<= 3` fix-cycle budget.              |
+| **Design / product review comment**       | Preserve thread and escalate to user with recommendation.                                                      | Immediate stop (`⏸`).                        |
+| **Base branch drift (`BEHIND`, clean)**   | Run `git fetch origin <base> && git merge --no-edit origin/<base>`, re-verify, push.                           | Never rebase or force-push.                  |
+| **Merge conflict (`DIRTY`)**              | Run `git merge --abort` immediately and escalate to user.                                                      | Immediate stop (`⏸`).                        |
 
-| Signal / Condition                                | Agent Action                                                                                                                                      | Budget / Guardrail                                                               |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| **CI code, test, lint, type, or build failure**   | Read `gh run view <run-id> --log-failed`, reproduce locally, fix root cause (never weaken tests/CI), re-verify locally, commit `fix(...)`, push.  | Counts as `+1` fix iteration (max **3** total).                                  |
-| **PR title / metadata check failure**             | Fix in place via `gh pr edit --title "<conventional title>"` or `--body-file -`, then re-watch checks.                                            | No new commit needed; does not burn code-fix budget.                             |
-| **Transient CI / infra flake** (runner/network)   | Confirm logs show zero code/test defects, then rerun failed jobs once via `gh run rerun <run-id> --failed`.                                       | Max **1** flake rerun per run; if rerun fails, treat as real defect or escalate. |
-| **Actionable PR review comment** (bot or human)   | Concrete bug, lint, or rule violation within `CONTEXT.md` scope → fix locally, add regression test if bug, push `fix(...)`, reply citing SHA.     | Shares the **≤ 3** fix-iteration budget.                                         |
-| **Design / product / disputed review comment**    | Do **not** guess or push speculative refactors; preserve the thread and escalate to the user with the comment and recommendation.                 | Immediate escalation (`⏸`).                                                      |
-| **Base branch drift (`BEHIND`, clean merge)**     | Run `git fetch origin <target_branch> && git merge --no-edit origin/<target_branch>` (never rebase/force-push), re-run local checks, push, watch. | Allowed only when merge completes cleanly with zero conflicts.                   |
-| **Merge conflict (`DIRTY` or conflict on merge)** | Run `git merge --abort` immediately so the working tree stays clean, then escalate to the user.                                                   | Immediate escalation (`⏸`); never guess conflict resolution silently.            |
+Consult [`architect-agent`](../../../../agents/architect-agent/AGENT.md) for complex code fixes and [`devops-agent`](../../../../agents/devops-agent/AGENT.md) if CI workflows, secrets, or deploy configs fail.
 
-Consult [`architect-agent`](../../../../agents/architect-agent/AGENT.md) for non-trivial code fixes and [`devops-agent`](../../../../agents/devops-agent/AGENT.md) lazily only if a CI workflow, secret, or deploy config fails.
+## 4. Circuit-Breaker & Merge-Ready Handoff
 
-## 4. Circuit-Breaker & Escalation Brief
+- **Escalate immediately** after `3` failed fix cycles, `2` identical consecutive failures, merge conflicts, or unapproved scope/architecture changes. Report: `PR URL`, `Iteration Count`, `Failing Check`, `Log Excerpt`, `Attempted SHAs`, and `Root-Cause Hypothesis`.
+- **Merge-Ready stop:** Once checks are green, drift is clean, and actionable comments are resolved, refresh the PR Verification Matrix via `gh pr edit --body-file -`. Print the Merge-Ready summary and **stop** (never run `gh pr merge` or auto-tag).
 
-**Stop iterating immediately** and hand a compact diagnostic brief to the user whenever:
+## 5. Opt-In Release Tagging (`/ship release vX.Y.Z`)
 
-1. **3 fix iterations** have run and required checks or actionable review items still fail.
-2. The **exact same error** repeats across **2 consecutive iterations** (no progress).
-3. Fixing requires weakening tests/CI checks, modifying unapproved architecture (`adr`), resolving merge conflicts, or overriding a reviewer's product/design question.
+Run **only** on explicit user request:
 
-Include only: `PR URL`, `Iteration Count`, `Failing Check / Review Link`, `Key Log Excerpt`, `Fixes Attempted (SHAs)`, and `Root-Cause Hypothesis + Recommended Next Step`.
-
-## 5. Merge-Ready Handoff (Hard Stop Gate)
-
-Once all required CI/CD and PR checks pass, `mergeStateStatus` has no drift/conflicts, and actionable review comments are resolved:
-
-1. Update the PR body's **Verification Matrix** and **Merge-Readiness Checklist** via `gh pr edit --body-file -` to reflect final passing CI checks and iteration count.
-2. Report the Merge-Ready summary (branch, SHAs, `CHANGELOG.md`, docs, check status, PR URL) and **STOP** for maintainer merge approval. **Never run `gh pr merge` or push a Git release tag automatically.**
-
-## 6. Opt-In Release Tagging Workflow (`/ship release vX.Y.Z`)
-
-Run this workflow **only when explicitly requested by the user** (never auto-chained after a feature PR). Tag pushes (`v*.*.*`) commonly trigger production releases, package publishes, or GitHub Release workflows (e.g., `.github/workflows/release.yml`), so every step is guarded:
-
-1. **Verify release preconditions:**
-   - Confirm SemVer tag format (`vX.Y.Z` or prerelease `vX.Y.Z-rc.1`) and verify the tag does not already exist (`git tag -l "vX.Y.Z"` and `git ls-remote --tags origin "refs/tags/vX.Y.Z"`).
-   - Confirm clean working tree on the synced release branch (`git status --short` empty, up to date with `origin/main`).
-   - Confirm `CHANGELOG.md` has non-empty entries under `## [Unreleased]`.
-2. **Prepare release metadata & commit:**
-   - Promote `## [Unreleased]` in `CHANGELOG.md` to `## [X.Y.Z] - YYYY-MM-DD`, leave a fresh empty `## [Unreleased]` section above it, omit empty subsections in `[X.Y.Z]`, and update bottom compare links.
-   - If `package.json` exists with a `version` field, update `"version": "X.Y.Z"` so `v<package.json.version>` matches the release tag cleanly.
-   - Run the repo's local verification checks (`typecheck`, `test`, `format:check`, validators) before committing.
-   - Create a release-prep commit (via a release PR if `main` is branch-protected, or directly if authorized): `chore(release): prepare vX.Y.Z`.
-3. **Create annotated Git tag & STOP before pushing (`⏸` Hard Gate):**
-   ```bash
-   git tag -a "vX.Y.Z" -m "Release vX.Y.Z"
-   git show --no-patch "vX.Y.Z"
-   ```
-   - **STOP and ask for explicit confirmation** with the tag name, target commit SHA, `CHANGELOG.md` notes, and any workflow (`.github/workflows/release.yml`) that will trigger.
-   - Only after explicit confirmation, push the tag:
-     ```bash
-     git push origin "vX.Y.Z"
-     ```
-   - Optionally watch the release workflow (`gh run list --limit 3` / `gh run watch`) and report the published GitHub Release URL.
+1. Verify SemVer format (`vX.Y.Z`), tag does not exist (`git tag -l` and `git ls-remote --tags origin`), clean synced branch, and non-empty `## [Unreleased]` in `CHANGELOG.md`.
+2. Promote `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD` (leave fresh empty `## [Unreleased]` above), sync `package.json` `"version"`, run local checks, and commit `chore(release): prepare vX.Y.Z`.
+3. Create annotated tag (`git tag -a "vX.Y.Z" -m "Release vX.Y.Z"`), inspect via `git show --no-patch "vX.Y.Z"`, and **stop (`⏸`) for explicit user confirmation** before running `git push origin "vX.Y.Z"`.

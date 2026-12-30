@@ -6,27 +6,27 @@ tags: [skills, productivity, workflow, context, plan, execute, ship]
 
 # Productivity Workflow Skills (`skills/productivity/`)
 
-End-to-end delivery skills wrapped by `to-ship` for the 2-checkpoint loop (`to-ship → context → plan → execute → test → review → pre-ship → ship`).
+End-to-end delivery skills wrapped by `to-ship` for the 2-checkpoint loop (`to-ship -> context -> plan -> execute -> test -> review -> verify -> pre-ship -> ship`).
 
 ## Skills
 
 <!-- factory-index:start -->
 
-| Entry                                  | Summary                                                                                                                                                                                                                                                                            |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`adr/SKILL.md`](adr/SKILL.md)         | Analyze and record a durable architecture decision under docs/adr/ using the 1-3-1 rule, repository evidence, explicit tradeoffs, and user approval before syncing a 1-line link back into CONTEXT.md and CONTEXT-MAP.md (/adr, [ADR]).                                            |
-| [`context/SKILL.md`](context/SKILL.md) | Turn an ambiguous feature or change request into lean, verified documentation (CONTEXT-MAP.md, CONTEXT.md, and linked ADRs) by enforcing mandatory grill-with-docs interrogation and user-approved adr decisions before plan handoff (/context, [CONTEXT]).                        |
-| [`execute/SKILL.md`](execute/SKILL.md) | Autonomously execute an approved phased TASK.md from Phase 01 through Phase N on task_branch: create one atomic Conventional Commit per verified phase, chain test and review, and pause at the Pre-PR Review Gate before ship unless auto-ship is opted in (/execute, [EXECUTE]). |
-| [`plan/SKILL.md`](plan/SKILL.md)       | Turn a ready, grilled CONTEXT.md handoff into an isolated Git task branch and a structured, phased implementation plan under docs/tasks/ using TASK.md and PHASE.md templates without writing production code (/plan, [PLAN]).                                                     |
-| [`ship/SKILL.md`](ship/SKILL.md)       | Run zero-script shipping via native git and gh CLI: update CHANGELOG.md ([Unreleased]) and host docs, verify checks and Conventional Commits, open a PR from templates/PR.md, watch CI and reviews (<= 3 cycles), and handle opt-in release tags (/ship, [SHIP]).                  |
-| [`to-ship/SKILL.md`](to-ship/SKILL.md) | Single entry wrapper triggering the end-to-end 2-checkpoint delivery workflow from discovery through verified PR shipping by delegating to context, plan, execute, test, review, and ship (/to-ship, [TO-SHIP]).                                                                   |
+| Entry                                  | Summary                                                                                                                                                                                                                            |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`adr/SKILL.md`](adr/SKILL.md)         | Compare three viable options using the 1-3-1 rule and record a user-approved architecture decision under docs/adr/. Use for material, hard-to-reverse technical forks. Do not use for routine edits or settled rules.              |
+| [`context/SKILL.md`](context/SKILL.md) | Ground a feature request in verified repo evidence, run adaptive grilling and ADRs when needed, and produce a plan-ready CONTEXT.md. Use as Stage 1 of to-ship or standalone discovery. Do not use to write code or phase plans.   |
+| [`execute/SKILL.md`](execute/SKILL.md) | Run an approved TASK.md from Phase 01 to N with one atomic commit per phase, then chain test, review, verify, and pre-ship before Checkpoint 2. Use after approve-task.ts stamps TASK.md. Do not run on main or unapproved plans.  |
+| [`plan/SKILL.md`](plan/SKILL.md)       | Turn a ready CONTEXT.md into an isolated task branch and hook-safe phased plan (TASK.md and 01..N-*.md) for Checkpoint 1 approval. Use after pre-plan passes. Do not write production code during planning.                        |
+| [`ship/SKILL.md`](ship/SKILL.md)       | Ship a verified task branch using native git and gh CLI: update CHANGELOG.md, archive context, open a PR from templates/PR.md, watch CI to Merge-Ready, and handle opt-in release tags. Use after Checkpoint 2. Do not auto-merge. |
+| [`to-ship/SKILL.md`](to-ship/SKILL.md) | Run the full 2-checkpoint delivery workflow by delegating through context, plan, execute, test, review, verify, and ship. Use for any feature or multi-file change. Do not use for read-only Q&A or explicit 1-line fixes.         |
 
 <!-- factory-index:end -->
 
 ## Connected To
 
 - **Parent Hub:** [`skills/README.md`](../README.md)
-- **Sibling Category:** [`skills/engineering/`](../engineering/README.md) (`grill-with-docs`, `test`, `review`, `refactor`, `ui-ux`)
+- **Sibling Category:** [`skills/engineering/`](../engineering/README.md) (`grill-with-docs`, `test`, `review`, `verify`, `refactor`, `ui-ux`)
 - **Starter Templates:** [`templates/`](../../templates/README.md) (`CONTEXT-MAP.md`, `CONTEXT.md`, `ADR.md`, `TASK.md`, `PHASE.md`, `FEATURE-DOC.md`)
 - **Workflow Contract:** [`context/references/handoff.md`](./context/references/handoff.md) and [`plan/references/branching.md`](./plan/references/branching.md)
 - **Global Rules & Evals:** [`rules/global/`](../../rules/global/README.md) and [`evals/`](../../evals/README.md)

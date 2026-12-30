@@ -37,12 +37,13 @@ updated: 2026-12-30
 | `ADR-0018` | Two-Checkpoint Automated Loop, Hardened Gates & Host Pre-Ship Parity                       | `accepted`   | [`ADR-0018-two-checkpoint-automated-loop-and-hardened-gates.md`](../adr/ADR-0018-two-checkpoint-automated-loop-and-hardened-gates.md)   | `harness-hardening-and-automated-loop`      |
 | `ADR-0019` | Three-Layer Rule Enforcement & Hybrid Executable Eval Runner                               | `accepted`   | [`ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md`](../adr/ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md)       | `harness-hardening-and-automated-loop`      |
 | `ADR-0020` | Runtime Verify Stage, Root-Cause Protocol & Anti-Patch Static Checks                       | `accepted`   | [`ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md`](../adr/ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md)   | `verify-skill-and-root-cause-rigor`         |
+| `ADR-0021` | Production Skill Authoring Standard and Mechanical Quality Gates                           | `accepted`   | [`ADR-0021-production-skill-standards-and-quality-gates.md`](../adr/ADR-0021-production-skill-standards-and-quality-gates.md)           | `production-skill-standards-and-unslop`     |
 
 ## Key Codebase Pointers
 
 | Boundary / Module  | Path                                                       | Why It Matters                                                               |
 | ------------------ | ---------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | Rules & Principles | `rules/typescript/`, `principles/`                         | Unified TS rules + canonical principles synced by `sync-indexes.ts`.         |
-| Agents & Skills    | `agents/*/AGENT.md`, `skills/`                             | Single-source agents and ≤ 120-line skills synced via `sync-skills`.         |
+| Agents & Skills    | `agents/*/AGENT.md`, `skills/`                             | Single-source agents and <= 80-line / <= 450-word skills (`ADR-0021`).       |
 | Routing & Gates    | `scripts/lib/routing/`, `scripts/lib/gates/`               | Deterministic context routing and `pre-plan`/`pre-execute`/`pre-ship` gates. |
 | Validators & Sync  | `scripts/lib/validators/`, `scripts/lib/sync/`, `schemas/` | Strict JSON Schema, graph integrity, archival, and host bootstrap.           |

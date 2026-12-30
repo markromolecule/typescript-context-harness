@@ -1,4 +1,4 @@
 interface:
   display_name: "Grill with Docs"
-  short_description: "Interrogate a CONTEXT.md design with stop-and-wait Q&A turns, sharpen docs, and trigger ADRs"
-  default_prompt: "Use $grill-with-docs to interrogate docs/context/<feature>-<date>/CONTEXT.md one branch at a time (1-3 questions per turn, stopping to wait for user replies), trigger $adr for architectural forks, and set grill_status: completed before returning to $context."
+  short_description: "Resolve open unknowns in CONTEXT.md via stop-and-wait questions and route forks to adr"
+  default_prompt: "Use $grill-with-docs to ask 1-3 focused questions per turn on CONTEXT.md, wait for replies, route architectural forks to $adr, and mark grill_status: completed."

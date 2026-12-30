@@ -34,6 +34,7 @@ Compact, user-approved 1-3-1 records capturing material, hard-to-reverse archite
 | [`ADR-0018-two-checkpoint-automated-loop-and-hardened-gates.md`](ADR-0018-two-checkpoint-automated-loop-and-hardened-gates.md)   | Two-Checkpoint Automated Loop, Hardened Gates & Host Pre-Ship Parity                                  |
 | [`ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md`](ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md)       | Three-Layer Rule Enforcement & Hybrid Executable Eval Runner                                          |
 | [`ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md`](ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md)   | Runtime Verify Stage, Root-Cause Protocol & Anti-Patch Static Checks                                  |
+| [`ADR-0021-production-skill-standards-and-quality-gates.md`](ADR-0021-production-skill-standards-and-quality-gates.md)           | Production Skill Authoring Standard and Mechanical Quality Gates                                      |
 
 <!-- factory-index:end -->
 

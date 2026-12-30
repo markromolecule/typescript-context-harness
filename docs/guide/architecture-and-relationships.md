@@ -60,7 +60,7 @@ Every folder in `typescript-context-factory` plays one clear role and is explici
 1. **Schema Compliance ([`schema-validator.ts`](../../scripts/lib/validators/schema-validator.ts)):** Every principle, rule, agent, skill, eval, and `README.md` matches its JSON Schema in [`schemas/`](../../schemas/README.md).
 2. **Principle ↔ Rule Symmetry & Body Parity ([`cross-references.ts`](../../scripts/lib/validators/cross-references.ts)):** TypeScript rules in `principles` and `principles/*.md` `appliesTo` lists must mirror each other. Markdown body links in `principles/` and `rules/` must also stay in parity with frontmatter.
 3. **Agent ↔ Skill & Rule Coverage ([`cross-references.ts`](../../scripts/lib/validators/cross-references.ts)):** Agents split owned/collaborator `skills` from lazy-loaded `consultedSkills` (mutually exclusive, bidirectionally linked with `SKILL.md`), and every `rules/` file must be covered by ≥ 1 agent.
-4. **Skill & Agent Integrity ([`skill-integrity.ts`](../../scripts/lib/validators/skill-integrity.ts), [`agent-integrity.ts`](../../scripts/lib/validators/agent-integrity.ts)):** Every `SKILL.md` stays ≤ 120 lines, declares valid `compatibility` paths, links all `references/`, and every single-source `AGENT.md` has valid rule paths and relative links (`ADR-0012`).
+4. **Skill & Agent Integrity ([`skill-integrity.ts`](../../scripts/lib/validators/skill-integrity.ts), [`agent-integrity.ts`](../../scripts/lib/validators/agent-integrity.ts)):** Every `SKILL.md` stays <= 80 lines and <= 450 words with canonical sections, `openai.yaml` caps, valid `compatibility` paths, linked `references/`, and plain-writing checks (`ADR-0021`). Every `AGENT.md` stays single-source with valid links (`ADR-0012`).
 5. **README, Guide & Context-Archive Completeness ([`index-integrity.ts`](../../scripts/lib/validators/index-integrity.ts)):** Every category hub has a single-source `README.md` with zero broken relative links across `README.md`, `docs/guide/*.md`, `CONTEXT-MAP.md`, and `ARCHIVE.md`. Every `CONTEXT.md` is tracked in `CONTEXT-MAP.md` (active) or `ARCHIVE.md` (shipped/archived per `ADR-0013`).
 
 ---
@@ -89,6 +89,7 @@ For the rationale behind major design choices, see the accepted ADRs in [`docs/a
 - [`ADR-0018`](../adr/ADR-0018-two-checkpoint-automated-loop-and-hardened-gates.md): Two-checkpoint automated loop, hardened plan-hash/HMAC gates, and host pre-ship parity
 - [`ADR-0019`](../adr/ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md): Three-layer strict rule enforcement and hybrid executable eval runner
 - [`ADR-0020`](../adr/ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md): Pre-gated `verify` stage, Root-Cause Brief protocol, and anti-patch static rules
+- [`ADR-0021`](../adr/ADR-0021-production-skill-standards-and-quality-gates.md): Production skill authoring standard (`<= 80` lines, `<= 450` words, canonical sections, plain-writing lint)
 
 ---
 
