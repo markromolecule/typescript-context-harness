@@ -51,8 +51,10 @@ interface MaskedSource {
 
 const TS_FILE_PATTERN = /\.[cm]?tsx?$/i;
 const TEST_FILE_PATTERN = /\.(?:test|spec)\.[cm]?tsx?$/i;
-const ROUTE_OR_CONTROLLER_PATTERN =
-  /(?:^|\/)(?:routes|controllers)\/|\.(?:route|routes|controller)\.[cm]?tsx?$/i;
+const ROUTE_OR_CONTROLLER_PATTERNS: readonly RegExp[] = [
+  /(?:^|\/)(?:routes|controllers)\//i,
+  /\.(?:route|routes|controller)\.[cm]?tsx?$/i,
+];
 const PACKAGES_PATH_PATTERN = /(?:^|\/)packages\//i;
 const SCRIPTS_CLI_PATH_PATTERN = /(?:^|\/)scripts\//i;
 
@@ -73,9 +75,15 @@ const DOUBLE_CAST_PATTERN = /\bas\s+unknown\s+as\b/;
 const CONSOLE_LOG_PATTERN = /\bconsole\.log\s*\(/;
 const IMPORT_SPECIFIER_PATTERN =
   /(?:from\s+|import\s*\(\s*|require\s*\(\s*)["']([^"']+)["']/g;
-const APPS_IMPORT_PATTERN = /(?:^|\/)apps\/|^@apps\//i;
-const DB_IMPORT_PATTERN =
-  /^(?:@prisma\/client|kysely|drizzle-orm)(?:\/|$)|(?:^|\/)(?:prisma|db)(?:\/|$)|\.repository(?:\.[cm]?[jt]s)?$/i;
+const APPS_IMPORT_PATTERNS: readonly RegExp[] = [
+  /(?:^|\/)apps\//i,
+  /^@apps\//i,
+];
+const DB_IMPORT_PATTERNS: readonly RegExp[] = [
+  /^(?:@prisma\/client|kysely|drizzle-orm)(?:\/|$)/i,
+  /(?:^|\/)(?:prisma|db)(?:\/|$)/i,
+  /\.repository(?:\.[cm]?[jt]s)?$/i,
+];
 
 const SECRET_PATTERNS: readonly RegExp[] = [
   /\bAKIA[0-9A-Z]{16}\b/,
@@ -487,7 +495,10 @@ export function checkTypeScriptSource(
     (rawLines[0] ?? "").startsWith("#!");
   const isPackageFile = PACKAGES_PATH_PATTERN.test(normalizedPath);
   const isRouteOrController =
-    !isTestFile && ROUTE_OR_CONTROLLER_PATTERN.test(normalizedPath);
+    !isTestFile &&
+    ROUTE_OR_CONTROLLER_PATTERNS.some((pattern) =>
+      pattern.test(normalizedPath),
+    );
 
   for (let idx = 0; idx < maskedLines.length; idx += 1) {
     const lineNo = idx + 1;
@@ -526,7 +537,10 @@ export function checkTypeScriptSource(
     ) {
       for (const impMatch of rawLine.matchAll(IMPORT_SPECIFIER_PATTERN)) {
         const specifier = impMatch[1] ?? "";
-        if (isPackageFile && APPS_IMPORT_PATTERN.test(specifier)) {
+        if (
+          isPackageFile &&
+          APPS_IMPORT_PATTERNS.some((pattern) => pattern.test(specifier))
+        ) {
           pushFinding({
             ruleId: "no-packages-importing-apps",
             severity: "error",
@@ -536,7 +550,10 @@ export function checkTypeScriptSource(
             ruleRef: "rules/typescript/common/monorepo-turborepo.md",
           });
         }
-        if (isRouteOrController && DB_IMPORT_PATTERN.test(specifier)) {
+        if (
+          isRouteOrController &&
+          DB_IMPORT_PATTERNS.some((pattern) => pattern.test(specifier))
+        ) {
           pushFinding({
             ruleId: "no-route-importing-db",
             severity: "error",
