@@ -18,6 +18,7 @@
     "check:gates": "node scripts/check-gates.ts",
     "approve:task": "node scripts/approve-task.ts",
     "check:rules": "node scripts/check-rules.ts",
+    "eval": "node scripts/run-evals.ts",
     "resolve:context": "node scripts/resolve-context.ts",
     "sync-skills": "node scripts/sync-skills.ts",
     "bootstrap:host": "node scripts/bootstrap-host.ts",

@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "04"
 task_branch: "feat/019-harness-hardening-and-automated-loop"
 base_commit: "afa6f0e"
-status: planned
+status: done
 commit: ""
 created: "2026-12-30"
 tags: [task, phase, evals, ci]
@@ -37,10 +37,10 @@ tags: [task, phase, evals, ci]
 
 ## Tasks
 
-- [ ] 04.1: Implement sandbox deterministic verifiers in `scripts/lib/evals/deterministic-scenarios.ts` covering every scenario across both eval suites.
-- [ ] 04.2: Implement `scripts/lib/evals/eval-runner.ts` and `scripts/run-evals.ts` (deterministic mode + `--runner <cmd>` live adapter + `evals/results/` reporting).
-- [ ] 04.3: Add `"eval"` to `package.json`, add `Eval Suites` job to `.github/workflows/ci.yml` and `.github/AUTOMATION.md`.
-- [ ] 04.4: Add unit tests in `scripts/tests/eval-runner.test.ts` verifying deterministic pass, missing-verifier failure, and mock `--runner` grading.
+- [x] 04.1: Implement sandbox deterministic verifiers in `scripts/lib/evals/deterministic-scenarios.ts` covering every scenario across both eval suites.
+- [x] 04.2: Implement `scripts/lib/evals/eval-runner.ts` and `scripts/run-evals.ts` (deterministic mode + `--runner <cmd>` live adapter + `evals/results/` reporting).
+- [x] 04.3: Add `"eval"` to `package.json`, add `Eval Suites` job to `.github/workflows/ci.yml` and `.github/AUTOMATION.md`.
+- [x] 04.4: Add unit tests in `scripts/tests/eval-runner.test.ts` verifying deterministic pass, missing-verifier failure, and mock `--runner` grading.
 
 ## Verification
 

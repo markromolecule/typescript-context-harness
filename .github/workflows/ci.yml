@@ -87,6 +87,22 @@ jobs:
       - name: "Run zero-dependency script unit tests"
         run: pnpm test
 
+  eval-suites:
+    name: "Eval Suites"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: "Setup Node.js and pnpm"
+        uses: ./.github/actions/setup
+
+      - name: "Run deterministic eval suites"
+        run: pnpm eval -- --skip-static
+
   ci-gate:
     name: "CI Gate"
     runs-on: ubuntu-latest
@@ -97,6 +113,7 @@ jobs:
       - typecheck
       - validate-context
       - test-scripts
+      - eval-suites
     steps:
       - name: "Verify all CI jobs succeeded"
         env:
@@ -104,12 +121,14 @@ jobs:
           TYPECHECK_RESULT: ${{ needs.typecheck.result }}
           VALIDATE_RESULT: ${{ needs.validate-context.result }}
           TEST_RESULT: ${{ needs.test-scripts.result }}
+          EVAL_RESULT: ${{ needs.eval-suites.result }}
         run: |
-          if [[ "$FORMAT_RESULT" != "success" || "$TYPECHECK_RESULT" != "success" || "$VALIDATE_RESULT" != "success" || "$TEST_RESULT" != "success" ]]; then
+          if [[ "$FORMAT_RESULT" != "success" || "$TYPECHECK_RESULT" != "success" || "$VALIDATE_RESULT" != "success" || "$TEST_RESULT" != "success" || "$EVAL_RESULT" != "success" ]]; then
             echo "One or more CI jobs failed:"
             echo "  format:           $FORMAT_RESULT"
             echo "  typecheck:        $TYPECHECK_RESULT"
             echo "  validate-context: $VALIDATE_RESULT"
             echo "  test-scripts:     $TEST_RESULT"
+            echo "  eval-suites:      $EVAL_RESULT"
             exit 1
           fi
