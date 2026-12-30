@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "02"
 task_branch: "feat/019-harness-hardening-and-automated-loop"
 base_commit: "afa6f0e"
-status: planned
+status: done
 commit: ""
 created: "2026-12-30"
 tags: [task, phase, rules, static-analysis]
@@ -35,10 +35,10 @@ tags: [task, phase, rules, static-analysis]
 
 ## Tasks
 
-- [ ] 02.1: Implement lexical comment/string stripping in `scripts/lib/rules/ts-rule-checker.ts` so code checks never fire on string literals or prose comments.
-- [ ] 02.2: Implement high-signal error checks (`no-explicit-any`, `no-ts-ignore`, `no-empty-catch`, `no-packages-importing-apps`, `no-route-importing-db`, `no-hardcoded-secret`) and heuristic warnings (`no-console-log`, `no-double-cast`).
-- [ ] 02.3: Implement audited `// rule-allow:<id> <reason>` parsing (suppress only with non-empty reason; error on reasonless `invalid-rule-allow`).
-- [ ] 02.4: Implement `scripts/check-rules.ts`, add `check:rules` to `package.json`, and add comprehensive tests in `scripts/tests/ts-rule-checker.test.ts`.
+- [x] 02.1: Implement lexical comment/string stripping in `scripts/lib/rules/ts-rule-checker.ts` so code checks never fire on string literals or prose comments.
+- [x] 02.2: Implement high-signal error checks (`no-explicit-any`, `no-ts-ignore`, `no-empty-catch`, `no-packages-importing-apps`, `no-route-importing-db`, `no-hardcoded-secret`) and heuristic warnings (`no-console-log`, `no-double-cast`).
+- [x] 02.3: Implement audited `// rule-allow:<id> <reason>` parsing (suppress only with non-empty reason; error on reasonless `invalid-rule-allow`).
+- [x] 02.4: Implement `scripts/check-rules.ts`, add `check:rules` to `package.json`, and add comprehensive tests in `scripts/tests/ts-rule-checker.test.ts`.
 
 ## Verification
 
