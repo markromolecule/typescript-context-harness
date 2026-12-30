@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -504,5 +505,101 @@ test("checkPreExecuteGate blocks draft TASK.md, protected branches, and detached
     assert.ok(detachedRes.errors.some((e) => e.code === "detached-head"));
   } finally {
     await rm(tempDir, { recursive: true, force: true });
+  }
+});
+
+test("CLI end-to-end: host repo approve-task, pre-execute (--require-hmac), and pre-ship gate", async () => {
+  const hostDir = await mkdtemp(path.join(os.tmpdir(), "cf-host-cli-"));
+  const factoryRoot = resolveFactoryRoot();
+  const approveCli = path.join(factoryRoot, "scripts/approve-task.ts");
+  const gateCli = path.join(factoryRoot, "scripts/check-gates.ts");
+
+  try {
+    const git = (args: string[]): string =>
+      execFileSync("git", args, { cwd: hostDir, encoding: "utf8" });
+
+    git(["init", "-b", "main"]);
+    git(["config", "user.name", "Test User"]);
+    git(["config", "user.email", "test@example.com"]);
+    await writeFile(path.join(hostDir, "README.md"), "# Host App\n", "utf8");
+    git(["add", "README.md"]);
+    git(["commit", "-m", "chore: initial commit"]);
+    const baseSha = git(["rev-parse", "--short", "HEAD"]).trim();
+    git(["checkout", "-b", "feat/001-orders"]);
+
+    const { taskPath, phasePath } = await scaffoldValidTaskFixture(hostDir);
+    const taskRaw = await readFile(taskPath, "utf8");
+    await writeFile(
+      taskPath,
+      taskRaw.replace('base_commit: "abc1234"', `base_commit: "${baseSha}"`),
+      "utf8",
+    );
+
+    const envWithSecret = {
+      ...process.env,
+      CONTEXT_FACTORY_APPROVAL_SECRET: "host-top-secret",
+    };
+
+    const approveOut = execFileSync(
+      process.execPath,
+      [approveCli, "--task", taskPath, "--by", "host-dev"],
+      { cwd: hostDir, encoding: "utf8", env: envWithSecret },
+    );
+    assert.match(approveOut, /APPROVED \[feat\/001-orders\] .*hmac=signed/);
+
+    const preExecOut = execFileSync(
+      process.execPath,
+      [gateCli, "--gate", "pre-execute", "--task", taskPath, "--require-hmac"],
+      { cwd: hostDir, encoding: "utf8", env: envWithSecret },
+    );
+    assert.match(preExecOut, /PASS \[pre-execute\]/);
+
+    // pre-ship fails while phase 01 is still planned.
+    const incompleteShip = spawnSync(
+      process.execPath,
+      [gateCli, "--gate", "pre-ship", "--task", taskPath],
+      { cwd: hostDir, encoding: "utf8" },
+    );
+    assert.equal(incompleteShip.status, 1);
+    assert.match(incompleteShip.stdout, /incomplete-phase/);
+
+    // Mark phase done, add a clean TS file, commit conventionally -> pre-ship passes.
+    const phaseRaw = await readFile(phasePath, "utf8");
+    await writeFile(
+      phasePath,
+      phaseRaw.replace("status: planned", "status: done"),
+      "utf8",
+    );
+    await mkdir(path.join(hostDir, "src/orders"), { recursive: true });
+    await writeFile(
+      path.join(hostDir, "src/orders/order.service.ts"),
+      "export function createOrder(id: string): { readonly id: string } { return { id }; }\n",
+      "utf8",
+    );
+    git(["add", "."]);
+    git(["commit", "-m", "feat(orders): implement order service"]);
+
+    const preShipPass = execFileSync(
+      process.execPath,
+      [gateCli, "--gate", "pre-ship", "--task", taskPath],
+      { cwd: hostDir, encoding: "utf8" },
+    );
+    assert.match(preShipPass, /PASS \[pre-ship\]/);
+
+    // Introduce explicit any in host repo -> pre-ship CLI rejects immediately.
+    await writeFile(
+      path.join(hostDir, "src/orders/order.service.ts"),
+      "export function createOrder(id: any): unknown { return id; }\n",
+      "utf8",
+    );
+    const badRulesShip = spawnSync(
+      process.execPath,
+      [gateCli, "--gate", "pre-ship", "--task", taskPath],
+      { cwd: hostDir, encoding: "utf8" },
+    );
+    assert.equal(badRulesShip.status, 1);
+    assert.match(badRulesShip.stdout, /ts-rule-violation/);
+  } finally {
+    await rm(hostDir, { recursive: true, force: true });
   }
 });

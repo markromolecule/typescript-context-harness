@@ -149,3 +149,20 @@ test("checkTypeScriptRules promotes heuristic warnings under --strict and skips 
     await rm(tempDir, { recursive: true, force: true });
   }
 });
+
+test("checkTypeScriptSource catches any inside template interpolations, Record<string, any>, and after division", () => {
+  const edgeCode = [
+    "export const record: Record<string, any> = {};",
+    "export function calc(a: number, b: number, c: number): number {",
+    "  const ratio = (a + b) / c; const leaked: any = ratio;",
+    "  const label = `ratio=${(leaked as any)}`;",
+    "  return label.length;",
+    "}",
+  ].join("\n");
+
+  const res = checkTypeScriptSource("src/math/calc.ts", edgeCode);
+  const anyLines = res.errors
+    .filter((e) => e.ruleId === "no-explicit-any")
+    .map((e) => e.line);
+  assert.deepEqual(anyLines, [1, 3, 4]);
+});
