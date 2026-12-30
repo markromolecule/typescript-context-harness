@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "04"
 task_branch: "feat/022-production-skill-standards-and-unslop"
 base_commit: "f110777"
-status: planned
+status: done
 commit: ""
 created: "2026-12-30"
 tags: [task, phase, docs, sync]
@@ -33,10 +33,10 @@ tags: [task, phase, docs, sync]
 
 ## Tasks
 
-- [ ] 04.1: Update skill line/word budget mentions and `ADR-0021` links across `README.md`, `skills/README.md`, and `docs/guide/{workflow-guide,architecture-and-relationships,maintenance,UNSLOP-MAP}.md`.
-- [ ] 04.2: Run `node scripts/sync-indexes.ts` and `pnpm format`.
-- [ ] 04.3: Verify zero stale `120 lines` skill budget mentions remain in active docs and run `lint-copy.mjs --strict` across all edited Markdown files.
-- [ ] 04.4: Run full verification (`pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm check:staleness && pnpm check:rules -- --diff origin/main --strict && pnpm format:check`).
+- [x] 04.1: Update skill line/word budget mentions and `ADR-0021` links across `README.md`, `skills/README.md`, and `docs/guide/{workflow-guide,architecture-and-relationships,maintenance,UNSLOP-MAP}.md`.
+- [x] 04.2: Run `node scripts/sync-indexes.ts` and `pnpm format`.
+- [x] 04.3: Verify zero stale `120 lines` skill budget mentions remain in active docs and run `lint-copy.mjs --strict` across all edited Markdown files.
+- [x] 04.4: Run full verification (`pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm check:staleness && pnpm check:rules -- --diff origin/main --strict && pnpm format:check`).
 
 ## Verification
 

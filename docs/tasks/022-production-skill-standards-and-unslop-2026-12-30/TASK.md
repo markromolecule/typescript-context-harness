@@ -35,12 +35,12 @@ tags: [task, skills, quality, plain-writing, validation]
 
 ## 3. Phases
 
-| Phase | File                                                                                             | Goal                                                                                       | Depends On | Verification                                                                                                    | Commit    | Status    |
-| ----- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ---------- | --------------------------------------------------------------------------------------------------------------- | --------- | --------- |
-| `01`  | [`01-standardize-engineering-skills.md`](./01-standardize-engineering-skills.md)                 | Standardize & unslop all 6 engineering skills, references, `openai.yaml`, & index          | `-`        | `pnpm validate:strict && pnpm test && pnpm eval -- --skip-static && pnpm format:check`                          | `c3409c7` | `done`    |
-| `02`  | [`02-standardize-productivity-skills.md`](./02-standardize-productivity-skills.md)               | Standardize & unslop all 6 productivity skills, references, `openai.yaml`, & indexes       | `01`       | `pnpm validate:strict && pnpm test && pnpm eval -- --skip-static && pnpm format:check`                          | `a02a952` | `done`    |
-| `03`  | [`03-skill-schema-validator-and-scaffolding.md`](./03-skill-schema-validator-and-scaffolding.md) | Tighten `skill.schema.json`, `skill-integrity.ts` quality gates, `scaffolding.ts`, & tests | `01, 02`   | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm format:check`        | `-`       | `done`    |
-| `04`  | [`04-docs-guides-and-index-sync.md`](./04-docs-guides-and-index-sync.md)                         | Align root docs, guides, `UNSLOP-MAP.md`, `scripts/README.md`, sync indexes, full sweep    | `03`       | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm check:staleness && pnpm format:check` | `-`       | `planned` |
+| Phase | File                                                                                             | Goal                                                                                       | Depends On | Verification                                                                                                    | Commit    | Status |
+| ----- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ---------- | --------------------------------------------------------------------------------------------------------------- | --------- | ------ |
+| `01`  | [`01-standardize-engineering-skills.md`](./01-standardize-engineering-skills.md)                 | Standardize & unslop all 6 engineering skills, references, `openai.yaml`, & index          | `-`        | `pnpm validate:strict && pnpm test && pnpm eval -- --skip-static && pnpm format:check`                          | `c3409c7` | `done` |
+| `02`  | [`02-standardize-productivity-skills.md`](./02-standardize-productivity-skills.md)               | Standardize & unslop all 6 productivity skills, references, `openai.yaml`, & indexes       | `01`       | `pnpm validate:strict && pnpm test && pnpm eval -- --skip-static && pnpm format:check`                          | `a02a952` | `done` |
+| `03`  | [`03-skill-schema-validator-and-scaffolding.md`](./03-skill-schema-validator-and-scaffolding.md) | Tighten `skill.schema.json`, `skill-integrity.ts` quality gates, `scaffolding.ts`, & tests | `01, 02`   | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm format:check`        | `72331c5` | `done` |
+| `04`  | [`04-docs-guides-and-index-sync.md`](./04-docs-guides-and-index-sync.md)                         | Align root docs, guides, `UNSLOP-MAP.md`, `scripts/README.md`, sync indexes, full sweep    | `03`       | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm check:staleness && pnpm format:check` | `-`       | `done` |
 
 ## 4. Risks & Blockers
 
@@ -51,5 +51,5 @@ tags: [task, skills, quality, plain-writing, validation]
 
 - [x] Task branch created from fresh `origin/main` (`feat/022-production-skill-standards-and-unslop`)
 - [ ] User approved phase breakdown at Checkpoint 1 (`approve-task.ts`)
-- [ ] All phases verified and committed atomically (`pnpm typecheck`, `pnpm test`, `pnpm validate:strict`, `pnpm eval`, `pnpm format:check`)
+- [x] All phases verified and committed atomically (`pnpm typecheck`, `pnpm test`, `pnpm validate:strict`, `pnpm eval`, `pnpm format:check`)
 - [ ] Per-phase commits reviewed (Checkpoint 2 Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `main`

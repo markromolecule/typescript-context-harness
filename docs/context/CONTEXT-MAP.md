@@ -45,6 +45,6 @@ updated: 2026-12-30
 | Boundary / Module  | Path                                                       | Why It Matters                                                               |
 | ------------------ | ---------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | Rules & Principles | `rules/typescript/`, `principles/`                         | Unified TS rules + canonical principles synced by `sync-indexes.ts`.         |
-| Agents & Skills    | `agents/*/AGENT.md`, `skills/`                             | Single-source agents and ≤ 120-line skills synced via `sync-skills`.         |
+| Agents & Skills    | `agents/*/AGENT.md`, `skills/`                             | Single-source agents and <= 80-line / <= 450-word skills (`ADR-0021`).       |
 | Routing & Gates    | `scripts/lib/routing/`, `scripts/lib/gates/`               | Deterministic context routing and `pre-plan`/`pre-execute`/`pre-ship` gates. |
 | Validators & Sync  | `scripts/lib/validators/`, `scripts/lib/sync/`, `schemas/` | Strict JSON Schema, graph integrity, archival, and host bootstrap.           |

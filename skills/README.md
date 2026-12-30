@@ -6,7 +6,7 @@ tags: [skills, context-engineering]
 
 # Skills (`skills/`)
 
-Canonical, token-efficient agent skills (each `SKILL.md` ≤ 120 lines) exported as flat skill folders with rewritten portable links into AI clients via [`scripts/sync-skills.ts`](../scripts/sync-skills.ts).
+Canonical agent skills (each `SKILL.md` <= 80 lines and <= 450 words per `ADR-0021`) exported with portable links via [`scripts/sync-skills.ts`](../scripts/sync-skills.ts).
 
 ## Categories & Skills
 
