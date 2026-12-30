@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Mechanical skill quality gates in [`schemas/skill.schema.json`](./schemas/skill.schema.json) and [`scripts/lib/validators/skill-integrity.ts`](./scripts/lib/validators/skill-integrity.ts): `<= 80` lines, `<= 450` words, required `tags`, canonical sections, `openai.yaml` caps, and built-in plain-writing lint (`ADR-0021`).
 - Pre-gated runtime verification skill [`verify`](./skills/engineering/verify/SKILL.md) (`/verify`, `[VERIFY]`) and playbook covering live API probes, Playwright/Selenium flows, and production readiness (`ADR-0020`).
 - Static anti-patch and production checks (`no-focused-or-skipped-test`, `no-error-stack-leak`, and `no-flaky-sleep`) in [`scripts/lib/rules/ts-rule-checker.ts`](./scripts/lib/rules/ts-rule-checker.ts) plus deterministic eval scenario `verify-root-cause-and-prod-checks` (`11` total).
 - Top-level workflow wrapper skill [`to-ship`](./skills/productivity/to-ship/SKILL.md) (`/to-ship`, `[TO-SHIP]`) triggering the full 2-checkpoint loop from `/context` through `/ship` (`pm-agent` owner, `architect-agent` and `pr-agent` collaborators).
@@ -24,6 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Standardized and unslopped all 12 skills, 9 reference docs, and 12 `agents/openai.yaml` files under `ADR-0021` and `shut-up-shakespeare`, cutting `SKILL.md` word count by 47% and updating `pnpm new skill`.
 - Strengthened [`execute`](./skills/productivity/execute/SKILL.md), [`test`](./skills/engineering/test/SKILL.md), [`review`](./skills/engineering/review/SKILL.md), and [`verify`](./skills/engineering/verify/SKILL.md) with a 4-line Root-Cause Brief before patching and banned symptom-masking fixes (`ADR-0020`).
 - Wired `/verify` after `/review` across [`to-ship`](./skills/productivity/to-ship/SKILL.md), [`templates/PR.md`](./templates/PR.md) (`Runtime Verify` row), agents, `host-bootstrap.ts`, root docs, and guides (`12` skills total).
 - Promoted `/to-ship` as the primary workflow entry point across [`AGENTS.md`](./AGENTS.md), [`README.md`](./README.md), developer guides, and `host-bootstrap.ts` while keeping `/context` and all 10 stage skills standalone-callable (11 skills total).

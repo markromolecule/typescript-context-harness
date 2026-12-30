@@ -2,7 +2,7 @@
 title: "Standardize Production Skills, Unslop Copy & Enforce Quality Gates"
 type: task
 task_id: "022"
-status: approved
+status: done
 created: "2026-12-30"
 context_brief: "../../context/production-skill-standards-and-unslop-2026-12-30/CONTEXT.md"
 target_branch: "main"
@@ -52,4 +52,4 @@ tags: [task, skills, quality, plain-writing, validation]
 - [x] Task branch created from fresh `origin/main` (`feat/022-production-skill-standards-and-unslop`)
 - [ ] User approved phase breakdown at Checkpoint 1 (`approve-task.ts`)
 - [x] All phases verified and committed atomically (`pnpm typecheck`, `pnpm test`, `pnpm validate:strict`, `pnpm eval`, `pnpm format:check`)
-- [ ] Per-phase commits reviewed (Checkpoint 2 Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `main`
+- [x] Per-phase commits reviewed (Checkpoint 2 Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `main`

@@ -10,9 +10,8 @@ updated: 2026-12-30
 
 ## Active Feature Contexts
 
-| Feature                                 | Status  | Context Brief                                                                 | Task Plan                                                                          | Task Branch                                      | Owner Agent |
-| --------------------------------------- | ------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------ | ----------- |
-| `production-skill-standards-and-unslop` | `ready` | [`CONTEXT.md`](./production-skill-standards-and-unslop-2026-12-30/CONTEXT.md) | [`TASK.md`](../tasks/022-production-skill-standards-and-unslop-2026-12-30/TASK.md) | `feat/022-production-skill-standards-and-unslop` | `pm-agent`  |
+| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
+| ------- | ------ | ------------- | --------- | ----------- | ----------- |
 
 ## Architecture Decision Records (`docs/adr/`)
 

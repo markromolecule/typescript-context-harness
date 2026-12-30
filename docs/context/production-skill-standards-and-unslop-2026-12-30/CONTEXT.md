@@ -1,7 +1,7 @@
 ---
 feature: production-skill-standards-and-unslop
 date: 2026-12-30
-status: ready
+status: shipped
 grill_status: completed
 owner: pm-agent
 reviewers: [architect-agent]
