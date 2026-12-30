@@ -86,6 +86,7 @@ const FOCUSED_OR_SKIPPED_TEST_PATTERNS: readonly RegExp[] = [
 ];
 const ERROR_STACK_LEAK_PATTERNS: readonly RegExp[] = [
   /\b(?:res|reply|response)\.(?:json|send)\s*\([^)]*\.\s*stack\b/,
+  /\b(?:res|reply|response)\.(?:status|code)\s*\([^)]*\)\s*\.(?:json|send)\s*\([^)]*\.\s*stack\b/,
   /\b(?:Response|NextResponse)\.json\s*\([^)]*\.\s*stack\b/,
   /\bc\.json\s*\([^)]*\.\s*stack\b/,
 ];

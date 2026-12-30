@@ -186,14 +186,16 @@ test("checkTypeScriptSource flags focused/skipped tests, HTTP stack leaks, and f
   );
 
   const leakyHandler = [
-    "export function handleError(err: Error, res: { json: (body: unknown) => void }) {",
-    "  return res.json({ error: err.message, stack: err.stack });",
+    "export function handleError(err: Error, res: { json: (body: unknown) => void; status: (code: number) => { json: (body: unknown) => void } }, reply: { code: (c: number) => { send: (b: unknown) => void } }) {",
+    "  res.json({ error: err.message, stack: err.stack });",
+    "  res.status(500).json({ error: err.stack });",
+    "  reply.code(500).send({ stack: err.stack });",
     "}",
   ].join("\n");
   const leakRes = checkTypeScriptSource("src/api/errors.ts", leakyHandler);
   assert.deepEqual(
     leakRes.errors.map((e) => e.ruleId),
-    ["no-error-stack-leak"],
+    ["no-error-stack-leak", "no-error-stack-leak", "no-error-stack-leak"],
   );
 
   // Audited rule-allow suppresses cleanly when reason is provided.
