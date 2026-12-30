@@ -6,7 +6,7 @@ phase: "03"
 task_branch: "feat/022-production-skill-standards-and-unslop"
 base_commit: "f110777"
 status: done
-commit: ""
+commit: "72331c5"
 created: "2026-12-30"
 tags: [task, phase, schemas, validators, tests]
 ---
