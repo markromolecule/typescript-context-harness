@@ -35,12 +35,12 @@ tags: [task, verify, testing, review, rules, workflow]
 
 ## 3. Phases
 
-| Phase | File                                                                                   | Goal                                                                               | Depends On | Verification                                                                                   | Commit    | Status    |
-| ----- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------- | --------- | --------- |
-| `01`  | [`01-static-anti-patch-and-prod-rules.md`](./01-static-anti-patch-and-prod-rules.md)   | Add `.only`/`.skip`, `err.stack` leak, and `waitForTimeout` rules to `check-rules` | `-`        | `pnpm typecheck && node --test scripts/tests/ts-rule-checker.test.ts && pnpm format:check`     | `0854f70` | `done`    |
-| `02`  | [`02-verify-skill-and-root-cause-rigor.md`](./02-verify-skill-and-root-cause-rigor.md) | Create `verify` skill + playbook; strengthen `test`, `review`, `execute`, agents   | `01`       | `pnpm validate:strict && pnpm sync-skills -- --dry-run && pnpm format:check`                   | `605f6ef` | `done`    |
-| `03`  | [`03-host-bootstrap-evals-and-tests.md`](./03-host-bootstrap-evals-and-tests.md)       | Update `host-bootstrap.ts`, evals (`11` scenarios), and portable link tests        | `01, 02`   | `pnpm typecheck && pnpm test && pnpm eval -- --skip-static && pnpm check:rules -- --diff main` | `-`       | `done`    |
-| `04`  | [`04-root-docs-guides-and-index-sync.md`](./04-root-docs-guides-and-index-sync.md)     | Align root docs/guides (`12` skills, `ADR-0020`), sync indexes, full sweep         | `03`       | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm format:check`        | `-`       | `planned` |
+| Phase | File                                                                                   | Goal                                                                               | Depends On | Verification                                                                                   | Commit    | Status |
+| ----- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------- | --------- | ------ |
+| `01`  | [`01-static-anti-patch-and-prod-rules.md`](./01-static-anti-patch-and-prod-rules.md)   | Add `.only`/`.skip`, `err.stack` leak, and `waitForTimeout` rules to `check-rules` | `-`        | `pnpm typecheck && node --test scripts/tests/ts-rule-checker.test.ts && pnpm format:check`     | `0854f70` | `done` |
+| `02`  | [`02-verify-skill-and-root-cause-rigor.md`](./02-verify-skill-and-root-cause-rigor.md) | Create `verify` skill + playbook; strengthen `test`, `review`, `execute`, agents   | `01`       | `pnpm validate:strict && pnpm sync-skills -- --dry-run && pnpm format:check`                   | `605f6ef` | `done` |
+| `03`  | [`03-host-bootstrap-evals-and-tests.md`](./03-host-bootstrap-evals-and-tests.md)       | Update `host-bootstrap.ts`, evals (`11` scenarios), and portable link tests        | `01, 02`   | `pnpm typecheck && pnpm test && pnpm eval -- --skip-static && pnpm check:rules -- --diff main` | `c5f6635` | `done` |
+| `04`  | [`04-root-docs-guides-and-index-sync.md`](./04-root-docs-guides-and-index-sync.md)     | Align root docs/guides (`12` skills, `ADR-0020`), sync indexes, full sweep         | `03`       | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm format:check`        | `-`       | `done` |
 
 ## 4. Risks & Blockers
 
@@ -51,5 +51,5 @@ tags: [task, verify, testing, review, rules, workflow]
 
 - [x] Task branch created from fresh `origin/main` (`feat/021-verify-skill-and-root-cause-rigor`)
 - [x] User approved phase breakdown at Checkpoint 1 (`approve-task.ts`)
-- [ ] All phases verified and committed atomically (`pnpm typecheck`, `pnpm test`, `pnpm validate:strict`, `pnpm eval`, `pnpm format:check`)
+- [x] All phases verified and committed atomically (`pnpm typecheck`, `pnpm test`, `pnpm validate:strict`, `pnpm eval`, `pnpm format:check`)
 - [ ] Per-phase commits reviewed (Checkpoint 2 Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `main`

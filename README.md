@@ -40,11 +40,11 @@ git commit -m "chore: add typescript-context-factory submodule"
 
 ```text
 Pre-Plan (Checkpoint 1 ⏸):  /to-ship ──► /context (adaptive grill + ADRs if forks) ──► /plan (branch + phases) ──► Approve Context & Plan (⏸)
-Post-Plan (Checkpoint 2 ⏸): /execute (Phase 01..N: rules checklist + atomic commit each) ──► /test ──► /review (check-rules) ──► pre-ship gate ──► Pre-PR Review Gate (⏸ default) ──► /ship (pr-agent → Merge-Ready)
+Post-Plan (Checkpoint 2 ⏸): /execute (Phase 01..N: rules checklist + atomic commit each) ──► /test ──► /review (check-rules) ──► /verify (API/browser/prod) ──► pre-ship gate ──► Pre-PR Review Gate (⏸ default) ──► /ship (pr-agent → Merge-Ready)
 Opt-In Release (Gated ⏸):   /ship release vX.Y.Z (promote CHANGELOG → sync version → annotated Git tag → ⏸ confirm before tag push)
 ```
 
-Adaptive grilling runs only when blocking unknowns or forks exist. Approving Context and `TASK.md` at Checkpoint 1 stamps `approved_plan_hash` via `approve-task.ts` and runs Phases `01 → N`, `/test`, `/review` (`check-rules.ts`), and `pre-ship` automatically. Execution then pauses at **Checkpoint 2 (Pre-PR Review Gate)** before `/ship` opens one grouped PR (unless full auto-ship is opted in). Every shipped PR updates `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md), and Git release tags (`vX.Y.Z`) run only on explicit request. Read the full details in [`docs/guide/workflow-guide.md`](docs/guide/workflow-guide.md).
+Adaptive grilling runs only when blocking unknowns or forks exist. Approving Context and `TASK.md` at Checkpoint 1 stamps `approved_plan_hash` via `approve-task.ts`. It then runs Phases `01 → N`, `/test`, `/review` (`check-rules.ts`), `/verify` (API/browser/prod), and `pre-ship`. Execution pauses at **Checkpoint 2 (Pre-PR Review Gate)** before `/ship` opens one grouped PR (unless full auto-ship is opted in). Every shipped PR updates `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md), and Git release tags (`vX.Y.Z`) run only on explicit request. Read the full details in [`docs/guide/workflow-guide.md`](docs/guide/workflow-guide.md).
 
 ---
 

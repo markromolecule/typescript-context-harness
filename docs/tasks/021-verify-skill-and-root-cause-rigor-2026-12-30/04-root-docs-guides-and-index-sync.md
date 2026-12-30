@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "04"
 task_branch: "feat/021-verify-skill-and-root-cause-rigor"
 base_commit: "d367b32"
-status: planned
+status: done
 commit: ""
 created: "2026-12-30"
 tags: [task, phase, docs, sync]
@@ -36,10 +36,10 @@ tags: [task, phase, docs, sync]
 
 ## Tasks
 
-- [ ] 04.1: Update `AGENTS.md` and `README.md` with `verify` in the canonical 2-checkpoint diagram.
-- [ ] 04.2: Update `docs/guide/{workflow-guide,submodule-setup,architecture-and-relationships}.md` with `verify`, `12` skills count, Root-Cause Brief guardrail, and `ADR-0020`.
-- [ ] 04.3: Run `node scripts/sync-indexes.ts` and `pnpm format`.
-- [ ] 04.4: Run full verification (`pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm check:staleness && pnpm check:rules -- --diff origin/main --strict && pnpm format:check`) and `lint-copy.mjs --strict`.
+- [x] 04.1: Update `AGENTS.md` and `README.md` with `verify` in the canonical 2-checkpoint diagram.
+- [x] 04.2: Update `docs/guide/{workflow-guide,submodule-setup,architecture-and-relationships}.md` with `verify`, `12` skills count, Root-Cause Brief guardrail, and `ADR-0020`.
+- [x] 04.3: Run `node scripts/sync-indexes.ts` and `pnpm format`.
+- [x] 04.4: Run full verification (`pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm check:staleness && pnpm check:rules -- --diff origin/main --strict && pnpm format:check`) and `lint-copy.mjs --strict`.
 
 ## Verification
 

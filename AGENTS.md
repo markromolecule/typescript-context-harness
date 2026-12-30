@@ -16,7 +16,7 @@ Classify the user's message **before** modifying any file, switching branches, o
 
 ```text
 Pre-Plan (Checkpoint 1 ⏸):  /to-ship ──► /context (adaptive grill + ADRs if forks) ──► /plan (branch + phases) ──► Approve Context & Plan (⏸)
-Post-Plan (Checkpoint 2 ⏸): /execute (Phase 01..N: rules checklist + atomic commit each) ──► /test ──► /review (check-rules) ──► pre-ship gate ──► Pre-PR Review Gate (⏸ default) ──► /ship (pr-agent → Merge-Ready)
+Post-Plan (Checkpoint 2 ⏸): /execute (Phase 01..N: rules checklist + atomic commit each) ──► /test ──► /review (check-rules) ──► /verify (API/browser/prod) ──► pre-ship gate ──► Pre-PR Review Gate (⏸ default) ──► /ship (pr-agent → Merge-Ready)
 ```
 
 - **Pre-Plan (`⏸` stop-and-wait):** Never fabricate user decisions or skip grilling when blocking unknowns or forks exist. Do not write production code before Checkpoint 1 approval is stamped via `approve-task.ts` and `check-gates.ts --gate pre-execute` passes on `<type>/<NNN>-<slug>`.
