@@ -1,7 +1,7 @@
 ---
 title: Context Map
 type: context-map
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Context Map
@@ -10,8 +10,9 @@ updated: 2026-12-29
 
 ## Active Feature Contexts
 
-| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
-| ------- | ------ | ------------- | --------- | ----------- | ----------- |
+| Feature                                | Status  | Context Brief                                                                | Task Plan                                                                         | Task Branch                                     | Owner Agent |
+| -------------------------------------- | ------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------- | ----------- |
+| `harness-hardening-and-automated-loop` | `ready` | [`CONTEXT.md`](./harness-hardening-and-automated-loop-2026-12-30/CONTEXT.md) | [`TASK.md`](../tasks/019-harness-hardening-and-automated-loop-2026-12-30/TASK.md) | `feat/019-harness-hardening-and-automated-loop` | `pm-agent`  |
 
 ## Architecture Decision Records (`docs/adr/`)
 
@@ -34,6 +35,8 @@ updated: 2026-12-29
 | `ADR-0015` | Hybrid External UI/UX Source Routing & Mandatory `DESIGN.md` Grill Contract                | `accepted`   | [`ADR-0015-ui-ux-external-source-routing-and-design-grill.md`](../adr/ADR-0015-ui-ux-external-source-routing-and-design-grill.md)       | `ui-ux-skill-and-design-template`           |
 | `ADR-0016` | Two-Mode `/ship` Changelog & Opt-In Release Tagging + `.github/AUTOMATION.md` Index        | `accepted`   | [`ADR-0016-ship-changelog-release-tagging-and-github-index.md`](../adr/ADR-0016-ship-changelog-release-tagging-and-github-index.md)     | `ship-changelog-release-and-readme-fix`     |
 | `ADR-0017` | Per-Phase Atomic Commits, Hook-Safe Phase Slicing & Pre-PR Review Gate                     | `accepted`   | [`ADR-0017-per-phase-atomic-commits-and-pre-pr-review-gate.md`](../adr/ADR-0017-per-phase-atomic-commits-and-pre-pr-review-gate.md)     | `per-phase-atomic-commits`                  |
+| `ADR-0018` | Two-Checkpoint Automated Loop, Hardened Gates & Host Pre-Ship Parity                       | `accepted`   | [`ADR-0018-two-checkpoint-automated-loop-and-hardened-gates.md`](../adr/ADR-0018-two-checkpoint-automated-loop-and-hardened-gates.md)   | `harness-hardening-and-automated-loop`      |
+| `ADR-0019` | Three-Layer Rule Enforcement & Hybrid Executable Eval Runner                               | `accepted`   | [`ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md`](../adr/ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md)       | `harness-hardening-and-automated-loop`      |
 
 ## Key Codebase Pointers
 

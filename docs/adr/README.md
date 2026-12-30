@@ -31,6 +31,8 @@ Compact, user-approved 1-3-1 records capturing material, hard-to-reverse archite
 | [`ADR-0015-ui-ux-external-source-routing-and-design-grill.md`](ADR-0015-ui-ux-external-source-routing-and-design-grill.md)       | Hybrid External UI/UX Source Routing & Mandatory DESIGN.md Grill Contract                             |
 | [`ADR-0016-ship-changelog-release-tagging-and-github-index.md`](ADR-0016-ship-changelog-release-tagging-and-github-index.md)     | Two-Mode Ship Changelog & Opt-In Release Tagging + .github/AUTOMATION.md Index                        |
 | [`ADR-0017-per-phase-atomic-commits-and-pre-pr-review-gate.md`](ADR-0017-per-phase-atomic-commits-and-pre-pr-review-gate.md)     | Per-Phase Atomic Commits, Hook-Safe Phase Slicing & Pre-PR Review Gate                                |
+| [`ADR-0018-two-checkpoint-automated-loop-and-hardened-gates.md`](ADR-0018-two-checkpoint-automated-loop-and-hardened-gates.md)   | Two-Checkpoint Automated Loop, Hardened Gates & Host Pre-Ship Parity                                  |
+| [`ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md`](ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md)       | Three-Layer Rule Enforcement & Hybrid Executable Eval Runner                                          |
 
 <!-- factory-index:end -->
 
