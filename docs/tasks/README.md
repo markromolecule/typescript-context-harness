@@ -33,6 +33,7 @@ Sequential, phased implementation plans (`TASK.md` + `01-*.md` … `0N-*.md`) sc
 | [`017-per-phase-atomic-commits-2026-12-21/TASK.md`](017-per-phase-atomic-commits-2026-12-21/TASK.md)                                         | Per-Phase Atomic Commits & Grouped PR Workflow                                    |
 | [`018-repo-copy-unslop-2026-12-29/TASK.md`](018-repo-copy-unslop-2026-12-29/TASK.md)                                                         | Repo-Wide Copy Unslop (shut-up-shakespeare)                                       |
 | [`019-harness-hardening-and-automated-loop-2026-12-30/TASK.md`](019-harness-hardening-and-automated-loop-2026-12-30/TASK.md)                 | Gate Hardening, 3-Layer Rule Checks, Hybrid Eval Runner & 2-Checkpoint Loop       |
+| [`020-to-ship-workflow-wrapper-2026-12-30/TASK.md`](020-to-ship-workflow-wrapper-2026-12-30/TASK.md)                                         | Add to-ship Workflow Wrapper Skill and Align Related Docs                         |
 
 <!-- factory-index:end -->
 
