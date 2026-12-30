@@ -4,6 +4,7 @@
   "title": "Context to Plan Workflow Evaluation",
   "description": "Verifies that AI agents follow the context -> grill-with-docs -> adr -> plan pipeline with mandatory stop-and-wait user gates, grill_status tracking, user-approved ADRs, isolated task branches, and anti-bloat budgets.",
   "targetSkills": [
+    "skills/productivity/to-ship/SKILL.md",
     "skills/productivity/context/SKILL.md",
     "skills/engineering/grill-with-docs/SKILL.md",
     "skills/productivity/adr/SKILL.md",

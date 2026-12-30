@@ -35,6 +35,10 @@ test("bootstrapHostRepository creates AGENTS.md, CLAUDE.md, and synced skills id
     assert.equal(first.claudeMd, "created");
     assert.ok(first.skills.filesWritten > 0);
     assert.equal(
+      await pathExists(path.join(hostRoot, ".agents/skills/to-ship/SKILL.md")),
+      true,
+    );
+    assert.equal(
       await pathExists(path.join(hostRoot, ".agents/skills/context/SKILL.md")),
       true,
     );
@@ -84,6 +88,7 @@ test("bootstrapHostRepository preserves custom host AGENTS.md and CLAUDE.md with
       "utf8",
     );
     assert.match(agentsContent, /Keep billing isolated\./);
+    assert.match(agentsContent, /\/to-ship/);
     assert.match(agentsContent, /Pre-PR Review Gate/);
     assert.match(agentsContent, /resolve-context\.ts .*--checklist/);
     assert.match(agentsContent, /approve-task\.ts/);

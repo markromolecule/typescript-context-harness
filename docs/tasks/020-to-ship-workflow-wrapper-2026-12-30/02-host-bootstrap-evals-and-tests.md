@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "02"
 task_branch: "feat/020-to-ship-workflow-wrapper"
 base_commit: "a635868"
-status: planned
+status: done
 commit: ""
 created: "2026-12-30"
 tags: [task, phase, scripts, evals, tests]
@@ -35,10 +35,10 @@ tags: [task, phase, scripts, evals, tests]
 
 ## Tasks
 
-- [ ] 02.1: Update `scripts/lib/sync/host-bootstrap.ts` (`renderHostAgentsBlock`) to promote `/to-ship` as the primary entry point (invoking `/context` as Stage 1).
-- [ ] 02.2: Add assertions in `scripts/tests/host-bootstrap.test.ts` verifying synced `to-ship/SKILL.md` and `/to-ship` guidance in `AGENTS.md`.
-- [ ] 02.3: Add `skills/productivity/to-ship/SKILL.md` to `evals/context-to-plan/eval.json` and assert `to-ship/SKILL.md` export in `scripts/lib/evals/deterministic-scenarios.ts`.
-- [ ] 02.4: Run `pnpm typecheck && pnpm test && pnpm eval -- --skip-static && pnpm check:rules -- --diff origin/main --strict`.
+- [x] 02.1: Update `scripts/lib/sync/host-bootstrap.ts` (`renderHostAgentsBlock`) to promote `/to-ship` as the primary entry point (invoking `/context` as Stage 1).
+- [x] 02.2: Add assertions in `scripts/tests/host-bootstrap.test.ts` verifying synced `to-ship/SKILL.md` and `/to-ship` guidance in `AGENTS.md`.
+- [x] 02.3: Add `skills/productivity/to-ship/SKILL.md` to `evals/context-to-plan/eval.json` and assert `to-ship/SKILL.md` export in `scripts/lib/evals/deterministic-scenarios.ts`.
+- [x] 02.4: Run `pnpm typecheck && pnpm test && pnpm eval -- --skip-static && pnpm check:rules -- --diff origin/main --strict`.
 
 ## Verification
 
