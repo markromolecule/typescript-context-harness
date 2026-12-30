@@ -19,6 +19,7 @@ End-to-end feature orchestration skills driving interactive pre-plan discovery (
 | [`execute/SKILL.md`](execute/SKILL.md) | Autonomously execute an approved phased TASK.md from Phase 01 through Phase N on task_branch: create one atomic Conventional Commit per verified phase, chain test and review, and pause at the Pre-PR Review Gate before ship unless auto-ship is opted in (/execute, [EXECUTE]). |
 | [`plan/SKILL.md`](plan/SKILL.md)       | Turn a ready, grilled CONTEXT.md handoff into an isolated Git task branch and a structured, phased implementation plan under docs/tasks/ using TASK.md and PHASE.md templates without writing production code (/plan, [PLAN]).                                                     |
 | [`ship/SKILL.md`](ship/SKILL.md)       | Run zero-script shipping via native git and gh CLI: update CHANGELOG.md ([Unreleased]) and host docs, verify checks and Conventional Commits, open a PR from templates/PR.md, watch CI and reviews (<= 3 cycles), and handle opt-in release tags (/ship, [SHIP]).                  |
+| [`to-ship/SKILL.md`](to-ship/SKILL.md) | Single entry wrapper triggering the end-to-end 2-checkpoint delivery workflow from discovery through verified PR shipping by delegating to context, plan, execute, test, review, and ship (/to-ship, [TO-SHIP]).                                                                   |
 
 <!-- factory-index:end -->
 

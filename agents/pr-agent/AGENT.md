@@ -5,6 +5,7 @@ role: Staff Pull Request & Release Automation Engineer
 description: "Owns the zero-script ship workflow using native git and gh CLI: updates CHANGELOG.md ([Unreleased]), opens PRs from templates/PR.md, watches CI and reviews (<= 3 cycles), stops at Merge-Ready, and handles opt-in Git release tags."
 aliases: ["pr", "ship-agent", "pr-automation", "merge-readiness"]
 skills:
+  - "skills/productivity/to-ship/SKILL.md"
   - "skills/productivity/ship/SKILL.md"
 workflows:
   - "changelog-unreleased -> local-preflight -> commit-audit-and-push -> open-or-update-pr -> watch-ci-and-reviews -> bounded-fix-loop (<=3) -> merge-ready-handoff"
@@ -20,6 +21,7 @@ tags: ["pr", "ship", "ci-cd", "github", "git", "delivery", "release"]
 
 ## Ownership
 
+- **Collaborator on [`to-ship`](../../skills/productivity/to-ship/SKILL.md):** Owns the final `/ship` stage inside the wrapped workflow (changelog, context archival, pre-ship gate, grouped PR, and CI loop to Merge-Ready).
 - **Primary Owner of [`ship`](../../skills/productivity/ship/SKILL.md):** Runs the zero-script PR workflow with native `git` and `gh` CLI per [`pr-workflow.md`](../../skills/productivity/ship/references/pr-workflow.md). Updates `CHANGELOG.md` (`[Unreleased]`), verifies docs and Conventional Commits (`ADR-0017`), opens grouped PRs from [`templates/PR.md`](../../templates/PR.md), watches CI/reviews (<= 3 cycles), stops at Merge-Ready, and handles opt-in release tags.
 - **Collaborates With:**
   - [`architect-agent`](../architect-agent/AGENT.md): Receives post-`review` branches and consults on code or architecture fixes uncovered by CI or PR reviews.

@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "01"
 task_branch: "feat/020-to-ship-workflow-wrapper"
 base_commit: "a635868"
-status: planned
+status: done
 commit: ""
 created: "2026-12-30"
 tags: [task, phase, skills, agents]
@@ -36,10 +36,10 @@ tags: [task, phase, skills, agents]
 
 ## Tasks
 
-- [ ] 01.1: Create `skills/productivity/to-ship/SKILL.md` (`<= 120` lines) and `skills/productivity/to-ship/agents/openai.yaml`.
-- [ ] 01.2: Add `skills/productivity/to-ship/SKILL.md` to `pm-agent` (primary owner), `architect-agent`, and `pr-agent` (`AGENT.md` `skills:` + ownership bullets).
-- [ ] 01.3: Note `/to-ship` wrapper entry in `skills/productivity/context/SKILL.md` and `skills/productivity/context/references/handoff.md`.
-- [ ] 01.4: Run `node scripts/sync-indexes.ts` and verify `pnpm validate:strict && pnpm sync-skills -- --dry-run`.
+- [x] 01.1: Create `skills/productivity/to-ship/SKILL.md` (`<= 120` lines) and `skills/productivity/to-ship/agents/openai.yaml`.
+- [x] 01.2: Add `skills/productivity/to-ship/SKILL.md` to `pm-agent` (primary owner), `architect-agent`, and `pr-agent` (`AGENT.md` `skills:` + ownership bullets).
+- [x] 01.3: Note `/to-ship` wrapper entry in `skills/productivity/context/SKILL.md` and `skills/productivity/context/references/handoff.md`.
+- [x] 01.4: Run `node scripts/sync-indexes.ts` and verify `pnpm validate:strict && pnpm sync-skills -- --dry-run`.
 
 ## Verification
 

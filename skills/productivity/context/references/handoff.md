@@ -1,9 +1,9 @@
 # Context Workflow & Handoff Contract
 
-`context` is the **primary orchestrator and single source of truth** for the end-to-end delivery workflow:
+[`to-ship`](../../to-ship/SKILL.md) is the single top-level entry wrapper, and `context` owns Stage 1 discovery state for the end-to-end delivery workflow:
 
 ```text
-Pre-Plan (Checkpoint 1 ⏸):  context (adaptive grill + ADRs if forks) ──► plan (branch + phases) ──► Approve Context & Plan (⏸)
+Pre-Plan (Checkpoint 1 ⏸):  to-ship ──► context (adaptive grill + ADRs if forks) ──► plan (branch + phases) ──► Approve Context & Plan (⏸)
 Post-Plan (Checkpoint 2 ⏸): execute (Phase 01..N: rules checklist + atomic commit each) ──► test ──► review (check-rules) ──► pre-ship gate ──► Pre-PR Review Gate (⏸ default) ──► ship (pr-agent → Merge-Ready)
 ```
 
