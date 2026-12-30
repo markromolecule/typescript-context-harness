@@ -1,65 +1,47 @@
-# Adversarial & End-to-End Testing Reference
+# Adversarial Testing Reference
 
-Use this reference during `test` to keep suites clean, targeted to affected modules, and ruthlessly effective at exposing real bugs and unconsidered edge cases.
+Use this reference during `test` to keep suites scoped to touched modules, exercise real boundaries, and prove tests catch real regressions.
 
-## 1. Anti-Mess Scoping (Keep the Codebase Clean)
+## 1. Scoping & Hygiene
 
-- **Scope strictly to affected modules:** Inspect `git diff` or `TASK.md` to list changed files and direct consumers. Write and run tests only for those boundaries without spraying untouched modules.
-- **Match host conventions:** Follow the host's test runner, folders, naming (`*.test.ts` / `*.spec.ts`), and fixture helpers. Never invent a second test framework or duplicate setup utilities.
-- **Zero production pollution:** Never add test-only branches, `if (process.env.NODE_ENV === "test")` hacks, or exported internal-only helpers just to reach private state. Test public contracts and observable side effects.
-- **Zero leftover mess:** Clean up temporary files, DB rows, timers, and mocks in teardown (`afterEach` / `afterAll`).
+- **Scope to changed files:** Inspect `git diff` or `TASK.md` to target modified modules and direct callers only.
+- **Match host conventions:** Use the repo's runner, directories, filenames (`*.test.ts` / `*.spec.ts`), and fixture helpers.
+- **Zero production hacks:** Never add `NODE_ENV === "test"` branches or test-only exports. Test public contracts and observable side effects.
+- **Clean teardown:** Reset temp files, DB rows, timers, and fakes in `afterEach` / `afterAll`.
 
-## 2. Failure-Seeking Mindset (Do Not Rubber-Stamp Deliverables)
+## 2. Banned Weak Test Patterns
 
-Tests that only mirror the happy-path deliverable checklist confirm what you _already assumed_. A high-value test suite actively tries to **break** the implementation end-to-end:
+Rewrite any test using these patterns:
 
-- **Prefer real integrated boundaries over over-mocking:** Exercise the real path end-to-end (route → validation → auth → service → DAL/test DB → DTO). Mock only true external I/O (third-party APIs, queues, clocks) via DIP/LSP-compliant fakes.
-- **Treat a failing test as a WIN:** When an adversarial or E2E test fails, you discovered either:
-  1. **A real bug within agreed behavior** → write the 4-line Root-Cause Brief (`Symptom | Root Cause | System Impact | Permanent Fix + Regression Test`). Fix the defect across all callers (never patch symptoms) and re-run tests (up to 3 attempts), **or**
-  2. **An unconsidered edge case or spec gap** not covered in `CONTEXT.md` / ADRs → preserve the finding/test and escalate to the user for a decision.
-- **Hard prohibition:** Never weaken assertions, add `.skip`, or delete a legitimate failing test just to make CI green.
+- **Mock-echo tests:** Stubbing a dependency to return `X` and asserting `result === X` or only `toHaveBeenCalled()` without checking real behavior.
+- **Copied production math:** Calling the production helper under test to compute expected outputs instead of independent concrete fixtures.
+- **Boundary-bypassing mocks:** Mocking validation, auth/tenant checks, serializers, or internal services when a real-boundary test with external I/O fakes is practical.
+- **Loose assertions:** Checking `toBeDefined()`, `toBeTruthy()`, or `status < 500` instead of exact status codes, DTO fields, persisted rows, or error codes.
+- **Happy-path-only coverage:** Testing valid inputs with zero negative, auth, concurrency, or failure probes.
 
-## 3. Banned Sugarcoating Anti-Patterns (Never Ship These)
+## 3. Adversarial Edge-Case Matrix
 
-Reject and rewrite any test that exhibits these "pass-the-code" patterns:
+| Category                    | What to Probe                                                                                                      | Expected Safe Result                                                              |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| **Input Boundaries**        | Missing/null fields, wrong types, extra properties, empty strings, huge payloads, `0`/`-1`/overflow, bad dates/IDs | Rejected at schema boundary with typed `400`; unknown fields stripped or rejected |
+| **Auth & Tenant Isolation** | Missing token, expired/bad token, wrong role, cross-tenant ID (IDOR)                                               | Deterministic `401`/`403`/`404` with zero data leak                               |
+| **State & Idempotency**     | Duplicate requests, rapid retries, invalid transitions, unique constraint races                                    | Idempotent result or `409`; no duplicate writes or corrupt state                  |
+| **Failure & Rollback**      | Downstream timeout/5xx, DB error mid-transaction, malformed upstream response                                      | Atomic rollback or explicit recovery; safe error with no stack trace or SQL       |
+| **UI Flows (If Touched)**   | Loading, empty, error + retry, double-submit disabled state, keyboard navigation, validation preserving input      | Accessible states, no stuck spinners, no lost input                               |
 
-- **Mock-echo tests:** Stubbing a collaborator to return `X` and asserting `expect(result).toEqual(X)` or only `expect(fn).toHaveBeenCalled()` without verifying observable state, transformation, or contract behavior.
-- **Copy-paste expected-value math:** Computing expected outputs by calling the same production helper/formula under test instead of asserting independent concrete fixture values.
-- **Boundary-bypassing mocks:** Mocking out validation schemas, auth/tenant middleware, serializers, or internal services when an integrated real-boundary test with external I/O fakes is practical.
-- **Weak contract assertions:** Asserting `toBeDefined()`, `toBeTruthy()`, `expect.any(Object)`, or `status < 500` where exact status codes, typed error payloads, persisted rows, or strict DTO shapes should be asserted.
-- **Happy-path-only suites:** Testing only valid inputs without at least one negative, boundary, authorization, or failure probe per touched contract.
+## 4. Failure-Sensitivity Proof (Critical Invariants)
 
-## 4. Adversarial Edge-Case Matrix (Pick Only What Applies)
+Prove the 1 to 2 highest-risk invariants fail when broken:
 
-| Category                             | What to Probe                                                                                                                                                  | Expected Safe Behavior                                                                                       |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Input & Contract Boundaries**      | Missing/null fields, wrong types, extra unknown properties, empty/whitespace strings, huge payloads, boundary numbers (`0`, `-1`, overflow), invalid dates/IDs | Rejected at runtime schema boundary with typed `400` / validation error; unknown fields stripped or rejected |
-| **Auth, Roles & Tenant Isolation**   | Unauthenticated request, expired/malformed token, unauthorized role, cross-tenant resource ID (IDOR)                                                           | Deterministic `401`/`403`/`404` with zero data leakage                                                       |
-| **State, Concurrency & Idempotency** | Duplicate submissions, rapid retries, invalid state transitions, conflicting updates / unique constraint races                                                 | Idempotent result or explicit `409` conflict; no duplicate writes or corrupted state                         |
-| **Failure & Partial Rollback**       | Downstream timeout/5xx, DB error mid-transaction, invalid external response                                                                                    | Atomic rollback or explicit recovery path; clean mapped error (no raw stack traces or SQL leaks)             |
-| **UI / Client Flows (If Touched)**   | Loading, empty, error + retry, double-submit disabled state, keyboard navigation, form validation preserving user input                                        | Accessible states, no stuck spinners, no lost user input                                                     |
+1. **TDD red-green:** If the test failed before the fix and passed after, record `TDD red-green`.
+2. **Targeted Mutation Probe:**
+   - Temporarily break one invariant (invert an auth check, drop a schema rule, skip a rollback, or break a routing rule).
+   - Run the targeted test file and confirm it **fails**.
+   - Revert the break immediately, re-run the test to confirm green, and check `git diff` is clean.
+3. **If still green:** The test is weak. Tighten the boundary and assertions until the probe fails.
 
-## 5. Failure-Sensitivity Probe Procedure (Prove Tests Can Fail)
-
-Prevent tautological tests by proving at least the **1–2 highest-risk invariants per touched contract** actually trigger a failure when broken:
-
-1. **Skip if TDD already proved it:** If the test failed red before the production fix/implementation existed and turned green after, record `TDD red→green`.
-2. **Otherwise run a Targeted Mutation Probe:**
-   - Temporarily introduce one minimal break in the production invariant (invert an auth check, drop a schema constraint, skip a rollback, or alter a routing glob).
-   - Run the targeted test file and verify the relevant test **fails**.
-   - **Immediately revert** the temporary break and re-run the targeted test to confirm clean green (verify `git diff` has zero leftover probe edits).
-3. **Rewrite if still green:** If breaking the invariant leaves the suite green, the test is sugarcoated. Strengthen its boundary and assertions until the probe fails.
-
-## 6. Required Output: Invariant & Probe Matrix
-
-Report this compact table at the end of `/test` instead of a generic _"all tests passed"_ line:
+## 5. Required Output: Invariant & Probe Matrix
 
 | Invariant / Adversarial Case | Test File | Real Boundary Exercised | Failure-Sensitivity Verified                   |
 | ---------------------------- | --------- | ----------------------- | ---------------------------------------------- |
-| `<contract or failure mode>` | `<path>`  | `<route/CLI/DB/fn>`     | `TDD red→green` \| `mutation probe (reverted)` |
-
-## 7. Test Quality & Verification Checklist
-
-- Assertions check observable contracts (HTTP status, response DTO shape, persisted state, emitted events, UI state), not private helper call counts.
-- Tests are deterministic (no flaky sleeps, wall-clock dependence, or shared mutable state across test cases).
-- Zero leftover mutation probes; all affected unit, integration, and E2E tests pass cleanly alongside `typecheck` and formatter/lint checks.
+| `<contract or failure mode>` | `<path>`  | `<route/CLI/DB/fn>`     | `TDD red-green` \| `mutation probe (reverted)` |

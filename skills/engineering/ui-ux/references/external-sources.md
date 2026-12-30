@@ -1,36 +1,23 @@
-# External Canonical UI/UX Sources & Resolution Router
+# Canonical UI/UX Sources & Resolution Order
 
-Never rely on stale paraphrased copies of external design guidelines. Resolve authoritative upstream skills and live documentation in the strict priority order below before authoring `DESIGN.md` or designing/reviewing UI.
+Resolve upstream design skills and live docs in strict order before writing `DESIGN.md` or auditing UI. Never rely on stale paraphrased clones.
 
-## 1. Canonical Sources Registry
+## 1. Sources Registry
 
-| Source                               | Canonical URL                                                      | Local Install Command                                                                          | Primary Domain                                                                                                                                                              |
-| ------------------------------------ | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apple-design` (`emilkowalski`)      | `https://www.ui-skills.com/skills/emilkowalski/apple-design`       | `npx skills add https://github.com/emilkowalski/skills --skill apple-design`                   | Fluid physical motion, 1:1 direct manipulation, interruptible springs, velocity handoff, spatial continuity, translucent depth, optical typography, restraint               |
-| `ui-ux-pro-max` (`nextlevelbuilder`) | `https://www.ui-skills.com/skills/nextlevelbuilder/ui-ux-pro-max`  | `npx skills add https://github.com/nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max` | Searchable design intelligence (styles, product palettes & reasoning, font pairings, UX guidelines, icons, charts, stacks), Master + Overrides design systems, Design Dials |
-| **Apple HIG (Live Markdown)**        | `https://developer.apple.com/design/human-interface-guidelines.md` | Live DocC Markdown (fetch specific `.md` topic URLs on demand)                                 | Platform clarity & deference, layout adaptation, navigation & search, materials, color/accessibility, typography, native mobile/desktop ergonomics                          |
+| Source                               | Canonical URL                                                      | Local Install Command                                                                          | Covers                                                                                          |
+| ------------------------------------ | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `apple-design` (`emilkowalski`)      | `https://www.ui-skills.com/skills/emilkowalski/apple-design`       | `npx skills add https://github.com/emilkowalski/skills --skill apple-design`                   | Physical motion, springs, velocity handoff, spatial continuity, translucent depth, optical type |
+| `ui-ux-pro-max` (`nextlevelbuilder`) | `https://www.ui-skills.com/skills/nextlevelbuilder/ui-ux-pro-max`  | `npx skills add https://github.com/nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max` | Searchable palettes, font pairings, UI styles, icons, charts, stack rules, Design Dials         |
+| **Apple HIG (Live Markdown)**        | `https://developer.apple.com/design/human-interface-guidelines.md` | Fetch specific `.md` topic URLs on demand                                                      | Hierarchy, deference, layout, navigation, materials, color, accessibility, mobile ergonomics    |
 
-## 2. Deterministic Resolution Order
+## 2. Resolution Order (Stop Once Verified)
 
-Follow steps 1 → 3 in order; stop as soon as you have verified upstream guidance for the task at hand:
-
-1. **Check locally installed upstream skills first (highest fidelity):**
-   - Look for `apple-design/SKILL.md` and `ui-ux-pro-max/SKILL.md` in host skill directories (`.agents/skills/`, `.claude/skills/`, `.cursor/skills/`, `~/.agents/skills/`, `~/.claude/skills/`).
-   - When `ui-ux-pro-max` is installed locally, run its local search CLI to query palettes, font pairings, UI styles, and stack rules before proposing tokens.
-   - When `apple-design` is installed locally, read its relevant sections for gesture/sheet physics, springs, materials, and optical typography.
-2. **Fetch live canonical sources on demand (when online):**
-   - **Apple HIG topic routing:** Fetch **only** the specific `.md` topic page needed (never scrape the entire HIG):
-     - Hierarchy, deference & layout: `.../human-interface-guidelines/design-principles.md`, `.../layout.md`
-     - Navigation, sidebars, tabs & search: `.../human-interface-guidelines/navigation-and-search.md`, `.../patterns.md`
-     - Color, contrast & accessibility: `.../human-interface-guidelines/color.md`, `.../accessibility.md`
-     - Typography & dynamic scaling: `.../human-interface-guidelines/typography.md`
-     - Materials, translucency & depth: `.../human-interface-guidelines/materials.md`
-     - Motion, gestures & components: `.../human-interface-guidelines/motion.md`, `.../components.md`
-   - **Missing upstream skill:** If `apple-design` or `ui-ux-pro-max` is not installed, check its `ui-skills.com` page online and offer the `npx skills add` command above.
-3. **Offline / air-gapped non-negotiable floor (fallback only):**
-   - Explicitly note which upstream source could not be loaded and print the install command(s) for later.
-   - Never fall back to generic Tailwind defaults or AI slop. Enforce the minimum craft floor below alongside [`design-grill-and-ux.md`](./design-grill-and-ux.md):
-     - **Accessibility:** WCAG AA contrast (≥ 4.5:1 body, ≥ 3:1 large/UI), semantic landmarks/roles, visible `:focus-visible` rings, non-color status cues.
-     - **Ergonomics:** Mobile-first base styles, no horizontal overflow at `320–390px`, ≥ 44×44pt (iOS) / ≥ 48×48dp (Android) tap targets, safe-area insets, ≥ 16px mobile inputs.
-     - **Visual & Stability Hygiene:** Semantic `DESIGN.md` tokens only (zero hardcoded hex/magic spacing), single vector SVG icon family (zero emojis as icons), explicit media dimensions (`CLS < 0.1`).
-     - **Motion Floor:** GPU-composited (`transform`, `opacity`), `< 300ms` standard UI transitions, custom `ease-out` or springs (never `ease-in` or `scale(0)`), full `prefers-reduced-motion` support.
+1. **Check local installed skills first:** Search `.agents/skills/`, `.claude/skills/`, `.cursor/skills/`, `~/.agents/skills/`, and `~/.claude/skills/` for `apple-design/SKILL.md` and `ui-ux-pro-max/SKILL.md`. Run `ui-ux-pro-max`'s local search CLI when present.
+2. **Fetch live upstream docs when online:**
+   - Fetch only the needed Apple HIG `.md` topic page under `https://developer.apple.com/design/human-interface-guidelines/`: `design-principles.md`, `layout.md`, `navigation-and-search.md`, `patterns.md`, `color.md`, `accessibility.md`, `typography.md`, `materials.md`, `motion.md`, or `components.md`.
+   - If `apple-design` or `ui-ux-pro-max` is missing locally, check its `ui-skills.com` page and print the `npx skills add` command.
+3. **Offline floor (fallback only):** State which source was unavailable, print install commands, and enforce this minimum floor alongside [`design-grill-and-ux.md`](./design-grill-and-ux.md):
+   - **Accessibility:** WCAG AA contrast (`>= 4.5:1` body, `>= 3:1` large/UI), semantic landmarks, visible `:focus-visible` rings, non-color status cues.
+   - **Ergonomics:** Mobile-first base styles, zero horizontal overflow at `320-390px`, `>= 44x44pt` (iOS) / `>= 48x48dp` (Android) tap targets, safe-area insets, `>= 16px` mobile inputs.
+   - **Stability:** Semantic `DESIGN.md` tokens only, one SVG icon family (no emojis), explicit media dimensions (`CLS < 0.1`).
+   - **Motion:** GPU-composited (`transform`, `opacity`), `< 300ms` standard UI transitions, custom `ease-out` or springs (no `ease-in` or `scale(0)`), full `prefers-reduced-motion`.

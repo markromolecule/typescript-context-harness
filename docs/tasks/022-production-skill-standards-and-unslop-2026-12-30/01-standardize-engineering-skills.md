@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "01"
 task_branch: "feat/022-production-skill-standards-and-unslop"
 base_commit: "f110777"
-status: planned
+status: done
 commit: ""
 created: "2026-12-30"
 tags: [task, phase, skills, engineering, plain-writing]
@@ -34,10 +34,10 @@ tags: [task, phase, skills, engineering, plain-writing]
 
 ## Tasks
 
-- [ ] 01.1: Rewrite `grill-with-docs`, `refactor`, `review`, `test`, `ui-ux`, and `verify` `SKILL.md` files to canonical anatomy (`<= 80` lines, `<= 450` words, required `tags`, crisp trigger descriptions, bidirectional agent links intact).
-- [ ] 01.2: Trim and unslop `review-checklist.md`, `adversarial-testing.md`, `design-grill-and-ux.md`, `external-sources.md`, and `verification-playbook.md` (zero duplication with `SKILL.md`).
-- [ ] 01.3: Tighten all 6 `agents/openai.yaml` files (`short_description <= 120`, `default_prompt <= 220` chars) and sync `skills/engineering/README.md`.
-- [ ] 01.4: Verify `lint-copy.mjs --strict`, `pnpm validate:strict`, `pnpm test`, `pnpm eval -- --skip-static`, and `pnpm format:check`.
+- [x] 01.1: Rewrite `grill-with-docs`, `refactor`, `review`, `test`, `ui-ux`, and `verify` `SKILL.md` files to canonical anatomy (`<= 80` lines, `<= 450` words, required `tags`, crisp trigger descriptions, bidirectional agent links intact).
+- [x] 01.2: Trim and unslop `review-checklist.md`, `adversarial-testing.md`, `design-grill-and-ux.md`, `external-sources.md`, and `verification-playbook.md` (zero duplication with `SKILL.md`).
+- [x] 01.3: Tighten all 6 `agents/openai.yaml` files (`short_description <= 120`, `default_prompt <= 220` chars) and sync `skills/engineering/README.md`.
+- [x] 01.4: Verify `lint-copy.mjs --strict`, `pnpm validate:strict`, `pnpm test`, `pnpm eval -- --skip-static`, and `pnpm format:check`.
 
 ## Verification
 

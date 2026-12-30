@@ -1,4 +1,4 @@
 interface:
   display_name: "UI/UX Design System"
-  short_description: "Consult canonical UI/UX sources, grill UX architecture, author repo DESIGN.md, and reject generic UI slop"
-  default_prompt: "Use $ui-ux to audit mood boards, consult apple-design / ui-ux-pro-max / live Apple HIG Markdown, run the interactive Design Grill, author or update repo-root DESIGN.md, and enforce non-generic web/mobile craft."
+  short_description: "Audit mood boards, resolve canonical UI/UX sources, grill DESIGN.md, and review UI"
+  default_prompt: "Use $ui-ux to check mood boards, resolve canonical UI/UX sources, run the Design Grill, author repo-root DESIGN.md, and audit UI against generic defaults."

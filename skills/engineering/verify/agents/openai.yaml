@@ -1,4 +1,4 @@
 interface:
   display_name: "Verify"
-  short_description: "Run pre-gated Playwright/Selenium browser flows, live API endpoint probes, and senior-engineer production audits with root-cause diagnosis"
-  default_prompt: "Use $verify after $review to confirm static and unit pre-gates pass, probe live endpoints and Playwright/Selenium browser flows via the adaptive surface matrix, audit production readiness, and diagnose root causes before fixing any defect."
+  short_description: "Run pre-gated API probes, Playwright/Selenium flows, and production readiness checks"
+  default_prompt: "Use $verify after $review to confirm static pre-gates pass, probe live endpoints and Playwright/Selenium flows, audit production readiness, and diagnose root causes first."
