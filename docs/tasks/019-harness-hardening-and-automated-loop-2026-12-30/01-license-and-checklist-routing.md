@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "01"
 task_branch: "feat/019-harness-hardening-and-automated-loop"
 base_commit: "afa6f0e"
-status: planned
+status: done
 commit: ""
 created: "2026-12-30"
 tags: [task, phase, license, routing]
@@ -36,10 +36,10 @@ tags: [task, phase, license, routing]
 
 ## Tasks
 
-- [ ] 01.1: Create root `LICENSE` (MIT, Copyright 2026 `markromolecule`) and add `"license": "MIT"` to `package.json`.
-- [ ] 01.2: Add `ruleChecklists` extraction in `scripts/lib/routing/context-resolver.ts` (compact bullets parsed from matched rule Markdown, skipping code blocks and Governing Principles).
-- [ ] 01.3: Wire `--checklist` in `scripts/resolve-context.ts` and include checklist bullets in text and `--json` outputs.
-- [ ] 01.4: Add regression tests in `scripts/tests/context-resolver.test.ts` verifying `--checklist` output and code-block exclusion.
+- [x] 01.1: Create root `LICENSE` (MIT, Copyright 2026 `markromolecule`) and add `"license": "MIT"` to `package.json`.
+- [x] 01.2: Add `ruleChecklists` extraction in `scripts/lib/routing/context-resolver.ts` (compact bullets parsed from matched rule Markdown, skipping code blocks and Governing Principles).
+- [x] 01.3: Wire `--checklist` in `scripts/resolve-context.ts` and include checklist bullets in text and `--json` outputs.
+- [x] 01.4: Add regression tests in `scripts/tests/context-resolver.test.ts` verifying `--checklist` output and code-block exclusion.
 
 ## Verification
 

@@ -2,6 +2,7 @@
   "name": "typescript-context-factory",
   "version": "0.1.0",
   "description": "A structured TypeScript context engineering factory for principles, rules, agents, skills, evals, and JSON schemas.",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.21.0",

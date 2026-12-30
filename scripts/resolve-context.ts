@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { parseArgs } from "node:util";
 
 import {
+  formatResolvedContextChecklist,
   formatResolvedContextCompact,
   resolveContextForFiles,
 } from "./lib/routing/context-resolver.ts";
@@ -12,12 +13,13 @@ const HELP_TEXT = [
   "resolve-context.ts - Deterministically resolve minimal rules, principles, and specialists for touched files or target layers",
   "",
   "Usage:",
-  "  node scripts/resolve-context.ts [--files <csv>] [--layers <csv>] [--diff <base>] [--no-always] [--all-principles] [--json]",
+  "  node scripts/resolve-context.ts [--files <csv>] [--layers <csv>] [--diff <base>] [--checklist] [--no-always] [--all-principles] [--json]",
   "",
   "Options:",
   "  --files <csv>     Comma-separated repo-relative file paths",
   "  --layers <csv>    Comma-separated TS domains (api, common, database, hooks, ui) or rule layers (controllers, services, data, components, state)",
   "  --diff <base>     Collect changed file paths via git diff --name-only <base>...HEAD (plus working tree)",
+  "  --checklist       Print inline actionable rule checklist bullets under each matched rule",
   "  --no-always       Exclude alwaysApply: true universal rules (layer/glob matches only)",
   "  --all-principles  Include principles from alwaysApply baseline rules in addition to direct domain rules",
   "  --json            Output machine-readable JSON instead of compact plain text",
@@ -66,6 +68,7 @@ async function main(): Promise<void> {
       files: { type: "string" },
       layers: { type: "string" },
       diff: { type: "string" },
+      checklist: { type: "boolean", default: false },
       "no-always": { type: "boolean", default: false },
       "all-principles": { type: "boolean", default: false },
       json: { type: "boolean", default: false },
@@ -119,6 +122,8 @@ async function main(): Promise<void> {
 
   if (values.json) {
     console.log(JSON.stringify(resolved, null, 2));
+  } else if (values.checklist) {
+    console.log(formatResolvedContextChecklist(resolved));
   } else {
     console.log(formatResolvedContextCompact(resolved));
   }

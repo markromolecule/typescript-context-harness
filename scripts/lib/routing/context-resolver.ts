@@ -41,6 +41,7 @@ export interface ResolvedContext {
   readonly layers: readonly string[];
   readonly rules: readonly string[];
   readonly ruleDescriptions: Readonly<Record<string, string>>;
+  readonly ruleChecklists: Readonly<Record<string, readonly string[]>>;
   readonly principles: readonly string[];
   readonly specialists: readonly string[];
 }
@@ -123,6 +124,7 @@ export async function resolveContextForFiles(
   const domainPrinciples = new Set<string>();
   const allMatchedPrinciples = new Set<string>();
   const descriptionByRelPath = new Map<string, string>();
+  const checklistByRelPath = new Map<string, readonly string[]>();
 
   for (const rule of rules) {
     const matchedByGlob =
@@ -139,6 +141,7 @@ export async function resolveContextForFiles(
     if (matchedByGlob || matchedByLayer || matchedByAlways) {
       matchedRuleSet.add(rule.relPath);
       descriptionByRelPath.set(rule.relPath, rule.description);
+      checklistByRelPath.set(rule.relPath, rule.checklist);
       const isDirectDomainMatch =
         (matchedByGlob || matchedByLayer) && !rule.alwaysApply;
       if (isDirectDomainMatch) {
@@ -192,12 +195,17 @@ export async function resolveContextForFiles(
   const sortedRelRules = [...matchedRuleSet].sort();
   const formattedRules: string[] = [];
   const ruleDescriptions: Record<string, string> = {};
+  const ruleChecklists: Record<string, readonly string[]> = {};
   for (const relPath of sortedRelRules) {
     const formatted = fmt(relPath);
     formattedRules.push(formatted);
     const description = descriptionByRelPath.get(relPath);
     if (description !== undefined && description.length > 0) {
       ruleDescriptions[formatted] = description;
+    }
+    const checklist = checklistByRelPath.get(relPath);
+    if (checklist !== undefined && checklist.length > 0) {
+      ruleChecklists[formatted] = checklist;
     }
   }
 
@@ -206,6 +214,7 @@ export async function resolveContextForFiles(
     layers: normalizedLayers,
     rules: formattedRules,
     ruleDescriptions,
+    ruleChecklists,
     principles: [...matchedPrinciples].sort().map(fmt),
     specialists: [...triggeredSpecialists].sort().map(fmt),
   };
@@ -218,6 +227,23 @@ export async function resolveContextForFiles(
 export function formatResolvedContextCompact(
   resolved: ResolvedContext,
 ): string {
+  return formatResolvedContext(resolved, false);
+}
+
+/**
+ * Formats a `ResolvedContext` with inline actionable checklist bullets under
+ * each matched rule so agents read constraints before writing code.
+ */
+export function formatResolvedContextChecklist(
+  resolved: ResolvedContext,
+): string {
+  return formatResolvedContext(resolved, true);
+}
+
+function formatResolvedContext(
+  resolved: ResolvedContext,
+  includeChecklist: boolean,
+): string {
   const lines: string[] = ["RULES:"];
   if (resolved.rules.length === 0) {
     lines.push("- (none)");
@@ -229,6 +255,11 @@ export function formatResolvedContextCompact(
           ? `- ${rule} - ${description}`
           : `- ${rule}`,
       );
+      if (includeChecklist) {
+        for (const item of resolved.ruleChecklists[rule] ?? []) {
+          lines.push(`  * ${item}`);
+        }
+      }
     }
   }
 

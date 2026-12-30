@@ -28,11 +28,73 @@ export interface LoadedRule {
   readonly appliesTo: readonly string[];
   readonly principles: readonly string[];
   readonly alwaysApply: boolean;
+  readonly checklist: readonly string[];
 }
 
 export interface LoadedAgent {
   readonly relPath: string;
   readonly rules: ReadonlySet<string>;
+}
+
+const MAX_CHECKLIST_ITEMS = 6;
+const MAX_CHECKLIST_ITEM_LENGTH = 160;
+
+function condenseChecklistLine(raw: string): string {
+  const withoutLinks = raw.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+  const normalized = withoutLinks.replace(/\s+/g, " ").trim();
+  if (normalized.length <= MAX_CHECKLIST_ITEM_LENGTH) {
+    return normalized;
+  }
+  const truncated = normalized.slice(0, MAX_CHECKLIST_ITEM_LENGTH - 3);
+  const lastSpace = truncated.lastIndexOf(" ");
+  const boundary =
+    lastSpace > MAX_CHECKLIST_ITEM_LENGTH / 2
+      ? truncated.slice(0, lastSpace)
+      : truncated;
+  return `${boundary.replace(/[.,;:!?-]+$/, "")}...`;
+}
+
+/**
+ * Extracts compact actionable bullets from a rule Markdown body while skipping
+ * fenced code blocks and trailing Governing Principles links.
+ */
+export function extractRuleChecklist(
+  body: string,
+  maxItems = MAX_CHECKLIST_ITEMS,
+): string[] {
+  const items: string[] = [];
+  const seen = new Set<string>();
+  let inCodeFence = false;
+
+  for (const rawLine of body.replace(/\r\n/g, "\n").split("\n")) {
+    const trimmed = rawLine.trim();
+    if (trimmed.startsWith("```") || trimmed.startsWith("~~~")) {
+      inCodeFence = !inCodeFence;
+      continue;
+    }
+    if (inCodeFence) {
+      continue;
+    }
+    if (/^##\s+governing principles\b/i.test(trimmed)) {
+      break;
+    }
+
+    const bulletMatch = /^(?:[-*]|\d+\.)\s+(.+)$/.exec(rawLine);
+    if (bulletMatch?.[1] === undefined) {
+      continue;
+    }
+    const condensed = condenseChecklistLine(bulletMatch[1]);
+    if (condensed.length === 0 || seen.has(condensed)) {
+      continue;
+    }
+    seen.add(condensed);
+    items.push(condensed);
+    if (items.length >= maxItems) {
+      break;
+    }
+  }
+
+  return items;
 }
 
 export function extractTypeScriptDomain(relPath: string): string | undefined {
@@ -73,6 +135,7 @@ export async function loadRules(factoryRoot: string): Promise<LoadedRule[]> {
       appliesTo: getStringListField(parsed.data, "appliesTo"),
       principles: getStringListField(parsed.data, "principles"),
       alwaysApply: getBooleanField(parsed.data, "alwaysApply") ?? false,
+      checklist: extractRuleChecklist(parsed.body),
     });
   }
 
