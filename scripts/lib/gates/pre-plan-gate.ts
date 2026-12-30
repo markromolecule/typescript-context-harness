@@ -13,10 +13,54 @@ import {
   type GateResult,
 } from "./gate-helpers.ts";
 
+const VALID_READY_GRILL_STATUSES = new Set([
+  "completed",
+  "auto-clear",
+  "user-opted-out",
+]);
+
+const TEMPLATE_PLACEHOLDER_PATTERN =
+  /<(?:1-2 sentences|concrete deliverable|excluded item|who benefits|measurable outcomes)[^>]*>/i;
+
 export interface PrePlanGateOptions {
   readonly cwd: string;
   readonly contextPath: string;
   readonly strict?: boolean;
+}
+
+function validateContextBodyContent(
+  relContextPath: string,
+  body: string,
+  errors: GateFinding[],
+): void {
+  const substantiveLines = body
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(
+      (line) =>
+        line.length > 0 &&
+        !line.startsWith("#") &&
+        !line.startsWith(">") &&
+        !/^[|\s:-]+$/.test(line),
+    );
+
+  if (substantiveLines.length < 2) {
+    errors.push({
+      code: "empty-context",
+      filePath: relContextPath,
+      message: `CONTEXT.md body lacks substantive goal, scope, or evidence details.`,
+    });
+    return;
+  }
+
+  if (TEMPLATE_PLACEHOLDER_PATTERN.test(body)) {
+    errors.push({
+      code: "template-placeholder",
+      filePath: relContextPath,
+      message: `CONTEXT.md still contains unfilled template placeholders.`,
+    });
+  }
 }
 
 async function checkLinkedAdrs(
@@ -69,8 +113,8 @@ async function checkLinkedAdrs(
 
 /**
  * Verifies pre-plan invariants: `CONTEXT.md` is `status: ready`,
- * `grill_status` is `completed` or `user-opted-out`, and all linked ADRs
- * exist with `status: accepted`. Warns on soft line budgets unless `strict`.
+ * `grill_status` is `completed`, `auto-clear`, or `user-opted-out`,
+ * contains substantive content, and all linked ADRs exist with `status: accepted`.
  */
 export async function checkPrePlanGate(
   options: PrePlanGateOptions,
@@ -111,13 +155,18 @@ export async function checkPrePlanGate(
   }
 
   const grillStatus = getStringField(parsed.data, "grill_status");
-  if (grillStatus !== "completed" && grillStatus !== "user-opted-out") {
+  if (
+    grillStatus === undefined ||
+    !VALID_READY_GRILL_STATUSES.has(grillStatus)
+  ) {
     errors.push({
       code: "grill-pending",
       filePath: relContextPath,
-      message: `CONTEXT.md grill_status is "${grillStatus ?? "missing"}" (must be "completed" or "user-opted-out").`,
+      message: `CONTEXT.md grill_status is "${grillStatus ?? "missing"}" (must be "completed", "auto-clear", or "user-opted-out").`,
     });
   }
+
+  validateContextBodyContent(relContextPath, parsed.body, errors);
 
   const contextLines = countLines(raw);
   if (contextLines > LINE_BUDGETS.context) {

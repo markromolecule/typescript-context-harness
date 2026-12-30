@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "03"
 task_branch: "feat/019-harness-hardening-and-automated-loop"
 base_commit: "afa6f0e"
-status: planned
+status: done
 commit: ""
 created: "2026-12-30"
 tags: [task, phase, gates, security]
@@ -38,11 +38,11 @@ tags: [task, phase, gates, security]
 
 ## Tasks
 
-- [ ] 03.1: Implement `scripts/lib/gates/approval-receipt.ts` and `scripts/approve-task.ts` with canonical SHA-256 `plan_hash` and `timingSafeEqual` HMAC verification.
-- [ ] 03.2: Harden `pre-plan-gate.ts` (`auto-clear` support + non-empty `CONTEXT.md` sections).
-- [ ] 03.3: Harden `pre-execute-gate.ts` (reject `status: done`, validate linked `CONTEXT.md`, phase files, required sections, resolved rule coverage, and plan hash / HMAC).
-- [ ] 03.4: Harden `pre-ship-gate.ts` and `scripts/check-gates.ts` (all phases `done`, TS rule audit on diff files, `--require-hmac` flag).
-- [ ] 03.5: Update `scripts/tests/workflow-gates.test.ts` with full positive and negative coverage for empty tasks, tampered plans, forged HMACs, missing rules, incomplete phases, and TS rule failures.
+- [x] 03.1: Implement `scripts/lib/gates/approval-receipt.ts` and `scripts/approve-task.ts` with canonical SHA-256 `plan_hash` and `timingSafeEqual` HMAC verification.
+- [x] 03.2: Harden `pre-plan-gate.ts` (`auto-clear` support + non-empty `CONTEXT.md` sections).
+- [x] 03.3: Harden `pre-execute-gate.ts` (reject `status: done`, validate linked `CONTEXT.md`, phase files, required sections, resolved rule coverage, and plan hash / HMAC).
+- [x] 03.4: Harden `pre-ship-gate.ts` and `scripts/check-gates.ts` (all phases `done`, TS rule audit on diff files, `--require-hmac` flag).
+- [x] 03.5: Update `scripts/tests/workflow-gates.test.ts` with full positive and negative coverage for empty tasks, tampered plans, forged HMACs, missing rules, incomplete phases, and TS rule failures.
 
 ## Verification
 

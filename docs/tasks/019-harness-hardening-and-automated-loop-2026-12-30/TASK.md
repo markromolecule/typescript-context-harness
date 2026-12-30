@@ -9,6 +9,9 @@ target_branch: "main"
 task_branch: "feat/019-harness-hardening-and-automated-loop"
 base_commit: "afa6f0e"
 tags: [task, gates, rules, evals, workflow, license]
+approved_plan_hash: "a74e6376d643ee29c91e6e9aeed51905122462043efb7aa98c905d151c56f4c5"
+approved_at: "2026-12-30"
+approved_by: "maintainer"
 ---
 
 # 019: Gate Hardening, 3-Layer Rule Checks, Hybrid Eval Runner & 2-Checkpoint Loop
@@ -36,7 +39,7 @@ tags: [task, gates, rules, evals, workflow, license]
 | ----- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------- | ------ | --------- |
 | `01`  | [`01-license-and-checklist-routing.md`](./01-license-and-checklist-routing.md)                 | Add MIT `LICENSE` and `resolve-context.ts --checklist` inline rule bullets | `-`        | `pnpm typecheck && node --test scripts/tests/context-resolver.test.ts`                          | `-`    | `done`    |
 | `02`  | [`02-static-ts-rule-checker.md`](./02-static-ts-rule-checker.md)                               | Build zero-dep `scripts/check-rules.ts` TS diff auditor with allowlists    | `01`       | `pnpm typecheck && node --test scripts/tests/ts-rule-checker.test.ts`                           | `-`    | `done`    |
-| `03`  | [`03-hardened-gates-and-approval-receipt.md`](./03-hardened-gates-and-approval-receipt.md)     | Harden gates, add `approve-task.ts` plan-hash/HMAC, wire rule checks       | `01, 02`   | `pnpm typecheck && node --test scripts/tests/workflow-gates.test.ts && pnpm test`               | `-`    | `planned` |
+| `03`  | [`03-hardened-gates-and-approval-receipt.md`](./03-hardened-gates-and-approval-receipt.md)     | Harden gates, add `approve-task.ts` plan-hash/HMAC, wire rule checks       | `01, 02`   | `pnpm typecheck && node --test scripts/tests/workflow-gates.test.ts && pnpm test`               | `-`    | `done`    |
 | `04`  | [`04-hybrid-eval-runner-and-ci.md`](./04-hybrid-eval-runner-and-ci.md)                         | Build hybrid `scripts/run-evals.ts` (`pnpm eval`) and wire `ci.yml`        | `03`       | `pnpm typecheck && node --test scripts/tests/eval-runner.test.ts && pnpm eval -- --skip-static` | `-`    | `planned` |
 | `05`  | [`05-skills-agents-and-templates-alignment.md`](./05-skills-agents-and-templates-alignment.md) | Align skills, agents, templates, evals, and `host-bootstrap.ts`            | `03, 04`   | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm sync-skills -- --dry-run`          | `-`    | `planned` |
 | `06`  | [`06-root-docs-guides-and-index-sync.md`](./06-root-docs-guides-and-index-sync.md)             | Align root docs and guides, sync indexes, and run full verification sweep  | `05`       | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm format:check`         | `-`    | `planned` |

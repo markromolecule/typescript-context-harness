@@ -40,6 +40,7 @@ export interface ResolvedContext {
   readonly files: readonly string[];
   readonly layers: readonly string[];
   readonly rules: readonly string[];
+  readonly directDomainRules: readonly string[];
   readonly ruleDescriptions: Readonly<Record<string, string>>;
   readonly ruleChecklists: Readonly<Record<string, readonly string[]>>;
   readonly principles: readonly string[];
@@ -213,6 +214,7 @@ export async function resolveContextForFiles(
     files: normalizedFiles,
     layers: normalizedLayers,
     rules: formattedRules,
+    directDomainRules: [...layerMatchedRuleSet].sort().map(fmt),
     ruleDescriptions,
     ruleChecklists,
     principles: [...matchedPrinciples].sort().map(fmt),

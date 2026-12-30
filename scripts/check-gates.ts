@@ -13,7 +13,9 @@ import {
   type GateResult,
 } from "./lib/gates/workflow-gates.ts";
 import { parseMarkdownFrontmatter } from "./lib/parsers/frontmatter.ts";
+import { checkTypeScriptRules } from "./lib/rules/ts-rule-checker.ts";
 import { pathExists } from "./lib/utils/fs.ts";
+import { resolveFactoryRoot } from "./lib/utils/paths.ts";
 import { getStringField } from "./lib/utils/records.ts";
 
 const HELP_TEXT = [
@@ -26,8 +28,9 @@ const HELP_TEXT = [
   "  --gate <name>     Gate to run: pre-plan | pre-execute | pre-ship (required)",
   "  --context <path>  Path to CONTEXT.md (required for pre-plan)",
   "  --task <path>     Path to TASK.md (required for pre-execute; optional for pre-ship)",
-  "  --base <ref>      Base Git ref/SHA for pre-ship commit audit (default: TASK.md base_commit or main)",
-  "  --strict          Treat soft line-budget warnings as failing errors",
+  "  --base <ref>      Base Git ref/SHA for pre-ship commit and TS rule audit (default: TASK.md base_commit or main)",
+  "  --require-hmac    Require valid approval_hmac signed with CONTEXT_FACTORY_APPROVAL_SECRET (pre-execute)",
+  "  --strict          Treat soft line-budget and heuristic rule warnings as failing errors",
   "  --json            Output machine-readable JSON result",
   "  -h, --help        Show this help message",
 ].join("\n");
@@ -87,6 +90,26 @@ function readChangedAndStagedFiles(cwd: string): string[] {
   return [...files].sort();
 }
 
+function readBranchDiffFiles(cwd: string, baseRef: string): string[] {
+  const files = new Set<string>(readChangedAndStagedFiles(cwd));
+  try {
+    const out = execFileSync(
+      "git",
+      ["diff", "--name-only", `${baseRef}...HEAD`],
+      { cwd, encoding: "utf8" },
+    );
+    for (const line of out.split("\n")) {
+      const trimmed = line.trim();
+      if (trimmed.length > 0) {
+        files.add(trimmed);
+      }
+    }
+  } catch {
+    // Ignore when baseRef is absent in an isolated fixture repo.
+  }
+  return [...files].sort();
+}
+
 async function resolveBaseRef(
   cwd: string,
   explicitBase: string | undefined,
@@ -131,6 +154,7 @@ async function main(): Promise<void> {
       context: { type: "string" },
       task: { type: "string" },
       base: { type: "string" },
+      "require-hmac": { type: "boolean", default: false },
       strict: { type: "boolean", default: false },
       json: { type: "boolean", default: false },
       help: { type: "boolean", short: "h", default: false },
@@ -169,16 +193,26 @@ async function main(): Promise<void> {
       cwd,
       taskPath: values.task,
       currentBranch: readCurrentBranch(cwd),
+      factoryRoot: resolveFactoryRoot(),
+      approvalSecret: process.env["CONTEXT_FACTORY_APPROVAL_SECRET"],
+      requireHmac: values["require-hmac"],
       strict: values.strict,
     });
   } else {
     const baseRef = await resolveBaseRef(cwd, values.base, values.task);
+    const diffFiles = readBranchDiffFiles(cwd, baseRef);
+    const tsRuleResult = await checkTypeScriptRules({
+      cwd,
+      files: diffFiles,
+      strict: values.strict,
+    });
     result = await checkPreShipGate({
       cwd,
       taskPath: values.task,
       currentBranch: readCurrentBranch(cwd),
       commitSubjects: readCommitSubjects(cwd, baseRef),
       stagedFiles: readChangedAndStagedFiles(cwd),
+      tsRuleResult,
       strict: values.strict,
     });
   }

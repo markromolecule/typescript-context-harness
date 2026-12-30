@@ -1,4 +1,14 @@
 export {
+  computeApprovalHmac,
+  computePlanHash,
+  extractDeclaredPhasePaths,
+  stampTaskApproval,
+  verifyApprovalHmac,
+  type ApprovalStampOptions,
+  type ApprovalStampResult,
+  type ComputePlanHashOptions,
+} from "./approval-receipt.ts";
+export {
   formatGateResultCompact,
   LINE_BUDGETS,
   type GateFinding,
