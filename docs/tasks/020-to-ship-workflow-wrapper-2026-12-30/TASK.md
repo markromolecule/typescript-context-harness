@@ -35,11 +35,11 @@ tags: [task, skills, workflow, to-ship]
 
 ## 3. Phases
 
-| Phase | File                                                                               | Goal                                                                        | Depends On | Verification                                                                                   | Commit | Status    |
-| ----- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------- | ------ | --------- |
-| `01`  | [`01-to-ship-skill-and-agent-wiring.md`](./01-to-ship-skill-and-agent-wiring.md)   | Create `skills/productivity/to-ship/` and wire core agents & `context`      | `-`        | `pnpm validate:strict && pnpm sync-skills -- --dry-run && pnpm format:check`                   | `-`    | `done`    |
-| `02`  | [`02-host-bootstrap-evals-and-tests.md`](./02-host-bootstrap-evals-and-tests.md)   | Update `host-bootstrap.ts`, eval suites, and regression tests for `to-ship` | `01`       | `pnpm typecheck && pnpm test && pnpm eval -- --skip-static && pnpm check:rules -- --diff main` | `-`    | `done`    |
-| `03`  | [`03-root-docs-guides-and-index-sync.md`](./03-root-docs-guides-and-index-sync.md) | Promote `/to-ship` in root docs/guides, update counts (`11`), sync indexes  | `02`       | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm format:check`        | `-`    | `planned` |
+| Phase | File                                                                               | Goal                                                                        | Depends On | Verification                                                                                   | Commit | Status |
+| ----- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------- | ------ | ------ |
+| `01`  | [`01-to-ship-skill-and-agent-wiring.md`](./01-to-ship-skill-and-agent-wiring.md)   | Create `skills/productivity/to-ship/` and wire core agents & `context`      | `-`        | `pnpm validate:strict && pnpm sync-skills -- --dry-run && pnpm format:check`                   | `-`    | `done` |
+| `02`  | [`02-host-bootstrap-evals-and-tests.md`](./02-host-bootstrap-evals-and-tests.md)   | Update `host-bootstrap.ts`, eval suites, and regression tests for `to-ship` | `01`       | `pnpm typecheck && pnpm test && pnpm eval -- --skip-static && pnpm check:rules -- --diff main` | `-`    | `done` |
+| `03`  | [`03-root-docs-guides-and-index-sync.md`](./03-root-docs-guides-and-index-sync.md) | Promote `/to-ship` in root docs/guides, update counts (`11`), sync indexes  | `02`       | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm format:check`        | `-`    | `done` |
 
 ## 4. Risks & Blockers
 
@@ -49,5 +49,5 @@ tags: [task, skills, workflow, to-ship]
 
 - [x] Task branch created from fresh `origin/main` (`feat/020-to-ship-workflow-wrapper`)
 - [x] User approved Context and phase breakdown at Checkpoint 1 (`approve-task.ts`)
-- [ ] All phases verified and committed atomically (`pnpm typecheck`, `pnpm test`, `pnpm validate:strict`, `pnpm eval`, `pnpm format:check`)
+- [x] All phases verified and committed atomically (`pnpm typecheck`, `pnpm test`, `pnpm validate:strict`, `pnpm eval`, `pnpm format:check`)
 - [ ] Per-phase commits reviewed (Checkpoint 2 Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `main`

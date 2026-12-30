@@ -32,14 +32,14 @@ git add .gitmodules .context-factory
 git commit -m "chore: add typescript-context-factory submodule"
 ```
 
-> **Start building:** Invoke `/context` in your AI client to run the guided workflow. See the [**Developer Guides Hub**](docs/guide/README.md), [**Submodule Setup Guide**](docs/guide/submodule-setup.md), and [**Changelog**](CHANGELOG.md) for teammate cloning, host `AGENTS.md`/`CLAUDE.md` wiring, updates, and release history.
+> **Start building:** Invoke `/to-ship` in your AI client to run the full guided workflow (or `/context` for Stage 1 directly). See the [**Developer Guides Hub**](docs/guide/README.md), [**Submodule Setup Guide**](docs/guide/submodule-setup.md), and [**Changelog**](CHANGELOG.md) for teammate cloning, host `AGENTS.md`/`CLAUDE.md` wiring, updates, and release history.
 
 ---
 
 ## End-to-End Feature Workflow
 
 ```text
-Pre-Plan (Checkpoint 1 ⏸):  /context (adaptive grill + ADRs if forks) ──► /plan (branch + phases) ──► Approve Context & Plan (⏸)
+Pre-Plan (Checkpoint 1 ⏸):  /to-ship ──► /context (adaptive grill + ADRs if forks) ──► /plan (branch + phases) ──► Approve Context & Plan (⏸)
 Post-Plan (Checkpoint 2 ⏸): /execute (Phase 01..N: rules checklist + atomic commit each) ──► /test ──► /review (check-rules) ──► pre-ship gate ──► Pre-PR Review Gate (⏸ default) ──► /ship (pr-agent → Merge-Ready)
 Opt-In Release (Gated ⏸):   /ship release vX.Y.Z (promote CHANGELOG → sync version → annotated Git tag → ⏸ confirm before tag push)
 ```
@@ -99,7 +99,7 @@ pnpm format               # Format .ts, .md, and .json with Prettier
 pnpm format:check         # Verify Prettier formatting without writing changes
 ```
 
-Follow [`AGENTS.md`](AGENTS.md) (imported by [`CLAUDE.md`](CLAUDE.md)) for the 3-tier intent-gating and `/context` workflow, [`rules/global/git-commit.md`](rules/global/git-commit.md) for Conventional Commits and PR titles, and [`docs/guide/maintenance.md`](docs/guide/maintenance.md) for the contributor checklist.
+Follow [`AGENTS.md`](AGENTS.md) (imported by [`CLAUDE.md`](CLAUDE.md)) for the 3-tier intent-gating and `/to-ship` workflow, [`rules/global/git-commit.md`](rules/global/git-commit.md) for Conventional Commits and PR titles, and [`docs/guide/maintenance.md`](docs/guide/maintenance.md) for the contributor checklist.
 
 ## License
 

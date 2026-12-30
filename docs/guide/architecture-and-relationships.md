@@ -20,7 +20,7 @@ Every folder in `typescript-context-factory` plays one clear role and is explici
                                           │ enforces during review/refactor/test
                                           ▼
  ┌─────────────────┐  bi-link  ┌──────────────────────┐        ┌───────────────────┐
- │  agents/ (6)   │◄─────────►│    skills/ (10)     │───────►│  templates/ (10) │
+ │  agents/ (6)   │◄─────────►│    skills/ (11)     │───────►│  templates/ (10) │
  └────────┬────────┘           └──────────┬───────────┘ uses   └─────────┬─────────┘
           │                               │                              │ scaffolds
           │ evaluated by                  │ exported via sync-skills.ts  ▼
@@ -43,7 +43,7 @@ Every folder in `typescript-context-factory` plays one clear role and is explici
 | `principles/` | [`principles/README.md`](../../principles/README.md)   | 8 canonical architecture principles (SOLID, KISS, LoD, Composition)                                        | `rules/typescript/` (bidirectional), `schemas/principles.schema.json`, `scripts/check-staleness.ts`      |
 | `rules/`      | [`rules/README.md`](../../rules/README.md)             | Global workflow rules + 5 TypeScript domains (`api`, `common`, `database`, `hooks`, `ui`)                  | `principles/` (bidirectional), `agents/`, `skills/`, `schemas/{global,typescript}-rule.schema.json`      |
 | `agents/`     | [`agents/README.md`](../../agents/README.md)           | 6 single-source specialized agent specs (`AGENT.md`, `ADR-0012`, `ADR-0014`)                               | `skills/` (bidirectional), `rules/`, `evals/`, `schemas/agent.schema.json`                               |
-| `skills/`     | [`skills/README.md`](../../skills/README.md)           | 10 token-efficient workflow & craft skills (`productivity/`, `engineering/`)                               | `agents/` (bidirectional), `templates/`, `rules/`, `scripts/sync-skills.ts`, `schemas/skill.schema.json` |
+| `skills/`     | [`skills/README.md`](../../skills/README.md)           | 11 token-efficient workflow & craft skills (`productivity/`, `engineering/`)                               | `agents/` (bidirectional), `templates/`, `rules/`, `scripts/sync-skills.ts`, `schemas/skill.schema.json` |
 | `templates/`  | [`templates/README.md`](../../templates/README.md)     | 10 starter templates (`CONTEXT`, `ADR`, `TASK`, `PHASE`, `DESIGN`, `CHANGELOG`, `FEATURE-DOC`, `PR`, etc.) | `skills/` (`compatibility` checks), `docs/{adr,context,tasks}/`                                          |
 | `evals/`      | [`evals/README.md`](../../evals/README.md)             | 2 executable JSON evaluation suites run via `pnpm eval` (`ADR-0019`)                                       | `skills/`, `agents/`, `rules/`, `scripts/run-evals.ts`, `schemas/eval.schema.json`                       |
 | `docs/`       | [`docs/README.md`](../README.md)                       | Developer guides (`guide/`), decisions (`adr/`), briefs (`context/`), plans (`tasks/`)                     | `templates/`, `skills/productivity/`, `scripts/lib/validators/index-integrity.ts`                        |

@@ -6,16 +6,16 @@ Follow these guardrails on every turn in this repository.
 
 Classify the user's message **before** modifying any file, switching branches, or creating commits:
 
-| User Intent                                                                   | Required Agent Behavior                                                                                                                                                                |
-| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1. Q&A, Discussion, or Goal Alignment** (questions, tradeoffs, feedback)    | **Strictly read-only.** Do not edit files or touch Git state. Answer concisely, align on options, and ask whether to start `/context` when ready.                                      |
-| **2. Features, Behavior, Architecture, Skills, Rules, or Multi-File Edits**   | **Mandatory `/context` entry.** Never edit `main` directly or skip documentation. If `/context` was not invoked, pause and start [`/context`](./skills/productivity/context/SKILL.md). |
-| **3. Trivial Fix or Explicit Override** (typo, 1-line tweak, explicit bypass) | Allowed directly **only** when explicitly requested or confirmed by the user, never inferred from ambiguous remarks. Escalate to `/context` if scope expands.                          |
+| User Intent                                                                   | Required Agent Behavior                                                                                                                                                                                |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **1. Q&A, Discussion, or Goal Alignment** (questions, tradeoffs, feedback)    | **Strictly read-only.** Do not edit files or touch Git state. Answer concisely, align on options, and ask whether to start `/to-ship` when ready.                                                      |
+| **2. Features, Behavior, Architecture, Skills, Rules, or Multi-File Edits**   | **Mandatory `/to-ship` entry.** Never edit `main` directly or skip documentation. If `/to-ship` (or `/context`) was not invoked, pause and start [`/to-ship`](./skills/productivity/to-ship/SKILL.md). |
+| **3. Trivial Fix or Explicit Override** (typo, 1-line tweak, explicit bypass) | Allowed directly **only** when explicitly requested or confirmed by the user, never inferred from ambiguous remarks. Escalate to `/to-ship` if scope expands.                                          |
 
 ## 2. Delivery Workflow & Guardrails
 
 ```text
-Pre-Plan (Checkpoint 1 ⏸):  /context (adaptive grill + ADRs if forks) ──► /plan (branch + phases) ──► Approve Context & Plan (⏸)
+Pre-Plan (Checkpoint 1 ⏸):  /to-ship ──► /context (adaptive grill + ADRs if forks) ──► /plan (branch + phases) ──► Approve Context & Plan (⏸)
 Post-Plan (Checkpoint 2 ⏸): /execute (Phase 01..N: rules checklist + atomic commit each) ──► /test ──► /review (check-rules) ──► pre-ship gate ──► Pre-PR Review Gate (⏸ default) ──► /ship (pr-agent → Merge-Ready)
 ```
 

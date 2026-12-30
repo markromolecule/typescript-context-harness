@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "03"
 task_branch: "feat/020-to-ship-workflow-wrapper"
 base_commit: "a635868"
-status: planned
+status: done
 commit: ""
 created: "2026-12-30"
 tags: [task, phase, docs, sync]
@@ -35,10 +35,10 @@ tags: [task, phase, docs, sync]
 
 ## Tasks
 
-- [ ] 03.1: Update `AGENTS.md` and `README.md` to promote `/to-ship` as the primary entry trigger (keeping `/context` callable directly).
-- [ ] 03.2: Update `docs/guide/{workflow-guide,submodule-setup,architecture-and-relationships}.md` with `/to-ship` and `11` skills count.
-- [ ] 03.3: Run `node scripts/sync-indexes.ts` and `pnpm format`.
-- [ ] 03.4: Run full verification (`pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm check:staleness && pnpm check:rules -- --diff origin/main --strict && pnpm format:check`) and `lint-copy.mjs --strict`.
+- [x] 03.1: Update `AGENTS.md` and `README.md` to promote `/to-ship` as the primary entry trigger (keeping `/context` callable directly).
+- [x] 03.2: Update `docs/guide/{workflow-guide,submodule-setup,architecture-and-relationships}.md` with `/to-ship` and `11` skills count.
+- [x] 03.3: Run `node scripts/sync-indexes.ts` and `pnpm format`.
+- [x] 03.4: Run full verification (`pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm check:staleness && pnpm check:rules -- --diff origin/main --strict && pnpm format:check`) and `lint-copy.mjs --strict`.
 
 ## Verification
 

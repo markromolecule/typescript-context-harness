@@ -6,7 +6,7 @@ tags: [skills, productivity, workflow, context, plan, execute, ship]
 
 # Productivity Workflow Skills (`skills/productivity/`)
 
-End-to-end feature orchestration skills driving interactive pre-plan discovery (`context → grill-with-docs → adr → plan`) and autonomous post-plan delivery (`execute → test → review → ship`).
+End-to-end delivery skills wrapped by `to-ship` for the 2-checkpoint loop (`to-ship → context → plan → execute → test → review → pre-ship → ship`).
 
 ## Skills
 
