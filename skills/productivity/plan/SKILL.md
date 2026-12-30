@@ -6,7 +6,7 @@ compatibility: Requires templates/TASK.md, templates/PHASE.md, and skills/produc
 
 # Phased Implementation Planning
 
-Convert a `ready` context brief (with `grill_status: completed` or explicit `user-opted-out`) into an isolated Git branch and clear, phased task files under `docs/tasks/` for user approval. **Do not write production code during planning.**
+Convert a `ready` context brief (`grill_status: completed | auto-clear | user-opted-out`) into an isolated Git branch and phased task files under `docs/tasks/` for **Checkpoint 1** user approval. **Do not write production code during planning.**
 
 ## Agent Role Ownership
 
@@ -31,8 +31,8 @@ docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/
 - Read `docs/context/CONTEXT-MAP.md` and the feature's `docs/context/<feature>-<date>/CONTEXT.md`.
 - **Mechanical gate:** Run `node <factory>/scripts/check-gates.ts --gate pre-plan --context <CONTEXT.md>` and abort immediately on non-zero exit.
 - **Refuse to branch or plan** unless BOTH conditions hold:
-  1. `status: ready` (user confirmed Ready Gate), **and**
-  2. `grill_status` is `completed` or `user-opted-out` (never `pending`; treat missing `grill_status` on legacy `ready` briefs only if Section 8 confirms grilling completed).
+  1. `status: ready`, **and**
+  2. `grill_status` is `completed`, `auto-clear`, or `user-opted-out` (never `pending`).
 - If `CONTEXT.md` is missing, not `ready`, or has `grill_status: pending`, stop and invoke [`context`](../context/SKILL.md) or `grill-with-docs` first. Never plan from ungrilled assumptions.
 - Open linked `docs/adr/ADR-NNNN-*.md` (must be `status: accepted`) and `docs/glossary.md` only for boundaries relevant to the phases.
 
@@ -47,7 +47,7 @@ docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/
 
 - Partition the feature into small, independently verifiable phases ordered by dependency (e.g., `01-schema-and-types`, `02-data-and-service`, `03-controller-and-routes`, `04-ui-and-integration`).
 - **Hook-safe slicing (`ADR-0017`):** Every phase MUST keep typecheck, validators, and pre-commit hooks green on its own so `execute` commits atomically without `--no-verify`.
-- Run `node <factory>/scripts/resolve-context.ts --layers <csv>` (or `--files <csv>`) to pick only applicable [`rules/typescript/`](../../../rules/typescript/) and [`principles/`](../../../principles/) files. Read matched rules before finalizing phase boundaries.
+- Run `node <factory>/scripts/resolve-context.ts --layers <csv> --checklist` (or `--files <csv> --checklist`) to read concrete rule checks before finalizing phase boundaries. List every matched domain rule and `type-safety.md` inside each phase's `Applicable Rules & Principles` (`pre-execute` verifies this).
 - Keep each phase focused on one vertical slice or boundary with explicit `In Scope` / `Out of Scope` paths and exact verification commands.
 
 ### 4. Write or Amend `TASK.md`, Phase Files & Sync `CONTEXT-MAP.md`
@@ -57,12 +57,13 @@ docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/
 - Update the feature's row in `docs/context/CONTEXT-MAP.md` with the `TASK.md` link and `task_branch`.
 - Link to `CONTEXT.md` and accepted ADRs rather than copying requirements or ADR rationale.
 
-### 5. Present Structured Plan & Wait for Approval (`⏸`)
+### 5. Checkpoint 1 Approval (`⏸`) & Stamp Receipt
 
-- Show the user the branch name, created task folder, and a concise phase table (`Phase | File | Goal | Depends On | Verification`).
-- **Stop and wait for explicit user approval** before execution starts. Offer two clear execution modes:
-  1. **Default (Pre-PR Review Gate, `ADR-0017`):** `execute` commits each verified phase (`01 → N`), runs `test` and `review`, then pauses (`⏸`) before `ship`. Review the per-phase commit table locally before approving 1 grouped PR.
-  2. **Explicit Full Auto-Ship:** Opt in at approval to chain straight through `ship` (push, open 1 grouped PR via `gh`, and run bounded CI/review fixes). Never touch `main`, force-push, auto-merge, or auto-tag.
+- Show the concise `CONTEXT.md` goal/scope summary (when combined with `auto-clear`), branch name, task folder, and phase table (`Phase | File | Goal | Depends On | Verification`).
+- **Stop and wait for explicit user approval** before execution starts. Offer two modes:
+  1. **Default (Checkpoint 2 Pre-PR Review Gate, `ADR-0018`):** `execute` commits each phase (`01 → N`), runs `test`, `review` (`check-rules.ts`), and `pre-ship` gate, then pauses (`⏸`) with the Phase Commit table before `ship`.
+  2. **Explicit Full Auto-Ship:** Opt in at Checkpoint 1 to chain straight through `ship` to Merge-Ready (never `main`, never force-push, never auto-merge, never auto-tag).
+- Once approved, run `node <factory>/scripts/approve-task.ts --task <TASK.md>` to stamp `approved_plan_hash` (and `approval_hmac` when `CONTEXT_FACTORY_APPROVAL_SECRET` is configured) before launching `execute`.
 
 ## Quality Gates
 

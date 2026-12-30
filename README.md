@@ -39,12 +39,12 @@ git commit -m "chore: add typescript-context-factory submodule"
 ## End-to-End Feature Workflow
 
 ```text
-Pre-Plan (Interactive ⏸):  /context ──► /grill-with-docs ⏸ ──► /adr ⏸ ──► /context (ready ⏸) ──► /plan ⏸
-Post-Plan (Per-Phase):     /execute (Phase 01..N: verify + atomic commit each) ──► /test ──► /review ──► Pre-PR Review Gate (⏸ default) ──► /ship (pr-agent: CHANGELOG [Unreleased] + grouped PR + CI/review loop → Merge-Ready)
-Opt-In Release (Gated ⏸):  /ship release vX.Y.Z (promote CHANGELOG → sync version → annotated Git tag → ⏸ confirm before tag push)
+Pre-Plan (Checkpoint 1 ⏸):  /context (adaptive grill + ADRs if forks) ──► /plan (branch + phases) ──► Approve Context & Plan (⏸)
+Post-Plan (Checkpoint 2 ⏸): /execute (Phase 01..N: rules checklist + atomic commit each) ──► /test ──► /review (check-rules) ──► pre-ship gate ──► Pre-PR Review Gate (⏸ default) ──► /ship (pr-agent → Merge-Ready)
+Opt-In Release (Gated ⏸):   /ship release vX.Y.Z (promote CHANGELOG → sync version → annotated Git tag → ⏸ confirm before tag push)
 ```
 
-Interactive pre-plan checkpoints align scope and architecture upfront. Approving `TASK.md` runs Phases `01 → N` with one hook-passing Conventional Commit per phase and chains `/test` and `/review`. Execution then pauses at the **Pre-PR Review Gate** before `/ship` opens one grouped PR (unless full auto-ship is opted in). Every shipped PR updates `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md), and Git release tags (`vX.Y.Z`) run only on explicit request. Read the full details in [`docs/guide/workflow-guide.md`](docs/guide/workflow-guide.md).
+Adaptive grilling runs only when blocking unknowns or forks exist. Approving Context and `TASK.md` at Checkpoint 1 stamps `approved_plan_hash` via `approve-task.ts` and runs Phases `01 → N`, `/test`, `/review` (`check-rules.ts`), and `pre-ship` automatically. Execution then pauses at **Checkpoint 2 (Pre-PR Review Gate)** before `/ship` opens one grouped PR (unless full auto-ship is opted in). Every shipped PR updates `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md), and Git release tags (`vX.Y.Z`) run only on explicit request. Read the full details in [`docs/guide/workflow-guide.md`](docs/guide/workflow-guide.md).
 
 ---
 
@@ -88,8 +88,11 @@ pnpm typecheck            # Strict TypeScript check on scripts/ (zero build step
 pnpm test                 # Run zero-dependency node:test unit tests for scripts/
 pnpm validate:strict      # Enforce schemas, integrity, body parity, rule coverage & README links
 pnpm sync:indexes         # Auto-sync rule↔principle cross-references & single-source README indexes
-pnpm resolve:context      # Resolve minimal rules, principles & specialists for touched files
-pnpm check:gates          # Run mechanical pre-plan / pre-execute / pre-ship workflow gates
+pnpm resolve:context      # Resolve minimal rules (--checklist for inline bullets) & specialists
+pnpm approve:task         # Stamp SHA-256 plan_hash (and optional HMAC) approval receipt in TASK.md
+pnpm check:gates          # Run hardened pre-plan / pre-execute / pre-ship workflow gates
+pnpm check:rules          # Audit changed TypeScript files against static rules/typescript/ checks
+pnpm eval                 # Run deterministic evals/*/eval.json suites (or --runner <cmd> live CLI)
 pnpm check:staleness      # Flag expired principle reviewAfter dates & stalled contexts
 pnpm sync-skills          # Export flat skills with portable links & optional --clean pruning
 pnpm format               # Format .ts, .md, and .json with Prettier
@@ -97,3 +100,7 @@ pnpm format:check         # Verify Prettier formatting without writing changes
 ```
 
 Follow [`AGENTS.md`](AGENTS.md) (imported by [`CLAUDE.md`](CLAUDE.md)) for the 3-tier intent-gating and `/context` workflow, [`rules/global/git-commit.md`](rules/global/git-commit.md) for Conventional Commits and PR titles, and [`docs/guide/maintenance.md`](docs/guide/maintenance.md) for the contributor checklist.
+
+## License
+
+Released under the [MIT License](LICENSE).

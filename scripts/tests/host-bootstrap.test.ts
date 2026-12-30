@@ -84,6 +84,10 @@ test("bootstrapHostRepository preserves custom host AGENTS.md and CLAUDE.md with
       "utf8",
     );
     assert.match(agentsContent, /Keep billing isolated\./);
+    assert.match(agentsContent, /Pre-PR Review Gate/);
+    assert.match(agentsContent, /resolve-context\.ts .*--checklist/);
+    assert.match(agentsContent, /approve-task\.ts/);
+    assert.match(agentsContent, /check-rules\.ts/);
     assert.equal(
       agentsContent.split(HOST_BLOCK_START).length - 1,
       1,

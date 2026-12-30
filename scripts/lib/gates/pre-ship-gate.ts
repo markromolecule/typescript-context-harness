@@ -2,8 +2,10 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 import { parseMarkdownFrontmatter } from "../parsers/frontmatter.ts";
+import type { StaticRuleCheckResult } from "../rules/ts-rule-checker.ts";
 import { pathExists, toPosixRelative } from "../utils/fs.ts";
 import { getStringField } from "../utils/records.ts";
+import { extractDeclaredPhasePaths } from "./approval-receipt.ts";
 import {
   countLines,
   finalizeGateResult,
@@ -23,13 +25,15 @@ export interface PreShipGateOptions {
   readonly currentBranch: string | undefined;
   readonly commitSubjects: readonly string[];
   readonly stagedFiles: readonly string[];
+  readonly tsRuleResult?: StaticRuleCheckResult | undefined;
   readonly strict?: boolean | undefined;
 }
 
 /**
  * Verifies pre-ship invariants: branch isolation (never `main`/`master`, matches
- * `TASK.md` `task_branch` when provided), every branch commit subject obeys
- * `rules/global/git-commit.md`, and zero secret/`.env` files are staged.
+ * `TASK.md` `task_branch` when provided), every declared phase is `done`, every
+ * branch commit obeys `rules/global/git-commit.md`, zero secret/`.env` files
+ * are staged, and changed TypeScript files pass static rule checks.
  */
 export async function checkPreShipGate(
   options: PreShipGateOptions,
@@ -78,6 +82,43 @@ export async function checkPreShipGate(
           message: `Active branch "${options.currentBranch}" does not match TASK.md task_branch "${taskBranch}".`,
         });
       }
+
+      const phasePaths = extractDeclaredPhasePaths(
+        path.dirname(fullTaskPath),
+        parsed.body,
+      );
+      if (phasePaths.length === 0) {
+        errors.push({
+          code: "missing-phases",
+          filePath: relTaskPath,
+          message: `TASK.md declares zero phase files; cannot verify completion.`,
+        });
+      } else {
+        for (const phasePath of phasePaths) {
+          const relPhasePath = toPosixRelative(options.cwd, phasePath);
+          if (!(await pathExists(phasePath))) {
+            errors.push({
+              code: "missing-phase-file",
+              filePath: relPhasePath,
+              message: `Declared phase file "${relPhasePath}" does not exist.`,
+            });
+            continue;
+          }
+          const phaseRaw = await readFile(phasePath, "utf8");
+          const phaseParsed = parseMarkdownFrontmatter(phaseRaw);
+          const phaseStatus = phaseParsed.hasFrontmatter
+            ? getStringField(phaseParsed.data, "status")
+            : undefined;
+          if (phaseStatus !== "done") {
+            errors.push({
+              code: "incomplete-phase",
+              filePath: relPhasePath,
+              message: `Phase "${relPhasePath}" has status "${phaseStatus ?? "missing"}" (must be "done" before shipping).`,
+            });
+          }
+        }
+      }
+
       const taskLines = countLines(raw);
       if (taskLines > LINE_BUDGETS.task) {
         warnings.push({
@@ -104,6 +145,23 @@ export async function checkPreShipGate(
         code: "secret-file",
         filePath: stagedFile,
         message: `Potential secret or .env file detected in changes: "${stagedFile}".`,
+      });
+    }
+  }
+
+  if (options.tsRuleResult !== undefined) {
+    for (const err of options.tsRuleResult.errors) {
+      errors.push({
+        code: "ts-rule-violation",
+        filePath: err.filePath,
+        message: `${err.filePath}:${err.line} [${err.ruleId}] ${err.message}`,
+      });
+    }
+    for (const warn of options.tsRuleResult.warnings) {
+      warnings.push({
+        code: "ts-rule-warning",
+        filePath: warn.filePath,
+        message: `${warn.filePath}:${warn.line} [${warn.ruleId}] ${warn.message}`,
       });
     }
   }

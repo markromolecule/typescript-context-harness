@@ -22,10 +22,10 @@ Sharpen a feature's `CONTEXT.md` through a focused, interactive design interview
   - `docs/context/<feature>-<date>/docs/glossary.md`: Only when domain terms are ambiguous or overloaded.
   - `docs/adr/ADR-NNNN-<slug>.md`: Delegated to [`adr`](../../productivity/adr/SKILL.md) for material architectural forks.
 
-## Mandatory Stop-and-Wait Rule
+## Adaptive Trigger & Stop-and-Wait Rule
 
-- **Never answer your own questions or fabricate user choices.** Ask 1 to 3 questions for one branch, then **STOP and wait for the user's reply**. Never move to the next branch, accept an ADR, or advance to Ready Gate early.
-- **Zero silent skips:** Even when defaults seem obvious, confirm material scope, boundary, or tradeoff assumptions with the user before setting `grill_status: completed`.
+- **When to run (`ADR-0018`):** Run whenever blocking unknowns, ambiguous boundaries, or architectural forks exist. If the prompt is already unambiguous with zero unknowns or forks, return `grill_status: auto-clear` so `context` and `plan` combine confirmation at Checkpoint 1.
+- **Never answer your own questions or fabricate user choices.** Ask 1 to 3 questions for one branch, then **STOP and wait for the user's reply**. Never move to the next branch or accept an ADR early.
 
 ## Procedure
 

@@ -4,10 +4,12 @@ import path from "node:path";
 import test from "node:test";
 
 import {
+  formatResolvedContextChecklist,
   formatResolvedContextCompact,
   resolveContextForFiles,
 } from "../lib/routing/context-resolver.ts";
 import { matchesGlob } from "../lib/routing/glob.ts";
+import { extractRuleChecklist } from "../lib/routing/rule-loader.ts";
 import { resolveFactoryRoot } from "../lib/utils/paths.ts";
 import { getStringField, getStringListField } from "../lib/utils/records.ts";
 
@@ -423,4 +425,50 @@ test("plain-writing global rule routes on documentation layer and Markdown files
   assert.ok(
     !backendService.specialists.includes("agents/ui-ux-agent/AGENT.md"),
   );
+});
+
+test("extractRuleChecklist skips fenced code and Governing Principles while resolve-context --checklist prints bullets", async () => {
+  const sampleBody = [
+    "# Sample Rule",
+    "",
+    "## Standards",
+    "- Ban `any` in authored code.",
+    "- Prefer [KISS](../../../principles/kiss.md) over wrappers.",
+    "```ts",
+    "// - Not a real checklist item inside code fence",
+    "```",
+    "1. Validate every external boundary.",
+    "",
+    "## Governing Principles",
+    "- Should not appear after Governing Principles heading.",
+  ].join("\n");
+
+  const extracted = extractRuleChecklist(sampleBody, 5);
+  assert.deepEqual(extracted, [
+    "Ban `any` in authored code.",
+    "Prefer KISS over wrappers.",
+    "Validate every external boundary.",
+  ]);
+
+  const factoryRoot = resolveFactoryRoot();
+  const resolved = await resolveContextForFiles({
+    factoryRoot,
+    files: ["src/orders/order.service.ts"],
+  });
+  const typeSafetyItems =
+    resolved.ruleChecklists["rules/typescript/common/type-safety.md"];
+  assert.ok(typeSafetyItems !== undefined && typeSafetyItems.length > 0);
+  assert.ok(typeSafetyItems.some((item) => item.includes("Ban `any`")));
+
+  const formatted = formatResolvedContextChecklist(resolved);
+  assert.match(formatted, /\n {2}\* Ban `any`/);
+
+  const cliPath = path.join(factoryRoot, "scripts/resolve-context.ts");
+  const cliOut = execFileSync(
+    process.execPath,
+    [cliPath, "--layers", "common", "--checklist"],
+    { cwd: factoryRoot, encoding: "utf8" },
+  );
+  assert.match(cliOut, /RULES:/);
+  assert.match(cliOut, /\n {2}\* /);
 });

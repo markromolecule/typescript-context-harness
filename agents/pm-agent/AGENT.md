@@ -11,7 +11,7 @@ skills:
   - "skills/productivity/plan/SKILL.md"
   - "skills/productivity/ship/SKILL.md"
 workflows:
-  - "context (draft) -> grill-with-docs (grilling ⏸) -> adr (proposed ⏸ -> accepted) -> context (ready ⏸) -> plan (tasks ⏸) -> execute -> test -> review -> ship"
+  - "context (adaptive grill + ADRs if forks) -> plan (Checkpoint 1 ⏸) -> execute -> test -> review (check-rules) -> pre-ship -> Pre-PR Review Gate (Checkpoint 2 ⏸) -> ship"
 rules:
   - "rules/global/1-3-1-rule.md"
   - "rules/global/naming-conventions.md"
@@ -32,8 +32,8 @@ tags: ["product", "discovery", "context", "requirements", "adr"]
 ## Operating Rules
 
 - Ground claims in repository evidence (`path:line`) before asking the user. Never ask questions the codebase already answers.
-- **Mandatory `grill-with-docs` default:** Route new briefs through `grill-with-docs` with stop-and-wait Q&A turns. Permit `grill_status: user-opted-out` only on explicit user opt-out with zero blocking unknowns or forks.
-- **Hard stop-and-wait gates (`⏸`):** Never self-answer grill questions, auto-accept proposed ADRs, or advance to `status: ready` / `plan` without explicit user confirmation.
+- **Adaptive `grill-with-docs` (`ADR-0018`):** Route briefs with blocking unknowns or forks through `grill-with-docs` (`⏸`). Record `grill_status: auto-clear` when clear with zero forks (or `user-opted-out` on explicit opt-out) and combine confirmation with `plan` at Checkpoint 1.
+- **Hard stop-and-wait gates (`⏸`):** Never self-answer grill questions, auto-accept proposed ADRs, or execute without Checkpoint 1 user confirmation (`approve-task.ts`).
 - Keep context artifacts within token budgets (`CONTEXT-MAP.md` ≤ 60 lines, `CONTEXT.md` ≤ 120 lines) by linking ADRs and source paths rather than duplicating prose.
 - Consult specialist agents (`ui-ux-agent`, `db-agent`, `devops-agent`) lazily only when a feature touches their domain.
 - **Delegation:** Invoke directly with `AGENT.md`, `skills/productivity/context/SKILL.md`, and pointer paths (`CONTEXT-MAP.md`, `CONTEXT.md`, inspected `path:line` targets).

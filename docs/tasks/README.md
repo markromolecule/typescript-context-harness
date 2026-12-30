@@ -32,6 +32,7 @@ Sequential, phased implementation plans (`TASK.md` + `01-*.md` … `0N-*.md`) sc
 | [`016-ship-changelog-release-and-readme-fix-2026-12-21/TASK.md`](016-ship-changelog-release-and-readme-fix-2026-12-21/TASK.md)               | Ship Changelog & Opt-In Release Tagging + Root README Fix                         |
 | [`017-per-phase-atomic-commits-2026-12-21/TASK.md`](017-per-phase-atomic-commits-2026-12-21/TASK.md)                                         | Per-Phase Atomic Commits & Grouped PR Workflow                                    |
 | [`018-repo-copy-unslop-2026-12-29/TASK.md`](018-repo-copy-unslop-2026-12-29/TASK.md)                                                         | Repo-Wide Copy Unslop (shut-up-shakespeare)                                       |
+| [`019-harness-hardening-and-automated-loop-2026-12-30/TASK.md`](019-harness-hardening-and-automated-loop-2026-12-30/TASK.md)                 | Gate Hardening, 3-Layer Rule Checks, Hybrid Eval Runner & 2-Checkpoint Loop       |
 
 <!-- factory-index:end -->
 

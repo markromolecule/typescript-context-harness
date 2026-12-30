@@ -2,7 +2,7 @@
 feature: <feature-slug>
 date: YYYY-MM-DD
 status: draft # draft | grilling | ready | shipped | archived
-grill_status: pending # pending | completed | user-opted-out
+grill_status: pending # pending | completed | auto-clear | user-opted-out
 owner: pm-agent
 reviewers: [architect-agent]
 contextMap: ../CONTEXT-MAP.md
@@ -60,6 +60,6 @@ contextMap: ../CONTEXT-MAP.md
 ## 8. Ready Gate & `plan` Handoff
 
 - [ ] Success criteria, scope, and non-goals explicitly confirmed by user (`YYYY-MM-DD`)
-- [ ] `grill-with-docs` completed (`grill_status: completed`) or explicit user opt-out recorded (`grill_status: user-opted-out` with 0 blocking unknowns/forks)
+- [ ] `grill-with-docs` completed (`grill_status: completed`), clear with 0 unknowns/forks (`auto-clear`), or explicit user opt-out (`user-opted-out`)
 - [ ] Every material architecture fork recorded via `adr`, approved by user (`status: accepted`), and linked above
 - [ ] Resolved Q&A pruned; brief is ready for `plan` handoff

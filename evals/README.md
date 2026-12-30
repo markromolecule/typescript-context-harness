@@ -21,8 +21,24 @@ Evaluation suites, fixtures, and rubrics verifying that rules, principles, skill
 
 > Generated run artifacts under `evals/results/` are excluded from Git, Prettier, and dynamic index discovery.
 
+## Running Evaluations (`scripts/run-evals.ts`)
+
+```bash
+# Run deterministic scenario suites + staticChecks locally (zero API keys)
+pnpm eval
+
+# Run deterministic scenario verifiers only (used by GitHub Actions CI)
+pnpm eval -- --skip-static
+
+# Run a single suite and save a JSON report under evals/results/
+pnpm eval -- --suite context-to-plan --skip-static --report
+
+# Run a live external agent CLI per scenario and grade expected/forbidden files + line budgets
+pnpm eval -- --skip-static --runner "codex exec {prompt}"
+```
+
 ## Connected To
 
 - **Root Index:** [Repository Overview](../README.md)
-- **Schema & Validation:** [`schemas/eval.schema.json`](../schemas/eval.schema.json). [`context-loader.ts`](../scripts/lib/loaders/context-loader.ts) verifies that every `targetSkills`, `targetAgents`, and `targetRules` path exists on disk.
+- **Runner & Schema:** [`scripts/run-evals.ts`](../scripts/run-evals.ts) executes every suite deterministically or via `--runner <cmd>`. [`schemas/eval.schema.json`](../schemas/eval.schema.json) and [`context-loader.ts`](../scripts/lib/loaders/context-loader.ts) validate schemas and target paths.
 - **Evaluated Artifacts:** [`skills/`](../skills/README.md), [`agents/`](../agents/README.md), and [`rules/`](../rules/README.md)

@@ -4,7 +4,7 @@ Use this while writing or auditing `docs/context/<feature>-<date>/CONTEXT.md` (s
 
 ## Record in `CONTEXT.md`
 
-- Frontmatter state: `status` (`draft | grilling | ready`) and `grill_status` (`pending | completed | user-opted-out`).
+- Frontmatter state: `status` (`draft | grilling | ready`) and `grill_status` (`pending | completed | auto-clear | user-opted-out`).
 - Goal, user value, measurable success, affected actors, and decision authority.
 - Primary journey plus applicable edge, failure, abuse, concurrency, and lifecycle scenarios with expected outcome and recovery.
 - Explicit scope and non-goals (with brief exclusion rationale when it protects downstream planning).
@@ -22,8 +22,8 @@ Use this while writing or auditing `docs/context/<feature>-<date>/CONTEXT.md` (s
 
 Set `status: ready` **only** after pausing for explicit user confirmation and verifying all of the following:
 
-- `grill_status` is `completed` (interactive `grill-with-docs` Q&A resolved all material `unknown` and `conflict` items) **or** `user-opted-out` (explicit user opt-out with zero blocking unknowns or architectural forks).
-- Measurable success, scope, and non-goals are explicit and confirmed by the user (with date).
+- `grill_status` is `completed` (interactive `grill-with-docs` resolved all unknowns), `auto-clear` (prompt is unambiguous with 0 unknowns or forks), or `user-opted-out` (explicit user opt-out with 0 unknowns or forks).
+- Measurable success, scope, and non-goals are explicit (confirmed with `TASK.md` at Checkpoint 1 when no ADR forks exist, or before planning if ADRs were proposed).
 - Actors, permissions, and key failure/recovery scenarios are named.
 - Every material architectural fork has a user-approved (`status: accepted`) `adr` linked in both `CONTEXT.md` and `CONTEXT-MAP.md`.
 
