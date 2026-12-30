@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "02"
 task_branch: "feat/021-verify-skill-and-root-cause-rigor"
 base_commit: "d367b32"
-status: planned
+status: done
 commit: ""
 created: "2026-12-30"
 tags: [task, phase, verify, skills, agents]
@@ -37,10 +37,10 @@ tags: [task, phase, verify, skills, agents]
 
 ## Tasks
 
-- [ ] 02.1: Create `skills/engineering/verify/{SKILL.md,agents/openai.yaml,references/verification-playbook.md}` with hard entry pre-gate, adaptive surface matrix, endpoint/browser/production audit checklists, and Root-Cause Brief contract.
-- [ ] 02.2: Strengthen `test`, `review`, `execute`, `to-ship`, `handoff.md`, and `templates/PR.md` with Root-Cause Brief, anti-patch bans, and `verify` chaining (`SKILL.md <= 120` lines).
-- [ ] 02.3: Wire `skills/engineering/verify/SKILL.md` in `architect-agent` (`skills:`) and `ui-ux-agent`, `db-agent`, `devops-agent` (`consultedSkills:`), and update `pm-agent` workflow string.
-- [ ] 02.4: Run `node scripts/sync-indexes.ts`, `pnpm validate:strict`, `pnpm sync-skills -- --dry-run`, and `lint-copy.mjs --strict`.
+- [x] 02.1: Create `skills/engineering/verify/{SKILL.md,agents/openai.yaml,references/verification-playbook.md}` with hard entry pre-gate, adaptive surface matrix, endpoint/browser/production audit checklists, and Root-Cause Brief contract.
+- [x] 02.2: Strengthen `test`, `review`, `execute`, `to-ship`, `handoff.md`, and `templates/PR.md` with Root-Cause Brief, anti-patch bans, and `verify` chaining (`SKILL.md <= 120` lines).
+- [x] 02.3: Wire `skills/engineering/verify/SKILL.md` in `architect-agent` (`skills:`) and `ui-ux-agent`, `db-agent`, `devops-agent` (`consultedSkills:`), and update `pm-agent` workflow string.
+- [x] 02.4: Run `node scripts/sync-indexes.ts`, `pnpm validate:strict`, `pnpm sync-skills -- --dry-run`, and `lint-copy.mjs --strict`.
 
 ## Verification
 

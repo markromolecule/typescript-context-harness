@@ -12,7 +12,7 @@ skills:
   - "skills/productivity/plan/SKILL.md"
   - "skills/productivity/ship/SKILL.md"
 workflows:
-  - "to-ship -> context (adaptive grill + ADRs if forks) -> plan (Checkpoint 1 ⏸) -> execute -> test -> review (check-rules) -> pre-ship -> Pre-PR Review Gate (Checkpoint 2 ⏸) -> ship"
+  - "to-ship -> context (adaptive grill + ADRs if forks) -> plan (Checkpoint 1 ⏸) -> execute -> test -> review (check-rules) -> verify (API/browser/prod) -> pre-ship -> Pre-PR Review Gate (Checkpoint 2 ⏸) -> ship"
 rules:
   - "rules/global/1-3-1-rule.md"
   - "rules/global/naming-conventions.md"

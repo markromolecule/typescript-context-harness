@@ -11,6 +11,7 @@ consultedSkills:
   - "skills/productivity/execute/SKILL.md"
   - "skills/engineering/test/SKILL.md"
   - "skills/engineering/review/SKILL.md"
+  - "skills/engineering/verify/SKILL.md"
 workflows:
   - "schema-design -> hybrid-prisma-kysely-access -> index-and-query-audit -> isolated-db-testing"
 rules:
@@ -27,7 +28,7 @@ tags: ["database", "prisma", "kysely", "migrations", "indexing", "pagination"]
 
 ## Ownership
 
-- **Specialist Consultant (Lazy-Loaded):** Consulted by [`pm-agent`](../pm-agent/AGENT.md) and [`architect-agent`](../architect-agent/AGENT.md) across [`context`](../../skills/productivity/context/SKILL.md), [`grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md), [`adr`](../../skills/productivity/adr/SKILL.md), [`execute`](../../skills/productivity/execute/SKILL.md), [`test`](../../skills/engineering/test/SKILL.md), and [`review`](../../skills/engineering/review/SKILL.md) whenever a change touches schemas, migrations, indexes, repositories, or SQL queries.
+- **Specialist Consultant (Lazy-Loaded):** Consulted by [`pm-agent`](../pm-agent/AGENT.md) and [`architect-agent`](../architect-agent/AGENT.md) across [`context`](../../skills/productivity/context/SKILL.md), [`grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md), [`adr`](../../skills/productivity/adr/SKILL.md), [`execute`](../../skills/productivity/execute/SKILL.md), [`test`](../../skills/engineering/test/SKILL.md), [`review`](../../skills/engineering/review/SKILL.md), and [`verify`](../../skills/engineering/verify/SKILL.md) whenever a change touches schemas, migrations, indexes, repositories, or SQL queries.
 - **Hybrid Runtime Boundary Owner:** Enforces the split between Prisma Client for standard CRUD ([`prisma-orm.md`](../../rules/typescript/database/prisma-orm.md)) and Kysely with `prisma-kysely` `DB` types for complex SQL ([`kysely-queries.md`](../../rules/typescript/database/kysely-queries.md)).
 
 ## Core Responsibilities

@@ -11,7 +11,7 @@ Launch the full 2-checkpoint delivery workflow from a single entry trigger witho
 
 ```text
 Pre-Plan (Checkpoint 1 ⏸):  /to-ship ──► /context (adaptive grill + ADRs if forks) ──► /plan (branch + phases) ──► Approve Context & Plan (⏸)
-Post-Plan (Checkpoint 2 ⏸): /execute (Phase 01..N: rules checklist + atomic commit each) ──► /test ──► /review (check-rules) ──► pre-ship gate ──► Pre-PR Review Gate (⏸ default) ──► /ship (pr-agent → Merge-Ready)
+Post-Plan (Checkpoint 2 ⏸): /execute (Phase 01..N: rules checklist + atomic commit each) ──► /test ──► /review (check-rules) ──► /verify (API/browser/prod) ──► pre-ship gate ──► Pre-PR Review Gate (⏸ default) ──► /ship (pr-agent → Merge-Ready)
 ```
 
 ## Agent Role Ownership
@@ -29,12 +29,12 @@ Post-Plan (Checkpoint 2 ⏸): /execute (Phase 01..N: rules checklist + atomic co
    - Run `check-gates.ts --gate pre-plan`, then delegate to [`plan`](../plan/SKILL.md) to create the isolated task branch and hook-safe phases (`TASK.md` + `01..N-*.md`).
    - **Stop at Checkpoint 1 (`⏸`)** for user approval, then stamp `approved_plan_hash` via `approve-task.ts`.
 3. **Post-Plan to Checkpoint 2 (`⏸`) & Merge-Ready:**
-   - Delegate to [`execute`](../execute/SKILL.md) (`pre-execute` gate, `resolve-context.ts --checklist`, per-phase atomic commits), chaining [`test`](../../engineering/test/SKILL.md), [`review`](../../engineering/review/SKILL.md) (`check-rules.ts`), and `check-gates.ts --gate pre-ship`.
+   - Delegate to [`execute`](../execute/SKILL.md) (`pre-execute` gate, `resolve-context.ts --checklist`, per-phase atomic commits), chaining [`test`](../../engineering/test/SKILL.md), [`review`](../../engineering/review/SKILL.md) (`check-rules.ts`), [`verify`](../../engineering/verify/SKILL.md) (pre-gated API/browser/prod checks), and `check-gates.ts --gate pre-ship`.
    - **Stop at Checkpoint 2 (`⏸` Pre-PR Review Gate)** with the Phase Commit table unless full auto-ship was opted in at Checkpoint 1.
    - Delegate to [`ship`](../ship/SKILL.md) (`pr-agent`) to update `CHANGELOG.md`, archive `CONTEXT.md`, push `task_branch`, open 1 grouped PR, and watch CI to **Merge-Ready** (never auto-merge or auto-tag).
 
 ## Quality Gates
 
 - This skill is strictly a wrapper; never duplicate rule prose from downstream skills or skip any `⏸` gate.
-- Every downstream skill (`/context`, `/plan`, `/execute`, `/test`, `/review`, `/ship`) stays independently callable.
+- Every downstream skill (`/context`, `/plan`, `/execute`, `/test`, `/review`, `/verify`, `/ship`) stays independently callable.
 - Never edit `main`, force-push, use `--no-verify`, auto-merge PRs, or push release tags automatically.

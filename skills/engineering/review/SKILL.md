@@ -13,7 +13,7 @@ Audit the branch diff for bugs, security gaps, `rules/typescript/`, `principles/
 
 - **Primary Owner:** [`architect-agent`](../../../agents/architect-agent/AGENT.md) (correctness, TypeScript rules, modularity/scalability, auto-remediation).
 - **Specialist Consultants (lazy-loaded only if touched):** [`ui-ux-agent`](../../../agents/ui-ux-agent/AGENT.md) (UI components & `DESIGN.md`), [`db-agent`](../../../agents/db-agent/AGENT.md) (Prisma/Kysely split, N+1, ESR indexes), [`devops-agent`](../../../agents/devops-agent/AGENT.md) (CI, secrets/env, healthchecks, release safety).
-- **Supporting Skills & Reference:** [`references/review-checklist.md`](./references/review-checklist.md), [`refactor`](../refactor/SKILL.md), [`test`](../test/SKILL.md).
+- **Supporting Skills & Reference:** [`references/review-checklist.md`](./references/review-checklist.md), [`refactor`](../refactor/SKILL.md), [`test`](../test/SKILL.md), [`verify`](../verify/SKILL.md).
 
 ## Procedure
 
@@ -23,13 +23,14 @@ Audit the branch diff for bugs, security gaps, `rules/typescript/`, `principles/
 
 ### 2. Audit Bugs, Rules, Principles & Scalability
 
-Evaluate the diff across five lenses:
+Evaluate the diff across six lenses:
 
-1. **Correctness & Security:** Logic bugs, edge cases, error/async discipline, boundary runtime validation, auth/tenant isolation, no leaked internals or secrets.
+1. **Correctness & Security:** Logic bugs, edge cases, error/async discipline, boundary runtime validation, auth/tenant isolation, no leaked stack traces or secrets.
 2. **TypeScript Rules & Principles:** Strict type safety (no `any` or unsafe casts), dependency direction (`routes → controllers → services → data`, `apps/* → packages/*`), [SRP](../../../principles/single-responsibility.md), [DIP](../../../principles/dependency-inversion.md), [ISP](../../../principles/interface-segregation.md), [KISS](../../../principles/kiss.md).
 3. **Modularity & Maintainability:** No mixed-responsibility files, circular imports, N+1 queries, dead code, or speculative abstractions.
-4. **Test Integrity (Anti-Sugarcoating):** Audit changed tests against [`adversarial-testing.md`](../test/references/adversarial-testing.md). Flag mock-echo assertions, copy-paste expected math, boundary-bypassing mocks, weak assertions, or missing negative cases, and rewrite them via [`test`](../test/SKILL.md).
-5. **UI Craft (If UI Touched):** Verify strict adherence to repo-root `DESIGN.md` tokens, anti-slop rules, and accessible interactive states.
+4. **Root-Cause & Anti-Patch Integrity (`ADR-0020`):** Reject symptom-masking patches (unexplained `?.`, silent `if (!x) return`, empty `catch`, `waitForTimeout`, retry hacks, or single-caller fixes ignoring siblings). Require a Root-Cause Brief before any fix.
+5. **Test Integrity (Anti-Sugarcoating):** Audit changed tests against [`adversarial-testing.md`](../test/references/adversarial-testing.md). Flag `.only`/`.skip`, mock-echo assertions, copy-paste math, boundary-bypassing mocks, or missing negative cases, and rewrite via [`test`](../test/SKILL.md).
+6. **UI Craft (If UI Touched):** Verify strict adherence to repo-root `DESIGN.md` tokens, anti-slop rules, and accessible interactive states.
 
 ### 3. Auto-Fix Violations & Re-Verify (≤ 3 Attempts)
 
@@ -39,7 +40,7 @@ Evaluate the diff across five lenses:
 
 ### 4. Report Concise Review Verdict
 
-Summarize findings and fixes in a compact `Severity | File:Line | Rule/Principle | Fix / Status` table. Proceed to the Pre-PR Review Gate (`⏸` default in [`execute`](../../productivity/execute/SKILL.md)) or [`ship`](../../productivity/ship/SKILL.md) if full auto-ship was approved.
+Summarize findings and fixes in a compact `Severity | File:Line | Rule/Principle | Fix / Status` table. Hand off directly to [`verify`](../verify/SKILL.md) for pre-gated endpoint, browser, and production verification before Checkpoint 2.
 
 ## Quality Gates
 

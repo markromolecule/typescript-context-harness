@@ -1,12 +1,12 @@
 ---
 title: Engineering Skills Index
 type: index
-tags: [skills, engineering, testing, review, refactor, ui-ux]
+tags: [skills, engineering, testing, review, verify, refactor, ui-ux]
 ---
 
 # Engineering & Craft Skills (`skills/engineering/`)
 
-Technical quality, interrogation, testing, code review, modularization, and UI/UX craft skills invoked either automatically inside the feature delivery pipeline or standalone via `/` and `$`.
+Technical quality, interrogation, testing, code review, runtime verification, modularization, and UI/UX craft skills invoked either inside the delivery pipeline or standalone via `/` and `$`.
 
 ## Skills
 
@@ -19,13 +19,14 @@ Technical quality, interrogation, testing, code review, modularization, and UI/U
 | [`review/SKILL.md`](review/SKILL.md)                   | Perform a full diff review for bugs, TypeScript rules, architectural principles, modularity, scalability, and UI DESIGN.md compliance, auto-fixing violations and re-verifying before shipping (/review, [REVIEW]).                                                         |
 | [`test/SKILL.md`](test/SKILL.md)                       | Design and run targeted affected-module and adversarial end-to-end tests that hunt for bugs and unconsidered edge cases without cluttering the codebase or weakening failing assertions (/test, [TEST]).                                                                    |
 | [`ui-ux/SKILL.md`](ui-ux/SKILL.md)                     | Audit mood boards, consult canonical external UI/UX sources (emilkowalski/apple-design, nextlevelbuilder/ui-ux-pro-max, live Apple HIG Markdown), grill layout and chrome choices, author repo-root DESIGN.md, and enforce anti-generic web/mobile craft (/ui-ux, [UI-UX]). |
+| [`verify/SKILL.md`](verify/SKILL.md)                   | Run pre-gated runtime verification after review: probe live API endpoints, execute Playwright or Selenium browser flows when configured, audit production readiness, and enforce root-cause diagnosis before any fix (/verify, [VERIFY]).                                   |
 
 <!-- factory-index:end -->
 
 ## Connected To
 
 - **Parent Hub:** [`skills/README.md`](../README.md)
-- **Sibling Category:** [`skills/productivity/`](../productivity/README.md) (`context → adr → plan → execute → ship`)
+- **Sibling Category:** [`skills/productivity/`](../productivity/README.md) (`to-ship → context → adr → plan → execute → ship`)
 - **Enforced Rules & Principles:** [`rules/typescript/`](../../rules/typescript/README.md) and [`principles/`](../../principles/README.md)
 - **Agents & Evals:** [`agents/`](../../agents/README.md) and [`evals/`](../../evals/README.md)
 - **Schema & Validator:** [`schemas/skill.schema.json`](../../schemas/skill.schema.json) and [`skill-integrity.ts`](../../scripts/lib/validators/skill-integrity.ts)
