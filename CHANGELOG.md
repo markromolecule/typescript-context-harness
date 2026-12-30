@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Root MIT [`LICENSE`](./LICENSE) and `"license": "MIT"` metadata in `package.json`.
+- Inline rule checklists via `resolve-context.ts --checklist`, zero-dependency static TypeScript diff auditor [`scripts/check-rules.ts`](./scripts/check-rules.ts) (`pnpm check:rules`), and `pre-execute` phase rule-coverage checks (`ADR-0019`).
+- SHA-256 plan-hash approval receipts via [`scripts/approve-task.ts`](./scripts/approve-task.ts) (`pnpm approve:task`) with optional out-of-band HMAC locking via `CONTEXT_FACTORY_APPROVAL_SECRET` (`ADR-0018`).
+- Hybrid executable eval runner [`scripts/run-evals.ts`](./scripts/run-evals.ts) (`pnpm eval`) running deterministic `evals/*/eval.json` checks in CI (`Eval Suites` job) plus optional `--runner <cmd>` live CLI grading (`ADR-0019`).
 - Plain-writing global rule ([`rules/global/plain-writing.md`](./rules/global/plain-writing.md)) and tracked copy audit index ([`docs/guide/UNSLOP-MAP.md`](./docs/guide/UNSLOP-MAP.md)).
 - Per-phase atomic Conventional Commits in `/execute`, hook-safe phase slicing in `/plan`, default Pre-PR Review Gate (`⏸` before `/ship`), and a **Phase Commits** breakdown table in [`templates/PR.md`](./templates/PR.md) (`ADR-0017`).
 - Standardized [`templates/CHANGELOG.md`](./templates/CHANGELOG.md) and mandatory `[Unreleased]` changelog updates in `/ship` (`ADR-0016`).
@@ -17,6 +21,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Simplified `/context` to one 2-checkpoint loop (adaptive grill, Checkpoint 1 Context + Plan approval, autonomous execution, Checkpoint 2 Pre-PR Review Gate) across all docs, skills, agents, and `host-bootstrap.ts` (`ADR-0018`).
+- Enabled `check-gates.ts --gate pre-ship` and `archive-context.ts` for both host repos and `typescript-context-factory` in `/ship` and `pr-agent` (`ADR-0018`).
 - Cleaned all active docs, principles, rules, agents, skills, templates, evals, and CLI help strings under `shut-up-shakespeare` plain-writing rules.
 - Updated `scripts/lib/sync/index-sync.ts`, `context-resolver.ts`, and `context-archive.ts` to use hyphen separators (keeping legacy em-dash parser compatibility).
 - Renamed `.github/README.md` to [`.github/AUTOMATION.md`](./.github/AUTOMATION.md) with a strict validator regression guard so GitHub renders root [`README.md`](./README.md) on the repository homepage (`ADR-0016`).
@@ -25,5 +31,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- Hardened `check-gates.ts` so empty `TASK.md` files, `status: done`, stub `CONTEXT.md` files, missing phase files, incomplete phases at `pre-ship`, or post-approval plan edits fail immediately (`ADR-0018`).
+- Resolved workflow doc contradictions between [`AGENTS.md`](./AGENTS.md), [`README.md`](./README.md), [`docs/guide/workflow-guide.md`](./docs/guide/workflow-guide.md), `host-bootstrap.ts`, and skill files.
 - Aligned UI transition timing in [`rules/typescript/ui/frontend.md`](./rules/typescript/ui/frontend.md) to `<300ms` and updated template/ADR counts in [`docs/guide/architecture-and-relationships.md`](./docs/guide/architecture-and-relationships.md).
 - Prevented `.github/README.md` from shadowing root [`README.md`](./README.md) on GitHub's repository homepage.

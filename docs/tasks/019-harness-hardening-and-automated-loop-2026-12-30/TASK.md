@@ -2,7 +2,7 @@
 title: "Gate Hardening, 3-Layer Rule Checks, Hybrid Eval Runner & 2-Checkpoint Loop"
 type: task
 task_id: "019"
-status: approved
+status: done
 created: "2026-12-30"
 context_brief: "../../context/harness-hardening-and-automated-loop-2026-12-30/CONTEXT.md"
 target_branch: "main"
@@ -54,4 +54,4 @@ approved_by: "maintainer"
 - [x] Task branch created from fresh `origin/main` (`feat/019-harness-hardening-and-automated-loop`)
 - [x] User approved phase breakdown before `execute` starts
 - [x] All phases verified and committed atomically (`pnpm typecheck`, `pnpm test`, `pnpm validate:strict`, `pnpm eval`, `pnpm format:check`)
-- [ ] Per-phase commits reviewed (Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `main`
+- [x] Per-phase commits reviewed (Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `main`

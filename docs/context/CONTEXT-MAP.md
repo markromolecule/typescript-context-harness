@@ -10,9 +10,8 @@ updated: 2026-12-30
 
 ## Active Feature Contexts
 
-| Feature                                | Status  | Context Brief                                                                | Task Plan                                                                         | Task Branch                                     | Owner Agent |
-| -------------------------------------- | ------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------- | ----------- |
-| `harness-hardening-and-automated-loop` | `ready` | [`CONTEXT.md`](./harness-hardening-and-automated-loop-2026-12-30/CONTEXT.md) | [`TASK.md`](../tasks/019-harness-hardening-and-automated-loop-2026-12-30/TASK.md) | `feat/019-harness-hardening-and-automated-loop` | `pm-agent`  |
+| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
+| ------- | ------ | ------------- | --------- | ----------- | ----------- |
 
 ## Architecture Decision Records (`docs/adr/`)
 
