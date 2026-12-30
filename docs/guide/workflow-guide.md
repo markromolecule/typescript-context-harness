@@ -9,7 +9,7 @@ Once your skills are synced from the `.context-factory/` submodule, invoke them 
 ## 1. End-to-End Pipeline
 
 ```text
-Pre-Plan (Checkpoint 1 ⏸):  /context (adaptive grill + ADRs if forks) ──► /plan (branch + phases) ──► Approve Context & Plan (⏸)
+Pre-Plan (Checkpoint 1 ⏸):  /to-ship ──► /context (adaptive grill + ADRs if forks) ──► /plan (branch + phases) ──► Approve Context & Plan (⏸)
 Post-Plan (Checkpoint 2 ⏸): /execute (Phase 01..N: rules checklist + atomic commit each) ──► /test ──► /review (check-rules) ──► pre-ship gate ──► Pre-PR Review Gate (⏸ default) ──► /ship (pr-agent → Merge-Ready)
 ```
 
@@ -34,13 +34,14 @@ See the full handoff contract in [`skills/productivity/context/references/handof
 
 ---
 
-## 3. All 10 Skills at a Glance
+## 3. All 11 Skills at a Glance
 
 ### Productivity Workflow ([`skills/productivity/`](../../skills/productivity/README.md))
 
 | Skill                                                    | When to Invoke                                                                  | Output Created in Your Host Repo                                                                                                                            |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`/context`](../../skills/productivity/context/SKILL.md) | Starting any feature or non-trivial change                                      | `docs/context/CONTEXT-MAP.md` & `docs/context/<feature>-<date>/CONTEXT.md`                                                                                  |
+| [`/to-ship`](../../skills/productivity/to-ship/SKILL.md) | Primary entry point for any feature or non-trivial change                       | Thin wrapper delegating Stage 1 to `/context` and driving the full 2-checkpoint loop through `/ship` (Merge-Ready PR)                                       |
+| [`/context`](../../skills/productivity/context/SKILL.md) | Stage 1 of `/to-ship` (or standalone context discovery)                         | `docs/context/CONTEXT-MAP.md` & `docs/context/<feature>-<date>/CONTEXT.md`                                                                                  |
 | [`/adr`](../../skills/productivity/adr/SKILL.md)         | Material architectural fork needing a 1-3-1 comparison                          | `docs/adr/ADR-NNNN-<slug>.md` (`proposed` → user approval → `accepted`)                                                                                     |
 | [`/plan`](../../skills/productivity/plan/SKILL.md)       | After `CONTEXT.md` is `status: ready` & `grill_status !== pending`              | Isolated Git branch (`<type>/<NNN>-<slug>`) + `docs/tasks/<NNN>-<feature>-<date>/TASK.md` & `01-*.md`                                                       |
 | [`/execute`](../../skills/productivity/execute/SKILL.md) | Auto-starts upon `TASK.md` approval                                             | Optional `docs(plan)` + 1 atomic Conventional Commit per phase (`01 → N`), `test` + `review`, and default `⏸` Pre-PR Review Gate (or direct auto-ship)      |

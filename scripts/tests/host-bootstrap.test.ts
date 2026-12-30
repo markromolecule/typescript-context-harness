@@ -10,6 +10,7 @@ import {
 } from "../lib/sync/host-bootstrap.ts";
 import { parseTargetList } from "../lib/targets.ts";
 import { pathExists } from "../lib/utils/fs.ts";
+import { extractRelativeMarkdownLinks } from "../lib/utils/markdown-links.ts";
 import { resolveFactoryRoot } from "../lib/utils/paths.ts";
 
 test("bootstrapHostRepository creates AGENTS.md, CLAUDE.md, and synced skills idempotently", async () => {
@@ -34,6 +35,22 @@ test("bootstrapHostRepository creates AGENTS.md, CLAUDE.md, and synced skills id
     assert.equal(first.agentsMd, "created");
     assert.equal(first.claudeMd, "created");
     assert.ok(first.skills.filesWritten > 0);
+    const exportedToShip = path.join(
+      hostRoot,
+      ".agents/skills/to-ship/SKILL.md",
+    );
+    assert.equal(await pathExists(exportedToShip), true);
+    const toShipContent = await readFile(exportedToShip, "utf8");
+    const toShipLinks = extractRelativeMarkdownLinks(toShipContent);
+    assert.ok(toShipLinks.includes("../context/SKILL.md"));
+    assert.ok(toShipLinks.includes("../ship/SKILL.md"));
+    for (const link of toShipLinks) {
+      assert.equal(
+        await pathExists(path.resolve(path.dirname(exportedToShip), link)),
+        true,
+        `Broken exported to-ship link: ${link}`,
+      );
+    }
     assert.equal(
       await pathExists(path.join(hostRoot, ".agents/skills/context/SKILL.md")),
       true,
@@ -84,6 +101,7 @@ test("bootstrapHostRepository preserves custom host AGENTS.md and CLAUDE.md with
       "utf8",
     );
     assert.match(agentsContent, /Keep billing isolated\./);
+    assert.match(agentsContent, /Mandatory `\/to-ship` 2-checkpoint loop/);
     assert.match(agentsContent, /Pre-PR Review Gate/);
     assert.match(agentsContent, /resolve-context\.ts .*--checklist/);
     assert.match(agentsContent, /approve-task\.ts/);

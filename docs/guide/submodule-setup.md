@@ -44,7 +44,7 @@ pnpm --dir .context-factory install --frozen-lockfile
 
 ## 3. Bootstrap Your Host Repo (One Command, Recommended)
 
-From your **host repository root**, run [`scripts/bootstrap-host.ts`](../../scripts/bootstrap-host.ts) (or let your AI agent run it once). It syncs all 10 skills with portable links, cleans stale managed copies, and safely wires a marked `AGENTS.md` block + `@AGENTS.md` `CLAUDE.md` pointer without overwriting custom host instructions:
+From your **host repository root**, run [`scripts/bootstrap-host.ts`](../../scripts/bootstrap-host.ts) (or let your AI agent run it once). It syncs all 11 skills with portable links, cleans stale managed copies, and safely wires a marked `AGENTS.md` block + `@AGENTS.md` `CLAUDE.md` pointer without overwriting custom host instructions:
 
 ```bash
 # Preview changes without writing to disk
@@ -111,9 +111,9 @@ Keep instructions in root `AGENTS.md` and import them from `CLAUDE.md` (`@AGENTS
 ```markdown
 ## Intent Classification Gate (Check Before Editing Any File)
 
-1. **Q&A, Discussion, or Goal Alignment** (questions, tradeoffs, feedback) → **Strictly read-only.** Do not edit files or touch Git state; discuss options and ask whether to start `/context` when ready.
-2. **Features, Behavior, Architecture, or Multi-File Changes** → **Mandatory `/context` 2-checkpoint loop.** Never edit `main` directly; start `/context` (`context (adaptive grill + ADRs if forks) → plan (Checkpoint 1 ⏸) → execute → test → review → pre-ship → Pre-PR Review Gate (Checkpoint 2 ⏸ default) → ship`).
-3. **Trivial Fix or Explicit Override** (typo, 1-line tweak, explicit bypass) → Allowed directly **only** when explicitly requested or confirmed by the user; escalate to `/context` if scope expands.
+1. **Q&A, Discussion, or Goal Alignment** (questions, tradeoffs, feedback) → **Strictly read-only.** Do not edit files or touch Git state; discuss options and ask whether to start `/to-ship` when ready.
+2. **Features, Behavior, Architecture, or Multi-File Changes** → **Mandatory `/to-ship` 2-checkpoint loop.** Never edit `main` directly; start `/to-ship` (`to-ship → context (adaptive grill + ADRs if forks) → plan (Checkpoint 1 ⏸) → execute → test → review → pre-ship → Pre-PR Review Gate (Checkpoint 2 ⏸ default) → ship`).
+3. **Trivial Fix or Explicit Override** (typo, 1-line tweak, explicit bypass) → Allowed directly **only** when explicitly requested or confirmed by the user; escalate to `/to-ship` if scope expands.
 
 ## Engineering Context (`.context-factory/`)
 

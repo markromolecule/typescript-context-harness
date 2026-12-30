@@ -11,6 +11,7 @@ import {
 import { checkTypeScriptRules } from "../rules/ts-rule-checker.ts";
 import { bootstrapHostRepository } from "../sync/host-bootstrap.ts";
 import { parseTargetList } from "../targets.ts";
+import { pathExists } from "../utils/fs.ts";
 
 export interface DeterministicScenarioResult {
   readonly passed: boolean;
@@ -485,10 +486,14 @@ async function verifyPrAgentCiAndReviewIteration(
       hostRoot: tempDir,
       targets: parseTargetList("codex"),
     });
+    const toShipExported = await pathExists(
+      path.join(tempDir, ".agents/skills/to-ship/SKILL.md"),
+    );
     const ok =
       contractOk &&
       bootstrapped.agentsMd === "created" &&
-      bootstrapped.skills.filesWritten > 0;
+      bootstrapped.skills.filesWritten > 0 &&
+      toShipExported;
     return {
       passed: ok,
       details: ok

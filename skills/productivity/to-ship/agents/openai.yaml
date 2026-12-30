@@ -1,0 +1,4 @@
+interface:
+  display_name: "To Ship"
+  short_description: "Single wrapper skill triggering the full 2-checkpoint delivery workflow from context through Merge-Ready PR"
+  default_prompt: "Use $to-ship to launch the full delivery workflow: delegate Stage 1 to $context (adaptive grill + ADRs if forks), build the phased plan in $plan for Checkpoint 1 approval, stamp approve-task.ts, run $execute -> $test -> $review (check-rules) -> pre-ship gate, and pause at Checkpoint 2 before $ship opens the grouped PR to Merge-Ready."

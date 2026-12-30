@@ -6,7 +6,7 @@ compatibility: Requires templates/CONTEXT-MAP.md and templates/CONTEXT.md
 
 # Context Before Planning
 
-Establish a single, token-efficient source of truth for a feature and drive the 2-checkpoint loop (`context (adaptive grill + ADRs if forks) -> plan -> Checkpoint 1 approval -> execute -> test -> review -> pre-ship -> Checkpoint 2 Pre-PR Review -> ship`) defined in [`references/handoff.md`](./references/handoff.md).
+Establish a single, token-efficient source of truth for a feature as Stage 1 of [`to-ship`](../to-ship/SKILL.md) (or standalone `/context`). Drive the 2-checkpoint loop defined in [`references/handoff.md`](./references/handoff.md).
 
 ## Agent Role Ownership
 
