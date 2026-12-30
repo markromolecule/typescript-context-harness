@@ -8,6 +8,7 @@ import { countLines } from "../gates/gate-helpers.ts";
 import { listEvalJsonFiles } from "../loaders/document-discovery.ts";
 import { matchesGlob } from "../routing/glob.ts";
 import { pathExists, toPosixRelative, walkFiles } from "../utils/fs.ts";
+import { getStringField, getStringListField } from "../utils/records.ts";
 import {
   DETERMINISTIC_SCENARIO_VERIFIERS,
   type DeterministicScenarioVerifier,
@@ -86,17 +87,84 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+function parseNumberMap(value: unknown): Record<string, number> | undefined {
+  if (!isRecord(value)) {
+    return undefined;
+  }
+  const result: Record<string, number> = {};
+  for (const [key, val] of Object.entries(value)) {
+    if (typeof val === "number" && Number.isFinite(val)) {
+      result[key] = val;
+    }
+  }
+  return result;
+}
+
+function parseEvalAssertion(raw: unknown, filePath: string): EvalAssertionSpec {
+  if (!isRecord(raw)) {
+    throw new Error(`Invalid eval assertion in "${filePath}".`);
+  }
+  const id = getStringField(raw, "id");
+  const type = getStringField(raw, "type");
+  const description = getStringField(raw, "description");
+  if (id === undefined || type === undefined || description === undefined) {
+    throw new Error(`Incomplete eval assertion in "${filePath}".`);
+  }
+  return { id, type, description };
+}
+
+function parseEvalScenario(raw: unknown, filePath: string): EvalScenarioSpec {
+  if (!isRecord(raw)) {
+    throw new Error(`Invalid eval scenario in "${filePath}".`);
+  }
+  const id = getStringField(raw, "id");
+  const name = getStringField(raw, "name");
+  const prompt = getStringField(raw, "prompt");
+  const assertionsRaw = raw["assertions"];
+  if (
+    id === undefined ||
+    name === undefined ||
+    prompt === undefined ||
+    !Array.isArray(assertionsRaw)
+  ) {
+    throw new Error(`Incomplete eval scenario in "${filePath}".`);
+  }
+
+  const lineBudgets = parseNumberMap(raw["lineBudgets"]);
+  return {
+    id,
+    name,
+    prompt,
+    preconditions: getStringListField(raw, "preconditions"),
+    expectedFiles: getStringListField(raw, "expectedFiles"),
+    forbiddenFiles: getStringListField(raw, "forbiddenFiles"),
+    ...(lineBudgets !== undefined ? { lineBudgets } : {}),
+    assertions: assertionsRaw.map((item) => parseEvalAssertion(item, filePath)),
+  };
+}
+
 function parseEvalSuite(raw: string, filePath: string): EvalSuiteSpec {
   const parsed: unknown = JSON.parse(raw);
-  if (
-    !isRecord(parsed) ||
-    typeof parsed["id"] !== "string" ||
-    typeof parsed["title"] !== "string" ||
-    !Array.isArray(parsed["scenarios"])
-  ) {
+  if (!isRecord(parsed)) {
     throw new Error(`Invalid eval suite JSON at "${filePath}".`);
   }
-  return parsed as unknown as EvalSuiteSpec; // rule-allow:no-double-cast validated top-level fields and ajv schema-validated fixture
+  const id = getStringField(parsed, "id");
+  const title = getStringField(parsed, "title");
+  const description = getStringField(parsed, "description") ?? "";
+  const scenariosRaw = parsed["scenarios"];
+  if (id === undefined || title === undefined || !Array.isArray(scenariosRaw)) {
+    throw new Error(`Invalid eval suite JSON at "${filePath}".`);
+  }
+  return {
+    id,
+    title,
+    description,
+    targetSkills: getStringListField(parsed, "targetSkills"),
+    targetAgents: getStringListField(parsed, "targetAgents"),
+    targetRules: getStringListField(parsed, "targetRules"),
+    staticChecks: getStringListField(parsed, "staticChecks"),
+    scenarios: scenariosRaw.map((item) => parseEvalScenario(item, filePath)),
+  };
 }
 
 function normalizeEvalPattern(pattern: string): string {
