@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Top-level workflow wrapper skill [`to-ship`](./skills/productivity/to-ship/SKILL.md) (`/to-ship`, `[TO-SHIP]`) triggering the full 2-checkpoint loop from `/context` through `/ship` (`pm-agent` owner, `architect-agent` and `pr-agent` collaborators).
 - Root MIT [`LICENSE`](./LICENSE) and `"license": "MIT"` metadata in `package.json`.
 - Inline rule checklists via `resolve-context.ts --checklist`, zero-dependency static TypeScript diff auditor [`scripts/check-rules.ts`](./scripts/check-rules.ts) (`pnpm check:rules`), and `pre-execute` phase rule-coverage checks (`ADR-0019`).
 - SHA-256 plan-hash approval receipts via [`scripts/approve-task.ts`](./scripts/approve-task.ts) (`pnpm approve:task`) with optional out-of-band HMAC locking via `CONTEXT_FACTORY_APPROVAL_SECRET` (`ADR-0018`).
@@ -21,6 +22,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Promoted `/to-ship` as the primary workflow entry point across [`AGENTS.md`](./AGENTS.md), [`README.md`](./README.md), developer guides, and `host-bootstrap.ts` while keeping `/context` and all 10 stage skills standalone-callable (11 skills total).
 - Simplified `/context` to one 2-checkpoint loop (adaptive grill, Checkpoint 1 Context + Plan approval, autonomous execution, Checkpoint 2 Pre-PR Review Gate) across all docs, skills, agents, and `host-bootstrap.ts` (`ADR-0018`).
 - Enabled `check-gates.ts --gate pre-ship` and `archive-context.ts` for both host repos and `typescript-context-factory` in `/ship` and `pr-agent` (`ADR-0018`).
 - Cleaned all active docs, principles, rules, agents, skills, templates, evals, and CLI help strings under `shut-up-shakespeare` plain-writing rules.

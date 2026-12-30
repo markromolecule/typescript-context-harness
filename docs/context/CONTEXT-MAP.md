@@ -10,9 +10,8 @@ updated: 2026-12-30
 
 ## Active Feature Contexts
 
-| Feature                    | Status  | Context Brief                                                    | Task Plan                                                             | Task Branch                         | Owner Agent |
-| -------------------------- | ------- | ---------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------- | ----------- |
-| `to-ship-workflow-wrapper` | `ready` | [`CONTEXT.md`](./to-ship-workflow-wrapper-2026-12-30/CONTEXT.md) | [`TASK.md`](../tasks/020-to-ship-workflow-wrapper-2026-12-30/TASK.md) | `feat/020-to-ship-workflow-wrapper` | `pm-agent`  |
+| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
+| ------- | ------ | ------------- | --------- | ----------- | ----------- |
 
 ## Architecture Decision Records (`docs/adr/`)
 
