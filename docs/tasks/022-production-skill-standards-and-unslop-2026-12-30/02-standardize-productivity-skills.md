@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "02"
 task_branch: "feat/022-production-skill-standards-and-unslop"
 base_commit: "f110777"
-status: planned
+status: done
 commit: ""
 created: "2026-12-30"
 tags: [task, phase, skills, productivity, plain-writing]
@@ -35,10 +35,10 @@ tags: [task, phase, skills, productivity, plain-writing]
 
 ## Tasks
 
-- [ ] 02.1: Rewrite `to-ship`, `context`, `adr`, `plan`, `execute`, and `ship` `SKILL.md` files to canonical anatomy (`<= 80` lines, `<= 450` words, required `tags`, crisp trigger descriptions, bidirectional agent links intact).
-- [ ] 02.2: Trim and de-duplicate `discovery-readiness.md`, `handoff.md`, `branching.md`, and `pr-workflow.md` while keeping all required CLI commands and eval invariants.
-- [ ] 02.3: Tighten all 6 `agents/openai.yaml` files (`short_description <= 120`, `default_prompt <= 220` chars), fix `skills/productivity/README.md` intro/links, and run `node scripts/sync-indexes.ts`.
-- [ ] 02.4: Verify `lint-copy.mjs --strict`, `pnpm validate:strict`, `pnpm test`, `pnpm eval -- --skip-static`, `pnpm sync-skills -- --dry-run`, and `pnpm format:check`.
+- [x] 02.1: Rewrite `to-ship`, `context`, `adr`, `plan`, `execute`, and `ship` `SKILL.md` files to canonical anatomy (`<= 80` lines, `<= 450` words, required `tags`, crisp trigger descriptions, bidirectional agent links intact).
+- [x] 02.2: Trim and de-duplicate `discovery-readiness.md`, `handoff.md`, `branching.md`, and `pr-workflow.md` while keeping all required CLI commands and eval invariants.
+- [x] 02.3: Tighten all 6 `agents/openai.yaml` files (`short_description <= 120`, `default_prompt <= 220` chars), fix `skills/productivity/README.md` intro/links, and run `node scripts/sync-indexes.ts`.
+- [x] 02.4: Verify `lint-copy.mjs --strict`, `pnpm validate:strict`, `pnpm test`, `pnpm eval -- --skip-static`, `pnpm sync-skills -- --dry-run`, and `pnpm format:check`.
 
 ## Verification
 
