@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "03"
 task_branch: "feat/022-production-skill-standards-and-unslop"
 base_commit: "f110777"
-status: planned
+status: done
 commit: ""
 created: "2026-12-30"
 tags: [task, phase, schemas, validators, tests]
@@ -35,10 +35,10 @@ tags: [task, phase, schemas, validators, tests]
 
 ## Tasks
 
-- [ ] 03.1: Update `schemas/skill.schema.json` to require non-empty `tags` and bound `description` (`20..260` chars).
-- [ ] 03.2: Extend `scripts/lib/validators/skill-integrity.ts` with `MAX_SKILL_LINES = 80`, `MAX_SKILL_WORDS = 450`, canonical section checks, `openai.yaml` caps, and CodeQL-safe plain-writing lint across `SKILL.md` and `references/*.md`.
-- [ ] 03.3: Update `scripts/lib/scaffolding.ts` skill generator and add comprehensive tests in `scripts/tests/skill-integrity.test.ts` and `scripts/tests/scaffolding.test.ts`.
-- [ ] 03.4: Run `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm check:rules -- --diff origin/main --strict && pnpm format:check`.
+- [x] 03.1: Update `schemas/skill.schema.json` to require non-empty `tags` and bound `description` (`20..260` chars).
+- [x] 03.2: Extend `scripts/lib/validators/skill-integrity.ts` with `MAX_SKILL_LINES = 80`, `MAX_SKILL_WORDS = 450`, canonical section checks, `openai.yaml` caps, and CodeQL-safe plain-writing lint across `SKILL.md` and `references/*.md`.
+- [x] 03.3: Update `scripts/lib/scaffolding.ts` skill generator and add comprehensive tests in `scripts/tests/skill-integrity.test.ts` and `scripts/tests/scaffolding.test.ts`.
+- [x] 03.4: Run `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm check:rules -- --diff origin/main --strict && pnpm format:check`.
 
 ## Verification
 
