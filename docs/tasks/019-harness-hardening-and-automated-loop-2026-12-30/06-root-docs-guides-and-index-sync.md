@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "06"
 task_branch: "feat/019-harness-hardening-and-automated-loop"
 base_commit: "afa6f0e"
-status: planned
+status: done
 commit: ""
 created: "2026-12-30"
 tags: [task, phase, docs, sync]
@@ -33,10 +33,10 @@ tags: [task, phase, docs, sync]
 
 ## Tasks
 
-- [ ] 06.1: Update `AGENTS.md` and `README.md` with the single 2-checkpoint diagram, new commands (`pnpm check:rules`, `pnpm approve:task`, `pnpm eval`), and MIT license reference.
-- [ ] 06.2: Update `docs/guide/{workflow-guide,submodule-setup,architecture-and-relationships,maintenance}.md` and `evals/README.md` (including honest threat-model note for local vs. HMAC approval lock and ADR-0018/0019 links).
-- [ ] 06.3: Run `node scripts/sync-indexes.ts` and `pnpm format`.
-- [ ] 06.4: Run full verification (`pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm check:staleness && pnpm check:rules -- --diff origin/main && pnpm format:check`) and `lint-copy.mjs --strict` on every modified file.
+- [x] 06.1: Update `AGENTS.md` and `README.md` with the single 2-checkpoint diagram, new commands (`pnpm check:rules`, `pnpm approve:task`, `pnpm eval`), and MIT license reference.
+- [x] 06.2: Update `docs/guide/{workflow-guide,submodule-setup,architecture-and-relationships,maintenance}.md` and `evals/README.md` (including honest threat-model note for local vs. HMAC approval lock and ADR-0018/0019 links).
+- [x] 06.3: Run `node scripts/sync-indexes.ts` and `pnpm format`.
+- [x] 06.4: Run full verification (`pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm check:staleness && pnpm check:rules -- --diff origin/main && pnpm format:check`) and `lint-copy.mjs --strict` on every modified file.
 
 ## Verification
 

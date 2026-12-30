@@ -15,8 +15,11 @@ pnpm typecheck                                 # Type-check scripts/ (tsc --noEm
 pnpm test                                      # Run zero-dependency node:test unit tests
 pnpm validate                                  # Report schema, link, and index findings
 pnpm validate:strict                           # Same as validate, exiting 1 on any finding
-pnpm resolve:context -- --files <csv>          # Resolve minimal rules, principles & specialists
-pnpm check:gates -- --gate pre-plan --context <path> # Run mechanical workflow gate checks
+pnpm resolve:context -- --files <csv> --checklist    # Resolve minimal rules with inline checklists
+pnpm approve:task -- --task <TASK.md>                # Stamp SHA-256 plan_hash (and optional HMAC) receipt
+pnpm check:gates -- --gate pre-plan --context <path> # Run hardened mechanical workflow gate checks
+pnpm check:rules -- --diff main                      # Audit changed TS files against static rules/typescript/ checks
+pnpm eval                                            # Run deterministic evals/*/eval.json suites (+ optional --runner)
 pnpm check:staleness                           # Flag overdue principle reviewAfter dates & stalled contexts
 pnpm sync-skills -- --targets codex,claude --clean   # Export flat skills & prune stale managed files
 pnpm bootstrap:host -- --targets codex,claude        # One-step host skill sync + AGENTS.md/CLAUDE.md wiring
@@ -55,7 +58,7 @@ Because [`index-integrity.ts`](../../scripts/lib/validators/index-integrity.ts) 
 
 All repository checks run automatically via [`.github/AUTOMATION.md`](../../.github/AUTOMATION.md):
 
-- **Push & PR CI ([`ci.yml`](../../.github/workflows/ci.yml)):** Enforces `pnpm format:check`, `pnpm typecheck` (Node 22 & 24), `pnpm test`, and `pnpm validate:strict`.
+- **Push & PR CI ([`ci.yml`](../../.github/workflows/ci.yml)):** Enforces `pnpm format:check`, `pnpm typecheck` (Node 22 & 24), `pnpm test`, `pnpm validate:strict`, and `pnpm eval -- --skip-static`.
 - **PR Hygiene ([`pr-checks.yml`](../../.github/workflows/pr-checks.yml)):** Validates Conventional Commit PR titles per [`rules/global/git-commit.md`](../../rules/global/git-commit.md).
 - **Daily Maintenance ([`daily-maintenance.yml`](../../.github/workflows/daily-maintenance.yml)):** Runs `pnpm check:staleness` and `pnpm validate:strict` daily at `02:00 UTC`.
 - **Security & Releases ([`security.yml`](../../.github/workflows/security.yml), [`release.yml`](../../.github/workflows/release.yml)):** Weekly audits and semver release publishing for host submodule pinning.
@@ -66,7 +69,7 @@ All repository checks run automatically via [`.github/AUTOMATION.md`](../../.git
 
 1. Run the full verification gate:
    ```bash
-   pnpm typecheck && pnpm test && pnpm validate:strict && pnpm check:staleness && pnpm format:check
+   pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm check:staleness && pnpm format:check
    ```
 2. Follow [`rules/global/git-commit.md`](../../rules/global/git-commit.md) for both commit subjects and the PR title (e.g. `feat(docs): add submodule-first guides and index validation`).
 3. Keep PRs scoped to an isolated task branch (never push directly to `main`).

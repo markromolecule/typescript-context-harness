@@ -15,12 +15,12 @@ Classify the user's message **before** modifying any file, switching branches, o
 ## 2. Delivery Workflow & Guardrails
 
 ```text
-Pre-Plan (Interactive ⏸):  /context ──► /grill-with-docs ⏸ ──► /adr ⏸ ──► /context (ready ⏸) ──► /plan ⏸
-Post-Plan (Autonomous):    /execute (Phase 01 → N) ──► /test ──► /review ──► /ship (docs + commit + push + PR)
+Pre-Plan (Checkpoint 1 ⏸):  /context (adaptive grill + ADRs if forks) ──► /plan (branch + phases) ──► Approve Context & Plan (⏸)
+Post-Plan (Checkpoint 2 ⏸): /execute (Phase 01..N: rules checklist + atomic commit each) ──► /test ──► /review (check-rules) ──► pre-ship gate ──► Pre-PR Review Gate (⏸ default) ──► /ship (pr-agent → Merge-Ready)
 ```
 
-- **Pre-Plan (`⏸` stop-and-wait):** Never fabricate user decisions or skip `/grill-with-docs` silently. Do not write production code before `CONTEXT.md` is `status: ready` and `TASK.md` is explicitly approved on an isolated `<type>/<NNN>-<slug>` branch.
-- **Mechanical gates & auto-scripts (mandatory, run automatically by the agent):** Run `check-gates.ts`, `resolve-context.ts`, `sync-indexes.ts` after rule/doc edits, and `archive-context.ts` during `/ship`. Never push routine CLI maintenance onto the user. Read matched rules before planning or editing TypeScript code instead of scanning unrelated rules.
+- **Pre-Plan (`⏸` stop-and-wait):** Never fabricate user decisions or skip grilling when blocking unknowns or forks exist. Do not write production code before Checkpoint 1 approval is stamped via `approve-task.ts` and `check-gates.ts --gate pre-execute` passes on `<type>/<NNN>-<slug>`.
+- **Mechanical gates & auto-scripts (mandatory, run automatically by the agent):** Run `resolve-context.ts --checklist`, `approve-task.ts`, `check-gates.ts`, `check-rules.ts`, `sync-indexes.ts` after rule/doc edits, and `archive-context.ts` during `/ship`. Never push routine CLI maintenance onto the user.
 - **Git & hygiene:** Follow [`rules/global/git-commit.md`](./rules/global/git-commit.md) for all commit subjects and PR titles. Never push to `main`/`master`, never force-push, never use `--no-verify`, and never commit secrets or `.env` files.
 
 ## 3. Repository Map & Verification
@@ -28,4 +28,4 @@ Post-Plan (Autonomous):    /execute (Phase 01 → N) ──► /test ──► /
 - **Overview & Guides:** [`README.md`](./README.md) · [`docs/guide/README.md`](./docs/guide/README.md) · [`docs/guide/workflow-guide.md`](./docs/guide/workflow-guide.md)
 - **Live State:** [`docs/context/CONTEXT-MAP.md`](./docs/context/CONTEXT-MAP.md) · [`docs/tasks/README.md`](./docs/tasks/README.md)
 - **Standards & Specs:** [`principles/README.md`](./principles/README.md) · [`rules/README.md`](./rules/README.md) · [`agents/README.md`](./agents/README.md) · [`skills/README.md`](./skills/README.md)
-- **Full Verification:** `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm format:check`
+- **Full Verification:** `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm format:check`

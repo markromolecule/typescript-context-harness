@@ -112,12 +112,15 @@ Keep instructions in root `AGENTS.md` and import them from `CLAUDE.md` (`@AGENTS
 ## Intent Classification Gate (Check Before Editing Any File)
 
 1. **Q&A, Discussion, or Goal Alignment** (questions, tradeoffs, feedback) → **Strictly read-only.** Do not edit files or touch Git state; discuss options and ask whether to start `/context` when ready.
-2. **Features, Behavior, Architecture, or Multi-File Changes** → **Mandatory `/context` entry.** Never edit `main` directly; start `/context` (`context → grill-with-docs → adr → plan → execute → test → review → ship`).
+2. **Features, Behavior, Architecture, or Multi-File Changes** → **Mandatory `/context` 2-checkpoint loop.** Never edit `main` directly; start `/context` (`context (adaptive grill + ADRs if forks) → plan (Checkpoint 1 ⏸) → execute → test → review → pre-ship → Pre-PR Review Gate (Checkpoint 2 ⏸ default) → ship`).
 3. **Trivial Fix or Explicit Override** (typo, 1-line tweak, explicit bypass) → Allowed directly **only** when explicitly requested or confirmed by the user; escalate to `/context` if scope expands.
 
 ## Engineering Context (`.context-factory/`)
 
-- **Resolve & read rules first (before planning or writing TypeScript):** Run `node .context-factory/scripts/resolve-context.ts --layers <ui,hooks,api,database>` (before files exist) or `--files <csv>` / `--diff main` (for existing files), then read every matched `rules/typescript/` file before generating code
+- **Resolve & read inline rule checklists first:** Run `node .context-factory/scripts/resolve-context.ts --layers <ui,hooks,api,database> --checklist` (pre-file) or `--files <csv> --checklist` / `--diff main --checklist` before generating code
+- **Stamp approval & run mechanical gates:** Run `node .context-factory/scripts/approve-task.ts --task <TASK.md>` after Checkpoint 1 and `node .context-factory/scripts/check-gates.ts --gate <pre-plan|pre-execute|pre-ship>` in-flow
+- **Static TypeScript rule audit:** Run `node .context-factory/scripts/check-rules.ts --diff main` during `/review` and `pre-ship`
+- **Archive shipped contexts:** Run `node .context-factory/scripts/archive-context.ts --context <CONTEXT.md> --status shipped` at `/ship`
 - Rules & principles: `.context-factory/rules/typescript/` and `.context-factory/principles/`
 - UI craft: run `/ui-ux` to create and enforce repo-root `DESIGN.md`
 - Refactoring: use `/refactor` for contract-preserving TypeScript modularization

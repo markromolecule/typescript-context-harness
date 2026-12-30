@@ -1,6 +1,6 @@
 # Feature Delivery Workflow Guide
 
-Once your skills are synced from the `.context-factory/` submodule, invoke them in your AI coding client using `/` or `$`. The workflow splits cleanly into an **interactive pre-plan discovery phase** (with explicit `⏸` user checkpoints) and an **autonomous post-plan delivery pipeline**.
+Once your skills are synced from the `.context-factory/` submodule, invoke them in your AI coding client using `/` or `$`. The workflow runs a **2-checkpoint automated loop** (`ADR-0018`) backed by hardened mechanical gates and 3-layer rule enforcement (`ADR-0019`).
 
 > **Navigation:** [Guides Hub (`README.md`)](./README.md) · [Submodule Setup](./submodule-setup.md) · [Architecture & Relationships](./architecture-and-relationships.md) · [Maintenance](./maintenance.md)
 
@@ -9,12 +9,12 @@ Once your skills are synced from the `.context-factory/` submodule, invoke them 
 ## 1. End-to-End Pipeline
 
 ```text
-Pre-Plan (Interactive ⏸):  /context (draft) ──► /grill-with-docs (grilling ⏸) ──► /adr (proposed ⏸ → accepted) ──► /context (ready ⏸) ──► /plan (branch + phases ⏸)
-Post-Plan (Autonomous):    /execute (Phase 01 → N) ──► /test (adversarial E2E) ──► /review (rules/principles + fix) ──► /ship (pr-agent: docs + PR + CI/review loop → Merge-Ready)
+Pre-Plan (Checkpoint 1 ⏸):  /context (adaptive grill + ADRs if forks) ──► /plan (branch + phases) ──► Approve Context & Plan (⏸)
+Post-Plan (Checkpoint 2 ⏸): /execute (Phase 01..N: rules checklist + atomic commit each) ──► /test ──► /review (check-rules) ──► pre-ship gate ──► Pre-PR Review Gate (⏸ default) ──► /ship (pr-agent → Merge-Ready)
 ```
 
-- **Pre-Plan (`⏸` Stop-and-Wait Gates):** Every discovery decision, architecture fork (`ADR`), Ready Gate, and phased `TASK.md` pauses for your explicit confirmation so nothing gets built on unverified assumptions.
-- **Post-Plan (Per-Phase Execution):** Approving `TASK.md` runs Phases `01 → N` with one atomic commit per phase and chains `/test` and `/review`. Execution pauses at the Pre-PR Review Gate before `/ship` unless full auto-ship is opted in (never `main`, never force-push, never auto-merge).
+- **Checkpoint 1 (`⏸` Combined Context & Plan Approval):** Adaptive grilling runs only when blocking unknowns or forks exist (`auto-clear` otherwise). Once approved, `approve-task.ts` stamps `approved_plan_hash` (plus optional `approval_hmac`) in `TASK.md`.
+- **Checkpoint 2 (`⏸` Pre-PR Review Gate):** After `pre-execute` passes, `/execute` loads `resolve-context.ts --checklist` and commits Phases `01 → N` atomically. It chains `/test`, `/review` (`check-rules.ts`), and `pre-ship` in both host and factory repos, then pauses unless full auto-ship was opted in.
 - **Circuit-Breaker:** Execution stops and escalates if a fix fails after 3 attempts, a new unapproved fork or edge case appears, or branch/secret hygiene fails.
 
 See the full handoff contract in [`skills/productivity/context/references/handoff.md`](../../skills/productivity/context/references/handoff.md).
@@ -60,7 +60,10 @@ See the full handoff contract in [`skills/productivity/context/references/handof
 
 ## 4. Key Built-In Guardrails
 
-- **No silent skips:** Skipping `/grill-with-docs` (`grill_status: user-opted-out`) is allowed **only** when you explicitly ask for the fast path and zero blocking unknowns or architectural forks exist.
+- **Adaptive grilling (`ADR-0018`):** Blocking unknowns and forks always pause in `/grill-with-docs` (`⏸`). Unambiguous requests with zero forks record `grill_status: auto-clear` (or `user-opted-out` on opt-out) and still stop at Checkpoint 1.
+- **Approval integrity & threat model:** `pre-execute` rejects empty `TASK.md` files, `status: done`, missing/unready `CONTEXT.md`, missing phase rules, and plan drift (`approved_plan_hash`). Local files catch accidental skips and plan drift. For hard isolation against agent self-attestation, set `CONTEXT_FACTORY_APPROVAL_SECRET` outside the agent shell (`--require-hmac`) or block agent calls to `approve-task.ts`.
+- **3-layer rule enforcement (`ADR-0019`):** `resolve-context.ts --checklist` injects rule bullets before coding, `pre-execute` verifies phase rule coverage, and `check-rules.ts` audits changed `.ts`/`.tsx` files in `/review` and `pre-ship` (supporting audited `// rule-allow:<id> <reason>`).
+- **Host & factory `pre-ship` parity:** Both host repos and `typescript-context-factory` run `check-gates.ts --gate pre-ship` (all phases `done`, Conventional Commits, zero secrets, `check-rules.ts`) and `archive-context.ts`; only `sync-indexes.ts` is factory-only.
 - **Token-efficient by design:** Artifacts link instead of copy (`CONTEXT-MAP.md` ≤ 60 lines, `CONTEXT.md` ≤ 120 lines, `ADR` ≤ 80 lines, `TASK.md` ≤ 70 lines, `SKILL.md` ≤ 120 lines).
 - **Dual-surface API documentation:** New/changed HTTP endpoints are documented in both OpenAPI 3.1 (Scalar/Swagger) and `docs/api/<domain>/<resource>.md` ([`rules/typescript/api/api-documentation.md`](../../rules/typescript/api/api-documentation.md)).
 - **Conventional Commits & PR titles:** Both commits and PR titles are audited against [`rules/global/git-commit.md`](../../rules/global/git-commit.md) before shipping.
