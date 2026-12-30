@@ -6,7 +6,7 @@ phase: "02"
 task_branch: "feat/020-to-ship-workflow-wrapper"
 base_commit: "a635868"
 status: done
-commit: ""
+commit: "23ce7df"
 created: "2026-12-30"
 tags: [task, phase, scripts, evals, tests]
 ---
