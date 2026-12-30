@@ -10,8 +10,9 @@ updated: 2026-12-30
 
 ## Active Feature Contexts
 
-| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
-| ------- | ------ | ------------- | --------- | ----------- | ----------- |
+| Feature                             | Status  | Context Brief                                                             | Task Plan                                                                      | Task Branch                                  | Owner Agent |
+| ----------------------------------- | ------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------- | ----------- |
+| `verify-skill-and-root-cause-rigor` | `ready` | [`CONTEXT.md`](./verify-skill-and-root-cause-rigor-2026-12-30/CONTEXT.md) | [`TASK.md`](../tasks/021-verify-skill-and-root-cause-rigor-2026-12-30/TASK.md) | `feat/021-verify-skill-and-root-cause-rigor` | `pm-agent`  |
 
 ## Architecture Decision Records (`docs/adr/`)
 
@@ -36,6 +37,7 @@ updated: 2026-12-30
 | `ADR-0017` | Per-Phase Atomic Commits, Hook-Safe Phase Slicing & Pre-PR Review Gate                     | `accepted`   | [`ADR-0017-per-phase-atomic-commits-and-pre-pr-review-gate.md`](../adr/ADR-0017-per-phase-atomic-commits-and-pre-pr-review-gate.md)     | `per-phase-atomic-commits`                  |
 | `ADR-0018` | Two-Checkpoint Automated Loop, Hardened Gates & Host Pre-Ship Parity                       | `accepted`   | [`ADR-0018-two-checkpoint-automated-loop-and-hardened-gates.md`](../adr/ADR-0018-two-checkpoint-automated-loop-and-hardened-gates.md)   | `harness-hardening-and-automated-loop`      |
 | `ADR-0019` | Three-Layer Rule Enforcement & Hybrid Executable Eval Runner                               | `accepted`   | [`ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md`](../adr/ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md)       | `harness-hardening-and-automated-loop`      |
+| `ADR-0020` | Runtime Verify Stage, Root-Cause Protocol & Anti-Patch Static Checks                       | `accepted`   | [`ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md`](../adr/ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md)   | `verify-skill-and-root-cause-rigor`         |
 
 ## Key Codebase Pointers
 
