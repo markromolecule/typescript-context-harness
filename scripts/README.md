@@ -6,7 +6,7 @@ tags: [scripts, automation, typescript]
 
 # Scripts (`scripts/`)
 
-Zero-build native TypeScript maintenance, routing, sync, and gate scripts executed directly by Node.js (`>= 22.18.0`), type-checked via `pnpm typecheck`, and unit-tested via `pnpm test` (`node --test`). See [`ADR-0003`](../docs/adr/ADR-0003-scripts-automation-and-cli-removal.md), [`ADR-0008`](../docs/adr/ADR-0008-deterministic-context-routing-and-graph-contracts.md), and [`ADR-0012`](../docs/adr/ADR-0012-single-source-agents-and-graph-sync.md).
+Zero-build native TypeScript maintenance, routing, sync, and gate scripts executed directly by Node.js (`>= 22.18.0`), type-checked via `pnpm typecheck`, and unit-tested via `pnpm test` (`node --test`). See [`ADR-0003`](../docs/adr/2026-12/2026-12-13/ADR-0003-scripts-automation-and-cli-removal.md), [`ADR-0008`](../docs/adr/2026-12/2026-12-13/ADR-0008-deterministic-context-routing-and-graph-contracts.md), and [`ADR-0012`](../docs/adr/2026-12/2026-12-20/ADR-0012-single-source-agents-and-graph-sync.md).
 
 ## Scripts, Modules & Tests
 

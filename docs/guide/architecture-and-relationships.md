@@ -70,28 +70,28 @@ Every folder in `typescript-context-factory` plays one clear role and is explici
 
 For the rationale behind major design choices, see the accepted ADRs in [`docs/adr/README.md`](../adr/README.md):
 
-- [`ADR-0001`](../adr/ADR-0001-ui-ux-design-system-architecture.md): Modular UI/UX skill and `DESIGN.md` enforcement _(superseded by `ADR-0015`)_
-- [`ADR-0002`](../adr/ADR-0002-workflow-grill-gates-and-agent-alignment.md): Mandatory grill stop-gates and agent alignment
-- [`ADR-0003`](../adr/ADR-0003-scripts-automation-and-cli-removal.md): Zero-build native TypeScript `scripts/` and daily CI
-- [`ADR-0004`](../adr/ADR-0004-autonomous-post-plan-delivery-pipeline.md): Autonomous post-plan delivery (`execute → test → review → ship`)
-- [`ADR-0005`](../adr/ADR-0005-hybrid-prisma-kysely-database-rules.md): Hybrid Prisma ORM and Kysely database boundary
-- [`ADR-0006`](../adr/ADR-0006-dual-surface-api-documentation-standard.md): Dual-surface API documentation (OpenAPI/Scalar and `docs/api/`)
-- [`ADR-0007`](../adr/ADR-0007-readme-index-graph-and-completeness-validation.md): Dynamic README index discovery, link, and completeness validation
-- [`ADR-0008`](../adr/ADR-0008-deterministic-context-routing-and-graph-contracts.md): Deterministic on-demand context routing, split `consultedSkills` schema, and mechanical gates
-- [`ADR-0009`](../adr/ADR-0009-branch-reuse-turborepo-packages-and-test-rigor.md): Active-branch context reuse, Turborepo `@packages` rule, and failure-sensitivity test rigor
-- [`ADR-0010`](../adr/ADR-0010-visible-agent-sources-and-generated-skill-targets.md): Visible `agents/` sources and preserved `.agents/skills/` generated targets
-- [`ADR-0011`](../adr/ADR-0011-typed-layout-manifest-and-release-packaging.md): Typed layout manifest (`layout.ts`) and script-driven release packaging
-- [`ADR-0012`](../adr/ADR-0012-single-source-agents-and-graph-sync.md): Single-source `AGENT.md`, deduplicated README indexes, and automated graph sync
-- [`ADR-0013`](../adr/ADR-0013-context-map-archival-and-scoped-routing.md): `CONTEXT-MAP.md` and `ARCHIVE.md` lifecycle, unified TS rules, and precision routing
-- [`ADR-0014`](../adr/ADR-0014-pr-agent-and-zero-script-ship-ci-loop.md): Dedicated `pr-agent`, `templates/PR.md`, and zero-script PR/CI verification loop in `ship`
-- [`ADR-0015`](../adr/ADR-0015-ui-ux-external-source-routing-and-design-grill.md): External UI/UX source router (`apple-design`, `ui-ux-pro-max`, Apple HIG `.md`) and `DESIGN.md` grill contract
-- [`ADR-0016`](../adr/ADR-0016-ship-changelog-release-tagging-and-github-index.md): Two-mode `/ship` (`CHANGELOG.md` `[Unreleased]` and opt-in release tags) and `.github/AUTOMATION.md` index
-- [`ADR-0017`](../adr/ADR-0017-per-phase-atomic-commits-and-pre-pr-review-gate.md): Per-phase atomic commits, hook-safe phase slicing, and Pre-PR Review Gate
-- [`ADR-0018`](../adr/ADR-0018-two-checkpoint-automated-loop-and-hardened-gates.md): Two-checkpoint automated loop, hardened plan-hash/HMAC gates, and host pre-ship parity
-- [`ADR-0019`](../adr/ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md): Three-layer strict rule enforcement and hybrid executable eval runner
-- [`ADR-0020`](../adr/ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md): Pre-gated `verify` stage, Root-Cause Brief protocol, and anti-patch static rules
-- [`ADR-0021`](../adr/ADR-0021-production-skill-standards-and-quality-gates.md): Production skill authoring standard (`<= 80` lines, `<= 450` words, canonical sections, plain-writing lint)
-- [`ADR-0022`](../adr/ADR-0022-playbooks-architecture-and-quality-gates.md): Top-level `playbooks/` layer (`what/sequence`), triad parity with `principles/` and `skills/`, anti-bloat gates, and routing
+- [`ADR-0001`](../adr/2026-12/2026-12-13/ADR-0001-ui-ux-design-system-architecture.md): Modular UI/UX skill and `DESIGN.md` enforcement _(superseded by `ADR-0015`)_
+- [`ADR-0002`](../adr/2026-12/2026-12-13/ADR-0002-workflow-grill-gates-and-agent-alignment.md): Mandatory grill stop-gates and agent alignment
+- [`ADR-0003`](../adr/2026-12/2026-12-13/ADR-0003-scripts-automation-and-cli-removal.md): Zero-build native TypeScript `scripts/` and daily CI
+- [`ADR-0004`](../adr/2026-12/2026-12-13/ADR-0004-autonomous-post-plan-delivery-pipeline.md): Autonomous post-plan delivery (`execute → test → review → ship`)
+- [`ADR-0005`](../adr/2026-12/2026-12-13/ADR-0005-hybrid-prisma-kysely-database-rules.md): Hybrid Prisma ORM and Kysely database boundary
+- [`ADR-0006`](../adr/2026-12/2026-12-13/ADR-0006-dual-surface-api-documentation-standard.md): Dual-surface API documentation (OpenAPI/Scalar and `docs/api/`)
+- [`ADR-0007`](../adr/2026-12/2026-12-13/ADR-0007-readme-index-graph-and-completeness-validation.md): Dynamic README index discovery, link, and completeness validation
+- [`ADR-0008`](../adr/2026-12/2026-12-13/ADR-0008-deterministic-context-routing-and-graph-contracts.md): Deterministic on-demand context routing, split `consultedSkills` schema, and mechanical gates
+- [`ADR-0009`](../adr/2026-12/2026-12-20/ADR-0009-branch-reuse-turborepo-packages-and-test-rigor.md): Active-branch context reuse, Turborepo `@packages` rule, and failure-sensitivity test rigor
+- [`ADR-0010`](../adr/2026-12/2026-12-20/ADR-0010-visible-agent-sources-and-generated-skill-targets.md): Visible `agents/` sources and preserved `.agents/skills/` generated targets
+- [`ADR-0011`](../adr/2026-12/2026-12-20/ADR-0011-typed-layout-manifest-and-release-packaging.md): Typed layout manifest (`layout.ts`) and script-driven release packaging
+- [`ADR-0012`](../adr/2026-12/2026-12-20/ADR-0012-single-source-agents-and-graph-sync.md): Single-source `AGENT.md`, deduplicated README indexes, and automated graph sync
+- [`ADR-0013`](../adr/2026-12/2026-12-20/ADR-0013-context-map-archival-and-scoped-routing.md): `CONTEXT-MAP.md` and `ARCHIVE.md` lifecycle, unified TS rules, and precision routing
+- [`ADR-0014`](../adr/2026-12/2026-12-20/ADR-0014-pr-agent-and-zero-script-ship-ci-loop.md): Dedicated `pr-agent`, `templates/PR.md`, and zero-script PR/CI verification loop in `ship`
+- [`ADR-0015`](../adr/2026-12/2026-12-20/ADR-0015-ui-ux-external-source-routing-and-design-grill.md): External UI/UX source router (`apple-design`, `ui-ux-pro-max`, Apple HIG `.md`) and `DESIGN.md` grill contract
+- [`ADR-0016`](../adr/2026-12/2026-12-20/ADR-0016-ship-changelog-release-tagging-and-github-index.md): Two-mode `/ship` (`CHANGELOG.md` `[Unreleased]` and opt-in release tags) and `.github/AUTOMATION.md` index
+- [`ADR-0017`](../adr/2026-12/2026-12-20/ADR-0017-per-phase-atomic-commits-and-pre-pr-review-gate.md): Per-phase atomic commits, hook-safe phase slicing, and Pre-PR Review Gate
+- [`ADR-0018`](../adr/2026-12/2026-12-27/ADR-0018-two-checkpoint-automated-loop-and-hardened-gates.md): Two-checkpoint automated loop, hardened plan-hash/HMAC gates, and host pre-ship parity
+- [`ADR-0019`](../adr/2026-12/2026-12-27/ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md): Three-layer strict rule enforcement and hybrid executable eval runner
+- [`ADR-0020`](../adr/2026-12/2026-12-27/ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md): Pre-gated `verify` stage, Root-Cause Brief protocol, and anti-patch static rules
+- [`ADR-0021`](../adr/2026-12/2026-12-27/ADR-0021-production-skill-standards-and-quality-gates.md): Production skill authoring standard (`<= 80` lines, `<= 450` words, canonical sections, plain-writing lint)
+- [`ADR-0022`](../adr/2026-12/2026-12-27/ADR-0022-playbooks-architecture-and-quality-gates.md): Top-level `playbooks/` layer (`what/sequence`), triad parity with `principles/` and `skills/`, anti-bloat gates, and routing
 
 ---
 

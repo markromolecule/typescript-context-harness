@@ -347,7 +347,15 @@ export async function syncRepositoryIndexes(
   const indexes = await collectIndexTargets(rootDir);
   const updatedPaths: string[] = [];
 
-  for (const [indexPath, targets] of indexes) {
+  // Sync deeper indexes (such as month hubs) before parent hubs so parent
+  // summaries always read freshly generated child READMEs in one pass.
+  const orderedIndexes = [...indexes.entries()].sort(
+    ([pathA], [pathB]) =>
+      pathB.split("/").length - pathA.split("/").length ||
+      pathA.localeCompare(pathB),
+  );
+
+  for (const [indexPath, targets] of orderedIndexes) {
     const absolutePath = path.resolve(rootDir, indexPath);
     const loaded = await readFileOrKind(absolutePath);
     let original: string;

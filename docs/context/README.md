@@ -12,10 +12,11 @@ Token-efficient feature discovery briefs (`CONTEXT.md`, ≤ 120 lines) produced 
 
 <!-- factory-index:start -->
 
-| Entry                              | Summary                   |
-| ---------------------------------- | ------------------------- |
-| [`ARCHIVE.md`](ARCHIVE.md)         | Archived Feature Contexts |
-| [`CONTEXT-MAP.md`](CONTEXT-MAP.md) | Context Map               |
+| Entry                                    | Summary                                                                    |
+| ---------------------------------------- | -------------------------------------------------------------------------- |
+| [`2026-12/README.md`](2026-12/README.md) | Feature context briefs created in `2026-12`, grouped by Sunday-start week. |
+| [`ARCHIVE.md`](ARCHIVE.md)               | Archived Feature Contexts                                                  |
+| [`CONTEXT-MAP.md`](CONTEXT-MAP.md)       | Context Map                                                                |
 
 <!-- factory-index:end -->
 

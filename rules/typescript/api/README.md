@@ -28,5 +28,5 @@ Engineering standards for backend TypeScript APIs: thin HTTP transport layers, e
 
 - **Parent Hub:** [`rules/typescript/README.md`](../README.md)
 - **Related Domains:** [`common/`](../common/README.md) (validation, errors, async), [`database/`](../database/README.md) (Prisma/Kysely persistence)
-- **Governing Principles & ADRs:** [`principles/`](../../../principles/README.md), [`ADR-0006`](../../../docs/adr/ADR-0006-dual-surface-api-documentation-standard.md)
+- **Governing Principles & ADRs:** [`principles/`](../../../principles/README.md), [`ADR-0006`](../../../docs/adr/2026-12/2026-12-13/ADR-0006-dual-surface-api-documentation-standard.md)
 - **Agents & Skills:** [`architect-agent`](../../../agents/architect-agent/AGENT.md), [`test`](../../../skills/engineering/test/SKILL.md), [`review`](../../../skills/engineering/review/SKILL.md), [`ship`](../../../skills/productivity/ship/SKILL.md)

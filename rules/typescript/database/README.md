@@ -27,5 +27,5 @@ Hybrid **Prisma ORM + Kysely** persistence rules covering schema evolution, stan
 
 - **Parent Hub:** [`rules/typescript/README.md`](../README.md)
 - **Related Domains:** [`api/`](../api/README.md) (service & DTO handoff), [`common/`](../common/README.md) (validation & error handling)
-- **Governing Principles & ADRs:** [`principles/`](../../../principles/README.md), [`ADR-0005`](../../../docs/adr/ADR-0005-hybrid-prisma-kysely-database-rules.md)
+- **Governing Principles & ADRs:** [`principles/`](../../../principles/README.md), [`ADR-0005`](../../../docs/adr/2026-12/2026-12-13/ADR-0005-hybrid-prisma-kysely-database-rules.md)
 - **Owner Agent & Skills:** [`db-agent`](../../../agents/db-agent/AGENT.md), [`test`](../../../skills/engineering/test/SKILL.md), [`review`](../../../skills/engineering/review/SKILL.md)
