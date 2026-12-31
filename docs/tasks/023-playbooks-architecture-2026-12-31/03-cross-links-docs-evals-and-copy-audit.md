@@ -6,7 +6,7 @@ phase: "03"
 task_branch: "feat/023-playbooks-architecture"
 base_commit: "b67a91b"
 status: done
-commit: ""
+commit: "2f8dd17"
 created: "2026-12-31"
 tags: [task, phase, playbooks, docs, evals]
 ---
