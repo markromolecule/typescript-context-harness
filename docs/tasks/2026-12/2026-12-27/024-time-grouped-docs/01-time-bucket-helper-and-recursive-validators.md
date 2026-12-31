@@ -6,7 +6,7 @@ phase: "01"
 task_branch: "feat/024-time-grouped-docs"
 base_commit: "2230380"
 status: done
-commit: ""
+commit: "bc2c92d"
 created: "2026-12-31"
 tags: [task, phase, docs, scripts, validators]
 ---

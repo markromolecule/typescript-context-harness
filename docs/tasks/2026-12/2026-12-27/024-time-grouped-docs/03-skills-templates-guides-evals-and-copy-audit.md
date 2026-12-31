@@ -6,7 +6,7 @@ phase: "03"
 task_branch: "feat/024-time-grouped-docs"
 base_commit: "2230380"
 status: done
-commit: ""
+commit: "da29db7"
 created: "2026-12-31"
 tags: [task, phase, skills, templates, evals]
 ---
