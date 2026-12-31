@@ -36,6 +36,7 @@ Sequential, phased implementation plans (`TASK.md` + `01-*.md` … `0N-*.md`) sc
 | [`020-to-ship-workflow-wrapper-2026-12-30/TASK.md`](020-to-ship-workflow-wrapper-2026-12-30/TASK.md)                                         | Add to-ship Workflow Wrapper Skill and Align Related Docs                         |
 | [`021-verify-skill-and-root-cause-rigor-2026-12-30/TASK.md`](021-verify-skill-and-root-cause-rigor-2026-12-30/TASK.md)                       | Add verify Skill, Root-Cause Protocol & Anti-Patch Static Rules                   |
 | [`022-production-skill-standards-and-unslop-2026-12-30/TASK.md`](022-production-skill-standards-and-unslop-2026-12-30/TASK.md)               | Standardize Production Skills, Unslop Copy & Enforce Quality Gates                |
+| [`023-playbooks-architecture-2026-12-31/TASK.md`](023-playbooks-architecture-2026-12-31/TASK.md)                                             | Add Top-Level Playbooks Layer, Triad Links, Routing, and Quality Gates            |
 
 <!-- factory-index:end -->
 
