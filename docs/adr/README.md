@@ -36,6 +36,7 @@ Compact, user-approved 1-3-1 records capturing material, hard-to-reverse archite
 | [`ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md`](ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md)   | Runtime Verify Stage, Root-Cause Protocol & Anti-Patch Static Checks                                  |
 | [`ADR-0021-production-skill-standards-and-quality-gates.md`](ADR-0021-production-skill-standards-and-quality-gates.md)           | Production Skill Authoring Standard and Mechanical Quality Gates                                      |
 | [`ADR-0022-playbooks-architecture-and-quality-gates.md`](ADR-0022-playbooks-architecture-and-quality-gates.md)                   | Top-Level Playbooks Layer, Triad Contract, and Anti-Bloat Gates                                       |
+| [`ADR-0023-time-grouped-docs-and-synced-maps.md`](ADR-0023-time-grouped-docs-and-synced-maps.md)                                 | Time-Grouped Docs Hierarchy (Month/Sunday-Week) and Synced Maps                                       |
 
 <!-- factory-index:end -->
 

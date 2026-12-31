@@ -10,8 +10,9 @@ updated: 2026-12-31
 
 ## Active Feature Contexts
 
-| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
-| ------- | ------ | ------------- | --------- | ----------- | ----------- |
+| Feature             | Status  | Context Brief                                             | Task Plan                                                      | Task Branch                  | Owner Agent       |
+| ------------------- | ------- | --------------------------------------------------------- | -------------------------------------------------------------- | ---------------------------- | ----------------- |
+| `time-grouped-docs` | `ready` | [`CONTEXT.md`](./time-grouped-docs-2026-12-31/CONTEXT.md) | [`TASK.md`](../tasks/024-time-grouped-docs-2026-12-31/TASK.md) | `feat/024-time-grouped-docs` | `architect-agent` |
 
 ## Architecture Decision Records (`docs/adr/`)
 
@@ -39,6 +40,7 @@ updated: 2026-12-31
 | `ADR-0020` | Runtime Verify Stage, Root-Cause Protocol & Anti-Patch Static Checks                       | `accepted`   | [`ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md`](../adr/ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md)   | `verify-skill-and-root-cause-rigor`         |
 | `ADR-0021` | Production Skill Authoring Standard and Mechanical Quality Gates                           | `accepted`   | [`ADR-0021-production-skill-standards-and-quality-gates.md`](../adr/ADR-0021-production-skill-standards-and-quality-gates.md)           | `production-skill-standards-and-unslop`     |
 | `ADR-0022` | Top-Level Playbooks Layer, Triad Contract, and Anti-Bloat Gates                            | `accepted`   | [`ADR-0022-playbooks-architecture-and-quality-gates.md`](../adr/ADR-0022-playbooks-architecture-and-quality-gates.md)                   | `playbooks-architecture`                    |
+| `ADR-0023` | Time-Grouped Docs Hierarchy (Month/Sunday-Week) and Synced Maps                            | `accepted`   | [`ADR-0023-time-grouped-docs-and-synced-maps.md`](../adr/ADR-0023-time-grouped-docs-and-synced-maps.md)                                 | `time-grouped-docs`                         |
 
 ## Key Codebase Pointers
 
