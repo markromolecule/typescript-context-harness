@@ -34,6 +34,7 @@ Canonical agent skills (each `SKILL.md` <= 80 lines and <= 450 words per `ADR-00
 ## Connected To
 
 - **Root Index:** [Repository Overview](../README.md)
+- **Sequenced By Playbooks:** [`playbooks/`](../playbooks/README.md) (what/sequence invoking execution skills)
 - **Owning Agents:** [`agents/`](../agents/README.md) (bidirectional `AGENT.md` ↔ `SKILL.md` links)
 - **Templates & Rules:** [`templates/`](../templates/README.md), [`rules/`](../rules/README.md), and [`principles/`](../principles/README.md)
 - **Validation & Sync:** [`schemas/skill.schema.json`](../schemas/skill.schema.json), [`skill-integrity.ts`](../scripts/lib/validators/skill-integrity.ts), and [`scripts/sync-skills.ts`](../scripts/sync-skills.ts)

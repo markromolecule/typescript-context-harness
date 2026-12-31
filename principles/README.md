@@ -28,6 +28,7 @@ Canonical software architecture and clean-code principles that anchor every Type
 ## Connected To
 
 - **Root Index:** [Repository Overview](../README.md)
+- **Sequenced By Playbooks:** [`playbooks/`](../playbooks/README.md) (what/sequence linking governing principles)
 - **Enforced By Rules:** [`rules/typescript/`](../rules/typescript/README.md)
 - **Schema Contract:** [`schemas/principles.schema.json`](../schemas/principles.schema.json)
 - **Freshness Monitoring:** [`scripts/check-staleness.ts`](../scripts/check-staleness.ts) via [`.github/workflows/daily-maintenance.yml`](../.github/workflows/daily-maintenance.yml)

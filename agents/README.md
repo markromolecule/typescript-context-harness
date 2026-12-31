@@ -26,6 +26,7 @@ Role-specific, single-source agent definitions (`agents/<agent-name>/AGENT.md`),
 ## Connected To
 
 - **Root Index:** [Repository Overview](../README.md)
+- **Owned Playbooks:** [`playbooks/`](../playbooks/README.md) (scenario sequences owned by registered agents)
 - **Owned Skills:** [`skills/`](../skills/README.md) (bidirectional `AGENT.md` `skills`/`consultedSkills` ↔ `SKILL.md` links)
 - **Governing Rules & Principles:** [`rules/`](../rules/README.md) and [`principles/`](../principles/README.md)
 - **Schema & Integrity:** [`schemas/agent.schema.json`](../schemas/agent.schema.json) and [`agent-integrity.ts`](../scripts/lib/validators/agent-integrity.ts)

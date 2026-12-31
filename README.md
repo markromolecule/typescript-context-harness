@@ -6,7 +6,7 @@ tags: [context-engineering, typescript, submodule, index]
 
 # TypeScript Context Factory
 
-A version-controlled, schema-validated **context engineering factory** for TypeScript repositories and AI coding agents (Claude Code, Codex, Cursor, Antigravity, Gemini CLI). It provides shared engineering principles, TypeScript rules, specialized agents, skills, templates, and drift checks.
+A version-controlled, schema-validated **context engineering factory** for TypeScript repositories and AI coding agents (Claude Code, Codex, Cursor, Antigravity, Gemini CLI). It organizes guidance into **playbooks** (what/sequence), **principles** (why/judgement), and **skills** (how/execution), backed by TypeScript rules, specialized agents, templates, and drift checks.
 
 **Designed to be mounted as a Git submodule at the top of your application repository (`.context-factory/`).**
 
@@ -53,9 +53,9 @@ Adaptive grilling runs only when blocking unknowns or forks exist. Approving Con
 Every top-level directory owns one responsibility, has its own schema-validated `README.md`, and is cross-checked by [`scripts/validate.ts`](scripts/validate.ts):
 
 ```text
-principles/ ◄──bi-link──► rules/ (global + TS domains) ──► agents/ ◄──bi-link──► skills/ ──► templates/ ──► docs/
-      ▲                          ▲                              ▲                       ▲                          ▲
-      └──────────────────────────┴──────── schemas/ + scripts/ + evals/ + .github/ ────┴──────────────────────────┘
+playbooks/ (what/sequence) ──► principles/ (why) ◄──bi-link──► rules/ ──► agents/ ◄──bi-link──► skills/ (how) ──► templates/ ──► docs/
+      ▲                            ▲                             ▲           ▲                       ▲                              ▲
+      └────────────────────────────┴──────────────────── schemas/ + scripts/ + evals/ + .github/ ────┴──────────────────────────────┘
 ```
 
 <!-- factory-index:start -->
@@ -67,6 +67,7 @@ principles/ ◄──bi-link──► rules/ (global + TS domains) ──► age
 | [`docs`](docs)                                   | Guides, architecture decisions, feature discovery briefs, and phased execution plans for the TypeScript Context Factory.                                                                                                                                                                         |
 | [`docs/guide`](docs/guide)                       | Guides for mounting `typescript-context-factory` as a Git submodule, syncing skills to AI tools, and running the delivery workflow.                                                                                                                                                              |
 | [`evals`](evals)                                 | Evaluation suites, fixtures, and rubrics verifying that rules, principles, skills, and agents reliably uphold pre-plan gates and post-plan autonomous delivery standards.                                                                                                                        |
+| [`playbooks`](playbooks)                         | Scenario runbooks defining **what to do and in what sequence** (`ADR-0022`). Each playbook stays at or under 80 lines and 450 words, passes built-in plain-writing checks, and links governing `principles/` (why/judgement) and `skills/` (how/execution).                                      |
 | [`principles`](principles)                       | Canonical software architecture and clean-code principles that anchor every TypeScript rule, code review, and refactor in this factory. Each principle tracks freshness (`created`, `lastVerified`, `reviewAfter`) and is bidirectionally synced with `rules/typescript/` via `sync-indexes.ts`. |
 | [`rules`](rules)                                 | Modular Markdown rules that translate canonical engineering principles into concrete, scope-targeted TypeScript and delivery standards for AI coding agents and engineers.                                                                                                                       |
 | [`schemas`](schemas)                             | Draft 2020-12 JSON Schemas used by `scripts/validate.ts` (via Ajv) to enforce strict frontmatter and fixture contracts across every context document in the repository.                                                                                                                          |

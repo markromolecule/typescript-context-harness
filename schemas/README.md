@@ -18,6 +18,7 @@ Draft 2020-12 JSON Schemas used by [`scripts/validate.ts`](../scripts/validate.t
 | [`eval.schema.json`](eval.schema.json)                       | Context Factory evaluation suite            |
 | [`global-rule.schema.json`](global-rule.schema.json)         | Context Factory global rule frontmatter     |
 | [`index.schema.json`](index.schema.json)                     | Context Factory index document frontmatter  |
+| [`playbook.schema.json`](playbook.schema.json)               | Context Factory playbook frontmatter        |
 | [`principles.schema.json`](principles.schema.json)           | Context Factory knowledge frontmatter       |
 | [`skill.schema.json`](skill.schema.json)                     | Context Factory skill frontmatter           |
 | [`typescript-rule.schema.json`](typescript-rule.schema.json) | Context Factory TypeScript rule frontmatter |

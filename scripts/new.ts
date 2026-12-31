@@ -5,7 +5,7 @@ import { resolveFactoryRoot } from "./lib/utils/paths.ts";
 
 function printUsage(): void {
   process.stdout.write(
-    "Usage: pnpm new <skill|rule|agent|principle|adr> <kebab-case-name> [--domain <typescript-rule-domain>]\n",
+    "Usage: pnpm new <playbook|skill|rule|agent|principle|adr> <kebab-case-name> [--domain <typescript-rule-domain>]\n",
   );
 }
 
@@ -16,13 +16,16 @@ function parseArgs(args: readonly string[]): {
 } {
   const [kindValue, slug, ...options] = args;
   if (
+    kindValue !== "playbook" &&
     kindValue !== "skill" &&
     kindValue !== "rule" &&
     kindValue !== "agent" &&
     kindValue !== "principle" &&
     kindValue !== "adr"
   ) {
-    throw new Error("kind must be skill, rule, agent, principle, or adr.");
+    throw new Error(
+      "kind must be playbook, skill, rule, agent, principle, or adr.",
+    );
   }
   if (slug === undefined) throw new Error("An artifact name is required.");
 

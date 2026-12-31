@@ -39,6 +39,7 @@ export function renderHostAgentsBlock(factoryRelPath: string): string {
     "",
     "### Automated Agent Scripts (Run Automatically In-Flow)",
     "",
+    `- **Triad layout:** \`${factoryRelPath}/playbooks/\` (what/sequence), \`${factoryRelPath}/principles/\` (why/judgement), and \`${factoryRelPath}/skills/\` (how/execution).`,
     `- **Resolve & read inline rule checklist first:** \`node ${factoryRelPath}/scripts/resolve-context.ts --layers <ui,hooks,api,database> --checklist\` (pre-file) or \`--files <csv> --checklist\` / \`--diff main --checklist\` before writing code.`,
     `- **Stamp approval & enforce mechanical gates:** \`node ${factoryRelPath}/scripts/approve-task.ts --task <TASK.md>\` and \`node ${factoryRelPath}/scripts/check-gates.ts --gate <pre-plan|pre-execute|pre-ship>\`.`,
     `- **Static TypeScript rule audit:** \`node ${factoryRelPath}/scripts/check-rules.ts --diff main\` during \`/review\`, \`/verify\`, and \`pre-ship\`.`,

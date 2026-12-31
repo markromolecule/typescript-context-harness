@@ -16,6 +16,7 @@ const SCHEMA_ROOT = FACTORY_LAYOUT.roots.schemas;
 
 /** Canonical Draft 2020-12 JSON Schema path for each repository document kind. */
 export const SCHEMA_FILES: Record<DocumentKind, string> = {
+  playbook: `${SCHEMA_ROOT}/playbook.schema.json`,
   principle: `${SCHEMA_ROOT}/principles.schema.json`,
   "global-rule": `${SCHEMA_ROOT}/global-rule.schema.json`,
   "typescript-rule": `${SCHEMA_ROOT}/typescript-rule.schema.json`,

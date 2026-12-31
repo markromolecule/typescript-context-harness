@@ -1,7 +1,7 @@
 ---
 title: Context Map
 type: context-map
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 # Context Map
@@ -38,6 +38,7 @@ updated: 2026-12-30
 | `ADR-0019` | Three-Layer Rule Enforcement & Hybrid Executable Eval Runner                               | `accepted`   | [`ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md`](../adr/ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md)       | `harness-hardening-and-automated-loop`      |
 | `ADR-0020` | Runtime Verify Stage, Root-Cause Protocol & Anti-Patch Static Checks                       | `accepted`   | [`ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md`](../adr/ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md)   | `verify-skill-and-root-cause-rigor`         |
 | `ADR-0021` | Production Skill Authoring Standard and Mechanical Quality Gates                           | `accepted`   | [`ADR-0021-production-skill-standards-and-quality-gates.md`](../adr/ADR-0021-production-skill-standards-and-quality-gates.md)           | `production-skill-standards-and-unslop`     |
+| `ADR-0022` | Top-Level Playbooks Layer, Triad Contract, and Anti-Bloat Gates                            | `accepted`   | [`ADR-0022-playbooks-architecture-and-quality-gates.md`](../adr/ADR-0022-playbooks-architecture-and-quality-gates.md)                   | `playbooks-architecture`                    |
 
 ## Key Codebase Pointers
 

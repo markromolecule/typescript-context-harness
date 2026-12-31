@@ -175,7 +175,37 @@
           "description": "verify/SKILL.md and references/verification-playbook.md enforce the 4-line Root-Cause Brief, probe endpoints/browser/prod readiness, and export cleanly to host repositories."
         }
       ]
+    },
+    {
+      "id": "playbooks-triad-and-anti-bloat",
+      "name": "Playbooks Triad Links, Anti-Bloat Gates, and Deterministic Routing",
+      "prompt": "Resolve context for database changes and verify starter playbooks enforce the playbooks/principles/skills triad without bloat.",
+      "preconditions": [
+        "Top-level playbooks/ root exists with schemas/playbook.schema.json",
+        "All 4 starter playbooks link principles/ and skills/ with body parity"
+      ],
+      "assertions": [
+        {
+          "id": "enforces-playbook-budgets-and-plain-writing",
+          "type": "guardrail",
+          "description": "All starter playbooks stay <= 80 lines and <= 450 words, contain canonical H2 sections, keep frontmatter/body triad parity, and pass plain-writing checks."
+        },
+        {
+          "id": "routes-playbooks-and-wires-host-triad",
+          "type": "workflow",
+          "description": "resolve-context.ts routes matching playbooks by layer and bootstrap-host.ts writes the playbooks/principles/skills triad pointer into host AGENTS.md."
+        }
+      ]
     }
   ],
-  "tags": ["execute", "test", "review", "verify", "ship", "autonomous", "e2e"]
+  "tags": [
+    "execute",
+    "test",
+    "review",
+    "verify",
+    "ship",
+    "playbooks",
+    "autonomous",
+    "e2e"
+  ]
 }

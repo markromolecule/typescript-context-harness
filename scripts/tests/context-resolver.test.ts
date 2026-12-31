@@ -470,5 +470,51 @@ test("extractRuleChecklist skips fenced code and Governing Principles while reso
     { cwd: factoryRoot, encoding: "utf8" },
   );
   assert.match(cliOut, /RULES:/);
+  assert.match(cliOut, /PLAYBOOKS:/);
   assert.match(cliOut, /\n {2}\* /);
+});
+
+test("resolveContextForFiles routes playbooks by layer and database files without leaking unrelated playbooks", async () => {
+  const factoryRoot = resolveFactoryRoot();
+
+  const dbLayer = await resolveContextForFiles({
+    factoryRoot,
+    files: [],
+    layers: ["database"],
+    includeAlways: false,
+  });
+  assert.ok(dbLayer.playbooks.includes("playbooks/schema-migration.md"));
+  assert.ok(dbLayer.playbooks.includes("playbooks/feature-delivery.md"));
+  assert.ok(dbLayer.playbooks.includes("playbooks/bugfix-and-incident.md"));
+  assert.ok(!dbLayer.playbooks.includes("playbooks/refactor-and-hardening.md"));
+  assert.ok(
+    (dbLayer.playbookDescriptions["playbooks/schema-migration.md"] ?? "")
+      .length > 0,
+  );
+
+  const uiLayer = await resolveContextForFiles({
+    factoryRoot,
+    files: [],
+    layers: ["ui"],
+    includeAlways: false,
+  });
+  assert.ok(uiLayer.playbooks.includes("playbooks/refactor-and-hardening.md"));
+  assert.ok(!uiLayer.playbooks.includes("playbooks/schema-migration.md"));
+
+  const dbFile = await resolveContextForFiles({
+    factoryRoot,
+    files: ["packages/db/src/client.ts"],
+  });
+  assert.ok(dbFile.playbooks.includes("playbooks/schema-migration.md"));
+
+  const compact = formatResolvedContextCompact(dbLayer);
+  assert.match(compact, /PLAYBOOKS:\n/);
+  assert.match(compact, /- playbooks\/schema-migration\.md - .+/);
+
+  const readmeOnly = await resolveContextForFiles({
+    factoryRoot,
+    files: ["README.md"],
+    includeAlways: false,
+  });
+  assert.deepEqual(readmeOnly.playbooks, []);
 });
