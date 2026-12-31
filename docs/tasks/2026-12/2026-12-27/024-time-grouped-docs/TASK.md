@@ -2,7 +2,7 @@
 title: "Add Time-Grouped Docs Hierarchy (Month/Sunday-Week) and Synced Maps"
 type: task
 task_id: "024"
-status: approved
+status: done
 created: "2026-12-31"
 context_brief: "../../../../context/2026-12/2026-12-27/time-grouped-docs/CONTEXT.md"
 target_branch: "main"
@@ -51,4 +51,4 @@ tags: [task, docs, indexing, traceability, workflow]
 - [x] Task branch created from fresh `origin/main` (`feat/024-time-grouped-docs`)
 - [x] User approved phase breakdown at Checkpoint 1 (`approve-task.ts`)
 - [x] All phases verified and committed atomically (`pnpm typecheck`, `pnpm test`, `pnpm validate:strict`, `pnpm eval`, `pnpm format:check`)
-- [ ] Per-phase commits reviewed (Checkpoint 2 Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `main`
+- [x] Per-phase commits reviewed (Checkpoint 2 Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `main`

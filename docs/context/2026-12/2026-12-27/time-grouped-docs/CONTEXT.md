@@ -1,7 +1,7 @@
 ---
 feature: time-grouped-docs
 date: 2026-12-31
-status: ready
+status: shipped
 grill_status: completed
 owner: pm-agent
 reviewers: [architect-agent]
