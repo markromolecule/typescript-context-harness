@@ -3,7 +3,11 @@ import path from "node:path";
 import { FACTORY_LAYOUT } from "../config/layout.ts";
 import { toPosix } from "../utils/fs.ts";
 import { matchesGlob, normalizeGlobTarget } from "./glob.ts";
-import { loadRules, loadSpecialistAgents } from "./rule-loader.ts";
+import {
+  loadPlaybooks,
+  loadRules,
+  loadSpecialistAgents,
+} from "./rule-loader.ts";
 
 const TS_OR_JS_EXTENSION = /\.(?:[cm]?tsx?|[cm]?jsx?)$/;
 
@@ -44,6 +48,8 @@ export interface ResolvedContext {
   readonly ruleDescriptions: Readonly<Record<string, string>>;
   readonly ruleChecklists: Readonly<Record<string, readonly string[]>>;
   readonly principles: readonly string[];
+  readonly playbooks: readonly string[];
+  readonly playbookDescriptions: Readonly<Record<string, string>>;
   readonly specialists: readonly string[];
 }
 
@@ -94,9 +100,10 @@ export async function resolveContextForFiles(
       hasTsOrJsFiles ||
       normalizedLayers.length > 0);
 
-  const [rules, specialists] = await Promise.all([
+  const [rules, specialists, playbooks] = await Promise.all([
     loadRules(options.factoryRoot),
     loadSpecialistAgents(options.factoryRoot),
+    loadPlaybooks(options.factoryRoot),
   ]);
 
   if (normalizedLayers.length > 0) {
@@ -122,6 +129,7 @@ export async function resolveContextForFiles(
   const requestedLayerSet = new Set(normalizedLayers);
   const matchedRuleSet = new Set<string>();
   const layerMatchedRuleSet = new Set<string>();
+  const directDomains = new Set<string>();
   const domainPrinciples = new Set<string>();
   const allMatchedPrinciples = new Set<string>();
   const descriptionByRelPath = new Map<string, string>();
@@ -147,6 +155,9 @@ export async function resolveContextForFiles(
         (matchedByGlob || matchedByLayer) && !rule.alwaysApply;
       if (isDirectDomainMatch) {
         layerMatchedRuleSet.add(rule.relPath);
+        if (rule.domain !== undefined) {
+          directDomains.add(rule.domain);
+        }
       }
       for (const principle of rule.principles) {
         allMatchedPrinciples.add(principle);
@@ -190,6 +201,33 @@ export async function resolveContextForFiles(
     }
   }
 
+  const activePlaybookLayers = new Set<string>([
+    ...requestedLayerSet,
+    ...directDomains,
+  ]);
+  if (
+    activePlaybookLayers.size === 0 &&
+    shouldIncludeAlways &&
+    (normalizedFiles.length === 0 || hasTsOrJsFiles)
+  ) {
+    activePlaybookLayers.add("common");
+  }
+
+  const matchedPlaybookSet = new Set<string>();
+  const playbookDescByRelPath = new Map<string, string>();
+  for (const playbook of playbooks) {
+    const matchedByLayer = playbook.layers.some((layer) =>
+      activePlaybookLayers.has(layer),
+    );
+    const matchedByRule = playbook.rules.some((rulePath) =>
+      layerMatchedRuleSet.has(rulePath),
+    );
+    if (matchedByLayer || matchedByRule) {
+      matchedPlaybookSet.add(playbook.relPath);
+      playbookDescByRelPath.set(playbook.relPath, playbook.description);
+    }
+  }
+
   const fmt = (relPath: string): string =>
     formatFactoryAssetPath(options.factoryRoot, options.cwd, relPath);
 
@@ -210,6 +248,17 @@ export async function resolveContextForFiles(
     }
   }
 
+  const formattedPlaybooks: string[] = [];
+  const playbookDescriptions: Record<string, string> = {};
+  for (const relPath of [...matchedPlaybookSet].sort()) {
+    const formatted = fmt(relPath);
+    formattedPlaybooks.push(formatted);
+    const description = playbookDescByRelPath.get(relPath);
+    if (description !== undefined && description.length > 0) {
+      playbookDescriptions[formatted] = description;
+    }
+  }
+
   return {
     files: normalizedFiles,
     layers: normalizedLayers,
@@ -218,6 +267,8 @@ export async function resolveContextForFiles(
     ruleDescriptions,
     ruleChecklists,
     principles: [...matchedPrinciples].sort().map(fmt),
+    playbooks: formattedPlaybooks,
+    playbookDescriptions,
     specialists: [...triggeredSpecialists].sort().map(fmt),
   };
 }
@@ -271,6 +322,20 @@ function formatResolvedContext(
   } else {
     for (const principle of resolved.principles) {
       lines.push(`- ${principle}`);
+    }
+  }
+
+  lines.push("PLAYBOOKS:");
+  if (resolved.playbooks.length === 0) {
+    lines.push("- (none)");
+  } else {
+    for (const playbook of resolved.playbooks) {
+      const description = resolved.playbookDescriptions[playbook];
+      lines.push(
+        description !== undefined && description.length > 0
+          ? `- ${playbook} - ${description}`
+          : `- ${playbook}`,
+      );
     }
   }
 

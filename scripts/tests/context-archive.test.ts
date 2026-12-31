@@ -161,10 +161,10 @@ test("checkContextMapIntegrity flags contexts duplicated in both CONTEXT-MAP and
   }
 });
 
-test("FACTORY_LAYOUT.releaseEntries includes docs/guide so packaged README guide links resolve", () => {
-  assert.ok(
-    (FACTORY_LAYOUT.releaseEntries as readonly string[]).includes("docs/guide"),
-  );
+test("FACTORY_LAYOUT.releaseEntries includes docs/guide and playbooks so packaged README links resolve", () => {
+  const entries = FACTORY_LAYOUT.releaseEntries as readonly string[];
+  assert.ok(entries.includes("docs/guide"));
+  assert.ok(entries.includes("playbooks"));
 });
 
 test("archiveContextBrief rejects missing CONTEXT.md and respects --dry-run without mutating disk", async () => {

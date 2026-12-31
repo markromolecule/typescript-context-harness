@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "02"
 task_branch: "feat/023-playbooks-architecture"
 base_commit: "b67a91b"
-status: planned
+status: done
 commit: ""
 created: "2026-12-31"
 tags: [task, phase, playbooks, routing, scaffolding]
@@ -35,10 +35,10 @@ tags: [task, phase, playbooks, routing, scaffolding]
 
 ## Tasks
 
-- [ ] 02.1: Add `loadPlaybooks` to `scripts/lib/routing/rule-loader.ts` and extend `ResolvedContext` plus formatters in `scripts/lib/routing/context-resolver.ts` to emit matched `PLAYBOOKS:`.
-- [ ] 02.2: Add `"playbook"` support in `scripts/lib/scaffolding.ts` and `scripts/new.ts`, ensuring generated playbooks pass `validatePlaybookIntegrity`.
-- [ ] 02.3: Update `renderHostAgentsBlock` in `scripts/lib/sync/host-bootstrap.ts` with a concise triad pointer for host repos.
-- [ ] 02.4: Update unit tests (`context-resolver.test.ts`, `scaffolding.test.ts`, `host-bootstrap.test.ts`, `context-archive.test.ts`), sync `scripts/README.md`, and run `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm check:rules -- --diff origin/main --strict && pnpm format:check`.
+- [x] 02.1: Add `loadPlaybooks` to `scripts/lib/routing/rule-loader.ts` and extend `ResolvedContext` plus formatters in `scripts/lib/routing/context-resolver.ts` to emit matched `PLAYBOOKS:`.
+- [x] 02.2: Add `"playbook"` support in `scripts/lib/scaffolding.ts` and `scripts/new.ts`, ensuring generated playbooks pass `validatePlaybookIntegrity`.
+- [x] 02.3: Update `renderHostAgentsBlock` in `scripts/lib/sync/host-bootstrap.ts` with a concise triad pointer for host repos.
+- [x] 02.4: Update unit tests (`context-resolver.test.ts`, `scaffolding.test.ts`, `host-bootstrap.test.ts`, `context-archive.test.ts`), sync `scripts/README.md`, and run `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm check:rules -- --diff origin/main --strict && pnpm format:check`.
 
 ## Verification
 

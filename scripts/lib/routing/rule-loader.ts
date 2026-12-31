@@ -36,6 +36,13 @@ export interface LoadedAgent {
   readonly rules: ReadonlySet<string>;
 }
 
+export interface LoadedPlaybook {
+  readonly relPath: string;
+  readonly description: string;
+  readonly layers: readonly string[];
+  readonly rules: readonly string[];
+}
+
 const MAX_CHECKLIST_ITEMS = 6;
 const MAX_CHECKLIST_ITEM_LENGTH = 160;
 
@@ -167,4 +174,32 @@ export async function loadSpecialistAgents(
   }
 
   return specialists;
+}
+
+/** Loads all top-level playbook metadata from `playbooks/*.md` for context routing. */
+export async function loadPlaybooks(
+  factoryRoot: string,
+): Promise<LoadedPlaybook[]> {
+  const playbookFiles = await listFlatMarkdownFiles(
+    path.resolve(factoryRoot, FACTORY_LAYOUT.roots.playbooks),
+  );
+  const loaded = await Promise.all(
+    playbookFiles.map(async (fullPath): Promise<LoadedPlaybook | undefined> => {
+      const raw = await readFile(fullPath, "utf8");
+      const parsed = parseMarkdownFrontmatter(raw);
+      if (!parsed.hasFrontmatter) {
+        return undefined;
+      }
+      return {
+        relPath: toPosixRelative(factoryRoot, fullPath),
+        description: getStringField(parsed.data, "description") ?? "",
+        layers: getStringListField(parsed.data, "layers").map((layer) =>
+          layer.toLowerCase(),
+        ),
+        rules: getStringListField(parsed.data, "rules"),
+      };
+    }),
+  );
+
+  return loaded.filter((item): item is LoadedPlaybook => item !== undefined);
 }

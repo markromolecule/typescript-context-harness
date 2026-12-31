@@ -5,6 +5,7 @@ import path from "node:path";
 import test from "node:test";
 
 import { scaffoldArtifact } from "../lib/scaffolding.ts";
+import { validatePlaybookIntegrity } from "../lib/validators/playbook-integrity.ts";
 import { validateSkillIntegrity } from "../lib/validators/skill-integrity.ts";
 
 test("scaffoldArtifact creates every supported artifact with its companions", async () => {
@@ -57,6 +58,44 @@ test("scaffoldArtifact creates every supported artifact with its companions", as
       { name: "new-skill", tags: ["new-skill"] },
     );
     assert.deepEqual(skillCheck.findings, []);
+
+    await mkdir(path.join(rootDir, "principles"), { recursive: true });
+    await mkdir(path.join(rootDir, "skills/productivity/context"), {
+      recursive: true,
+    });
+    await writeFile(
+      path.join(rootDir, "principles/kiss.md"),
+      "---\nid: kiss\n---\n# KISS\n",
+      "utf8",
+    );
+    await writeFile(
+      path.join(rootDir, "skills/productivity/context/SKILL.md"),
+      "---\nname: context\n---\n# Context\n",
+      "utf8",
+    );
+    const playbook = await scaffoldArtifact({
+      rootDir,
+      kind: "playbook",
+      slug: "release-rollout",
+    });
+    assert.deepEqual(playbook.createdPaths, ["playbooks/release-rollout.md"]);
+    const playbookMd = await readFile(
+      path.join(rootDir, playbook.createdPaths[0]!),
+      "utf8",
+    );
+    const playbookCheck = await validatePlaybookIntegrity(
+      rootDir,
+      playbook.createdPaths[0]!,
+      playbookMd,
+      {
+        name: "release-rollout",
+        owner: "agents/architect-agent/AGENT.md",
+        principles: ["principles/kiss.md"],
+        skills: ["skills/productivity/context/SKILL.md"],
+        tags: ["playbooks", "release-rollout"],
+      },
+    );
+    assert.deepEqual(playbookCheck.findings, []);
 
     const globalRule = await scaffoldArtifact({
       rootDir,

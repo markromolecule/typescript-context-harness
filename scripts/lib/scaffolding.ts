@@ -4,7 +4,8 @@ import path from "node:path";
 import { FACTORY_LAYOUT } from "./config/layout.ts";
 import { pathExists } from "./utils/fs.ts";
 
-export type ArtifactKind = "skill" | "rule" | "agent" | "principle" | "adr";
+export type ArtifactKind =
+  "playbook" | "skill" | "rule" | "agent" | "principle" | "adr";
 
 export interface ScaffoldOptions {
   readonly rootDir: string;
@@ -87,7 +88,45 @@ export async function scaffoldArtifact(
   const roots = FACTORY_LAYOUT.roots;
   const files = new Map<string, string>();
 
-  if (kind === "skill") {
+  if (kind === "playbook") {
+    files.set(
+      `${roots.playbooks}/${slug}.md`,
+      [
+        "---",
+        `name: ${slug}`,
+        `title: "${title} Playbook"`,
+        `description: "Sequence ${slug} work cleanly from trigger to exit and recovery."`,
+        "owner: agents/architect-agent/AGENT.md",
+        "layers: [common]",
+        "principles:",
+        "  - principles/kiss.md",
+        "skills:",
+        "  - skills/productivity/context/SKILL.md",
+        `tags: [playbooks, ${slug}]`,
+        "---",
+        "",
+        `# ${title} Playbook`,
+        "",
+        `Order ${slug} work in clear, verifiable steps.`,
+        "",
+        "## Trigger & Scope",
+        "",
+        "- **Use when:** State exact trigger conditions and exclusions.",
+        "- **Owner:** [`architect-agent`](../agents/architect-agent/AGENT.md).",
+        "- **Why / Judgement:** [`kiss.md`](../principles/kiss.md).",
+        "",
+        "## Sequence",
+        "",
+        "1. **Ground scope:** Run [`context`](../skills/productivity/context/SKILL.md) to verify facts before edits.",
+        "",
+        "## Exit & Recovery",
+        "",
+        "- **Done when:** State measurable exit criteria.",
+        "- **Recovery:** State the stop condition and rollback step.",
+        "",
+      ].join("\n"),
+    );
+  } else if (kind === "skill") {
     const base = `${roots.skills}/productivity/${slug}`;
     files.set(
       `${base}/SKILL.md`,
