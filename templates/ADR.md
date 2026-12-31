@@ -4,7 +4,7 @@ title: <Short Decision Title>
 date: YYYY-MM-DD
 status: proposed # proposed | accepted | superseded | deprecated
 owner: architect-agent
-featureContext: ../context/<feature>-<date>/CONTEXT.md
+featureContext: ../../../context/YYYY-MM/<sunday>/<feature>/CONTEXT.md
 ---
 
 # ADR-NNNN: <Short Decision Title>

@@ -126,6 +126,7 @@ test("bootstrapHostRepository preserves custom host AGENTS.md and CLAUDE.md with
     assert.match(agentsContent, /Pre-PR Review Gate/);
     assert.match(agentsContent, /playbooks\/` \(what\/sequence\)/);
     assert.match(agentsContent, /resolve-context\.ts .*--checklist/);
+    assert.match(agentsContent, /doc-path\.ts <context\|task\|adr>/);
     assert.match(agentsContent, /approve-task\.ts/);
     assert.match(agentsContent, /check-rules\.ts/);
     assert.equal(

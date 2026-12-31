@@ -41,6 +41,7 @@ export function renderHostAgentsBlock(factoryRelPath: string): string {
     "",
     `- **Triad layout:** \`${factoryRelPath}/playbooks/\` (what/sequence), \`${factoryRelPath}/principles/\` (why/judgement), and \`${factoryRelPath}/skills/\` (how/execution).`,
     `- **Resolve & read inline rule checklist first:** \`node ${factoryRelPath}/scripts/resolve-context.ts --layers <ui,hooks,api,database> --checklist\` (pre-file) or \`--files <csv> --checklist\` / \`--diff main --checklist\` before writing code.`,
+    `- **Resolve Sunday-week doc paths:** \`node ${factoryRelPath}/scripts/doc-path.ts <context|task|adr> <slug>\` before creating \`CONTEXT.md\`, \`TASK.md\`, or \`ADR-*.md\`.`,
     `- **Stamp approval & enforce mechanical gates:** \`node ${factoryRelPath}/scripts/approve-task.ts --task <TASK.md>\` and \`node ${factoryRelPath}/scripts/check-gates.ts --gate <pre-plan|pre-execute|pre-ship>\`.`,
     `- **Static TypeScript rule audit:** \`node ${factoryRelPath}/scripts/check-rules.ts --diff main\` during \`/review\`, \`/verify\`, and \`pre-ship\`.`,
     `- **Archive shipped contexts at \`/ship\`:** \`node ${factoryRelPath}/scripts/archive-context.ts --context <CONTEXT.md> --status shipped\`.`,

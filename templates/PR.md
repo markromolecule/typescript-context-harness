@@ -14,7 +14,7 @@
 ## Context & Traceability
 
 - **Feature Context:** `<link to CONTEXT.md or N/A>`
-- **Accepted ADRs:** `<link to docs/adr/ADR-NNNN-*.md or None>`
+- **Accepted ADRs:** `<link to docs/adr/YYYY-MM/<sunday>/ADR-NNNN-*.md or None>`
 - **Task Plan:** `<link to TASK.md or Standalone>`
 
 ## Phase Commits

@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "03"
 task_branch: "feat/024-time-grouped-docs"
 base_commit: "2230380"
-status: planned
+status: done
 commit: ""
 created: "2026-12-31"
 tags: [task, phase, skills, templates, evals]
@@ -37,10 +37,10 @@ tags: [task, phase, skills, templates, evals]
 
 ## Tasks
 
-- [ ] 03.1: Update `context`, `adr`, and `plan` skills and references to call `doc-path.ts` and enforce `YYYY-MM/<sunday>/` paths under `ADR-0021` budgets.
-- [ ] 03.2: Update `templates/{CONTEXT-MAP,CONTEXT,ADR,TASK,PR}.md`, `host-bootstrap.ts`, and `host-bootstrap.test.ts`.
-- [ ] 03.3: Update `docs/guide/{workflow-guide,architecture-and-relationships,maintenance}.md`, `README.md`, and `AGENTS.md`.
-- [ ] 03.4: Add deterministic eval scenario `time-grouped-docs-and-synced-maps`, update `eval-runner.test.ts` (`13/13`), run `pnpm sync:indexes` + `pnpm format`, run `lint-copy.mjs --strict` across all touched docs/skills, and pass full CI verification.
+- [x] 03.1: Update `context`, `adr`, and `plan` skills and references to call `doc-path.ts` and enforce `YYYY-MM/<sunday>/` paths under `ADR-0021` budgets.
+- [x] 03.2: Update `templates/{CONTEXT-MAP,CONTEXT,ADR,TASK,PR}.md`, `host-bootstrap.ts`, and `host-bootstrap.test.ts`.
+- [x] 03.3: Update `docs/guide/{workflow-guide,architecture-and-relationships,maintenance}.md`, `README.md`, and `AGENTS.md`.
+- [x] 03.4: Add deterministic eval scenario `time-grouped-docs-and-synced-maps`, update `eval-runner.test.ts` (`13/13`), run `pnpm sync:indexes` + `pnpm format`, run `lint-copy.mjs --strict` across all touched docs/skills, and pass full CI verification.
 
 ## Verification
 

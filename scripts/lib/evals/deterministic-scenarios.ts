@@ -3,6 +3,10 @@ import os from "node:os";
 import path from "node:path";
 
 import {
+  resolveDocArtifactPaths,
+  resolveSundayWeekBucket,
+} from "../docs/time-buckets.ts";
+import {
   checkPreExecuteGate,
   checkPrePlanGate,
   checkPreShipGate,
@@ -13,7 +17,9 @@ import { resolveContextForFiles } from "../routing/context-resolver.ts";
 import { checkTypeScriptRules } from "../rules/ts-rule-checker.ts";
 import { bootstrapHostRepository } from "../sync/host-bootstrap.ts";
 import { parseTargetList } from "../targets.ts";
+import type { DocumentValidationResult } from "../types/validation.ts";
 import { pathExists } from "../utils/fs.ts";
+import { checkContextMapIntegrity } from "../validators/context-map-integrity.ts";
 import { validatePlaybookIntegrity } from "../validators/playbook-integrity.ts";
 
 export interface DeterministicScenarioResult {
@@ -756,6 +762,118 @@ async function verifyPlaybooksTriadAndAntiBloat(
   });
 }
 
+async function verifyTimeGroupedDocsAndSyncedMaps(
+  factoryRoot: string,
+): Promise<DeterministicScenarioResult> {
+  const rollover = resolveSundayWeekBucket("2027-01-01");
+  const rolloverOk =
+    rollover.monthBucket === "2026-12" &&
+    rollover.weekStart === "2026-12-27" &&
+    rollover.bucketRelPath === "2026-12/2026-12-27";
+
+  const contextMapRaw = await readFile(
+    path.join(factoryRoot, "docs/context/CONTEXT-MAP.md"),
+    "utf8",
+  );
+  const mapLines = contextMapRaw.trimEnd().split("\n").length;
+  const mapBudgetOk = mapLines <= 60;
+
+  const [adrHub, ctxHub, taskHub] = await Promise.all([
+    pathExists(path.join(factoryRoot, "docs/adr/2026-12/README.md")),
+    pathExists(path.join(factoryRoot, "docs/context/2026-12/README.md")),
+    pathExists(path.join(factoryRoot, "docs/tasks/2026-12/README.md")),
+  ]);
+  const hubsOk = adrHub && ctxHub && taskHub;
+
+  return withTempDir("cf-eval-time-docs-", async (tempDir) => {
+    const resolved = await resolveDocArtifactPaths({
+      rootDir: tempDir,
+      kind: "task",
+      slug: "billing-sync",
+      date: "2027-01-01",
+      contextPath: "docs/context/2026-12/2026-12-27/billing-sync/CONTEXT.md",
+    });
+    const pathOk =
+      resolved.filePath ===
+        "docs/tasks/2026-12/2026-12-27/001-billing-sync/TASK.md" &&
+      resolved.contextLink ===
+        "../../../../context/2026-12/2026-12-27/billing-sync/CONTEXT.md";
+
+    const ctxDir = path.join(tempDir, "docs/context");
+    const taskDir = path.join(
+      tempDir,
+      "docs/tasks/2026-12/2026-12-27/001-broken",
+    );
+    const adrDir = path.join(tempDir, "docs/adr/2026-12/2026-12-27");
+    await Promise.all([
+      mkdir(ctxDir, { recursive: true }),
+      mkdir(taskDir, { recursive: true }),
+      mkdir(adrDir, { recursive: true }),
+    ]);
+    await Promise.all([
+      writeFile(
+        path.join(ctxDir, "CONTEXT-MAP.md"),
+        "---\ntitle: Map\ntype: context-map\n---\n# Map\n",
+        "utf8",
+      ),
+      writeFile(
+        path.join(taskDir, "TASK.md"),
+        '---\ncontext_brief: "../../../../context/missing/CONTEXT.md"\n---\n# Task\n',
+        "utf8",
+      ),
+      writeFile(
+        path.join(adrDir, "ADR-0001-broken.md"),
+        "---\nid: ADR-0001\nstatus: accepted\nfeatureContext: ../../../context/missing/CONTEXT.md\n---\n# ADR\n",
+        "utf8",
+      ),
+    ]);
+
+    const contextDoc: DocumentValidationResult = {
+      filePath: "docs/context/README.md",
+      kind: "index",
+      schemaPath: "schemas/index.schema.json",
+      valid: true,
+      findings: [],
+    };
+    const tasksDoc: DocumentValidationResult = {
+      filePath: "docs/tasks/README.md",
+      kind: "index",
+      schemaPath: "schemas/index.schema.json",
+      valid: true,
+      findings: [],
+    };
+    await checkContextMapIntegrity(
+      tempDir,
+      new Map([
+        [contextDoc.filePath, contextDoc],
+        [tasksDoc.filePath, tasksDoc],
+      ]),
+    );
+    const linkGuardOk =
+      contextDoc.findings.some((f) => f.instancePath === "/adr/traceability") &&
+      tasksDoc.findings.some((f) => f.instancePath === "/tasks/traceability");
+
+    const hostDir = path.join(tempDir, "host-repo");
+    await mkdir(hostDir, { recursive: true });
+    await bootstrapHostRepository({
+      factoryRoot,
+      hostRoot: hostDir,
+      targets: parseTargetList("codex"),
+    });
+    const hostAgents = await readFile(path.join(hostDir, "AGENTS.md"), "utf8");
+    const hostOk = hostAgents.includes("doc-path.ts <context|task|adr>");
+
+    const ok =
+      rolloverOk && mapBudgetOk && hubsOk && pathOk && linkGuardOk && hostOk;
+    return {
+      passed: ok,
+      details: ok
+        ? `Sunday-week bucketing, CONTEXT-MAP (${mapLines} lines <= 60), 2026-12 month hubs, 1-to-1 link guards, and host doc-path pointer passed.`
+        : `time-grouped-docs failed (rolloverOk=${rolloverOk}, mapBudgetOk=${mapBudgetOk}, hubsOk=${hubsOk}, pathOk=${pathOk}, linkGuardOk=${linkGuardOk}, hostOk=${hostOk}).`,
+    };
+  });
+}
+
 export const DETERMINISTIC_SCENARIO_VERIFIERS: Readonly<
   Record<string, DeterministicScenarioVerifier>
 > = {
@@ -767,6 +885,8 @@ export const DETERMINISTIC_SCENARIO_VERIFIERS: Readonly<
   "context-to-plan/guardrail-ungrilled-context":
     verifyGuardrailUngrilledContext,
   "context-to-plan/guardrail-dirty-git-tree": verifyGuardrailDirtyGitTree,
+  "context-to-plan/time-grouped-docs-and-synced-maps":
+    verifyTimeGroupedDocsAndSyncedMaps,
   "autonomous-delivery/continuous-phases-to-ship": verifyContinuousPhasesToShip,
   "autonomous-delivery/pr-agent-ci-and-review-iteration":
     verifyPrAgentCiAndReviewIteration,

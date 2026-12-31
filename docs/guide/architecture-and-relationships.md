@@ -62,7 +62,7 @@ Every folder in `typescript-context-factory` plays one clear role and is explici
 2. **Principle ↔ Rule Symmetry & Body Parity ([`cross-references.ts`](../../scripts/lib/validators/cross-references.ts)):** TypeScript rules in `principles` and `principles/*.md` `appliesTo` lists must mirror each other. Markdown body links in `principles/` and `rules/` must also stay in parity with frontmatter.
 3. **Agent ↔ Skill & Rule Coverage ([`cross-references.ts`](../../scripts/lib/validators/cross-references.ts)):** Agents split owned/collaborator `skills` from lazy-loaded `consultedSkills` (mutually exclusive, bidirectionally linked with `SKILL.md`), and every `rules/` file must be covered by ≥ 1 agent.
 4. **Playbook, Skill & Agent Integrity ([`playbook-integrity.ts`](../../scripts/lib/validators/playbook-integrity.ts), [`skill-integrity.ts`](../../scripts/lib/validators/skill-integrity.ts), [`agent-integrity.ts`](../../scripts/lib/validators/agent-integrity.ts)):** Every playbook and `SKILL.md` stays <= 80 lines and <= 450 words with canonical sections, triad/body-link parity, valid links, and plain-writing checks (`ADR-0021`, `ADR-0022`). Every `AGENT.md` stays single-source with valid links (`ADR-0012`).
-5. **README, Guide & Context-Archive Completeness ([`index-integrity.ts`](../../scripts/lib/validators/index-integrity.ts)):** Every category hub has a single-source `README.md` with zero broken relative links across `README.md`, `docs/guide/*.md`, `CONTEXT-MAP.md`, and `ARCHIVE.md`. Every `CONTEXT.md` is tracked in `CONTEXT-MAP.md` (active) or `ARCHIVE.md` (shipped/archived per `ADR-0013`).
+5. **README, Guide, Month-Hub & Context-Archive Completeness ([`index-integrity.ts`](../../scripts/lib/validators/index-integrity.ts)):** Every category and month hub (`docs/{adr,context,tasks}/YYYY-MM/README.md`) has a single-source `README.md` with zero broken relative links across `README.md`, `docs/guide/*.md`, `CONTEXT-MAP.md`, and `ARCHIVE.md`. Every `CONTEXT.md` is tracked in `CONTEXT-MAP.md` (active) or `ARCHIVE.md` (shipped/archived per `ADR-0013`), and every `TASK.md` `context_brief` and `ADR` `featureContext` must resolve (`ADR-0023`).
 
 ---
 
@@ -92,6 +92,7 @@ For the rationale behind major design choices, see the accepted ADRs in [`docs/a
 - [`ADR-0020`](../adr/2026-12/2026-12-27/ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md): Pre-gated `verify` stage, Root-Cause Brief protocol, and anti-patch static rules
 - [`ADR-0021`](../adr/2026-12/2026-12-27/ADR-0021-production-skill-standards-and-quality-gates.md): Production skill authoring standard (`<= 80` lines, `<= 450` words, canonical sections, plain-writing lint)
 - [`ADR-0022`](../adr/2026-12/2026-12-27/ADR-0022-playbooks-architecture-and-quality-gates.md): Top-level `playbooks/` layer (`what/sequence`), triad parity with `principles/` and `skills/`, anti-bloat gates, and routing
+- [`ADR-0023`](../adr/2026-12/2026-12-27/ADR-0023-time-grouped-docs-and-synced-maps.md): Time-grouped docs hierarchy (`YYYY-MM/<sunday>/`), `doc-path.ts`, active-only `CONTEXT-MAP.md`, month hubs, and 1-to-1 link checks
 
 ---
 

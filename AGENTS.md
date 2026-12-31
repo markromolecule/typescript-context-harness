@@ -20,7 +20,7 @@ Post-Plan (Checkpoint 2 ⏸): /execute (Phase 01..N: rules checklist + atomic co
 ```
 
 - **Pre-Plan (`⏸` stop-and-wait):** Never fabricate user decisions or skip grilling when blocking unknowns or forks exist. Do not write production code before Checkpoint 1 approval is stamped via `approve-task.ts` and `check-gates.ts --gate pre-execute` passes on `<type>/<NNN>-<slug>`.
-- **Mechanical gates & auto-scripts (mandatory, run automatically by the agent):** Run `resolve-context.ts --checklist`, `approve-task.ts`, `check-gates.ts`, `check-rules.ts`, `sync-indexes.ts` after rule/doc edits, and `archive-context.ts` during `/ship`. Never push routine CLI maintenance onto the user.
+- **Mechanical gates & auto-scripts (mandatory, run automatically by the agent):** Run `resolve-context.ts --checklist`, `doc-path.ts`, `approve-task.ts`, `check-gates.ts`, `check-rules.ts`, `sync-indexes.ts` after rule/doc edits, and `archive-context.ts` during `/ship`. Never push routine CLI maintenance onto the user.
 - **Git & hygiene:** Follow [`rules/global/git-commit.md`](./rules/global/git-commit.md) for all commit subjects and PR titles. Never push to `main`/`master`, never force-push, never use `--no-verify`, and never commit secrets or `.env` files.
 
 ## 3. Repository Map & Verification

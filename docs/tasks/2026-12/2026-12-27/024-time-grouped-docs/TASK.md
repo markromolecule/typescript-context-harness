@@ -35,11 +35,11 @@ tags: [task, docs, indexing, traceability, workflow]
 
 ## 3. Phases
 
-| Phase | File                                                                                                         | Goal                                                                                                  | Depends On | Verification                                                                                                    | Commit | Status    |
-| ----- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------- | ------ | --------- |
-| `01`  | [`01-time-bucket-helper-and-recursive-validators.md`](./01-time-bucket-helper-and-recursive-validators.md)   | Add Sunday-week helper & CLI, recursive validators, month-hub sync, scaffolding, archival, unit tests | `-`        | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm format:check`        | `-`    | `done`    |
-| `02`  | [`02-migrate-existing-docs-and-sync-maps.md`](./02-migrate-existing-docs-and-sync-maps.md)                   | Migrate `001..024` tasks/contexts & `ADR-0001..0023`, rewrite links, slim `CONTEXT-MAP.md`, sync hubs | `01`       | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm format:check`        | `-`    | `done`    |
-| `03`  | [`03-skills-templates-guides-evals-and-copy-audit.md`](./03-skills-templates-guides-evals-and-copy-audit.md) | Update `context`/`adr`/`plan` skills, templates, guides, `host-bootstrap`, evals, & copy lint sweep   | `02`       | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm check:staleness && pnpm format:check` | `-`    | `planned` |
+| Phase | File                                                                                                         | Goal                                                                                                  | Depends On | Verification                                                                                                    | Commit | Status |
+| ----- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------- | ------ | ------ |
+| `01`  | [`01-time-bucket-helper-and-recursive-validators.md`](./01-time-bucket-helper-and-recursive-validators.md)   | Add Sunday-week helper & CLI, recursive validators, month-hub sync, scaffolding, archival, unit tests | `-`        | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm format:check`        | `-`    | `done` |
+| `02`  | [`02-migrate-existing-docs-and-sync-maps.md`](./02-migrate-existing-docs-and-sync-maps.md)                   | Migrate `001..024` tasks/contexts & `ADR-0001..0023`, rewrite links, slim `CONTEXT-MAP.md`, sync hubs | `01`       | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm format:check`        | `-`    | `done` |
+| `03`  | [`03-skills-templates-guides-evals-and-copy-audit.md`](./03-skills-templates-guides-evals-and-copy-audit.md) | Update `context`/`adr`/`plan` skills, templates, guides, `host-bootstrap`, evals, & copy lint sweep   | `02`       | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm check:staleness && pnpm format:check` | `-`    | `done` |
 
 ## 4. Risks & Blockers
 
@@ -50,5 +50,5 @@ tags: [task, docs, indexing, traceability, workflow]
 
 - [x] Task branch created from fresh `origin/main` (`feat/024-time-grouped-docs`)
 - [x] User approved phase breakdown at Checkpoint 1 (`approve-task.ts`)
-- [ ] All phases verified and committed atomically (`pnpm typecheck`, `pnpm test`, `pnpm validate:strict`, `pnpm eval`, `pnpm format:check`)
+- [x] All phases verified and committed atomically (`pnpm typecheck`, `pnpm test`, `pnpm validate:strict`, `pnpm eval`, `pnpm format:check`)
 - [ ] Per-phase commits reviewed (Checkpoint 2 Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `main`
