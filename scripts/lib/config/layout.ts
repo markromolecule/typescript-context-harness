@@ -3,6 +3,7 @@ export const FACTORY_LAYOUT = {
   roots: {
     agents: "agents",
     evals: "evals",
+    playbooks: "playbooks",
     principles: "principles",
     rules: "rules",
     skills: "skills",
@@ -33,6 +34,7 @@ export const FACTORY_LAYOUT = {
     "docs/guide",
     "scripts",
     "schemas",
+    "playbooks",
     "principles",
     "rules",
     "agents",

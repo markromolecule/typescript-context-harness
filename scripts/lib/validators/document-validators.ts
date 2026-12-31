@@ -13,6 +13,7 @@ import { extractRelativeMarkdownLinks } from "../utils/markdown-links.ts";
 import { getStringListField } from "../utils/records.ts";
 import { validateAgentIntegrity } from "./agent-integrity.ts";
 import { validateIndexReadmeLinks } from "./index-integrity.ts";
+import { validatePlaybookIntegrity } from "./playbook-integrity.ts";
 import { validateAgainstSchema } from "./schema-validator.ts";
 import { validateSkillIntegrity } from "./skill-integrity.ts";
 
@@ -131,7 +132,15 @@ export async function validateMarkdownDocument(
 
   const findings = validateAgainstSchema(validator, parsed.data);
 
-  if (kind === "principle") {
+  if (kind === "playbook") {
+    const integrity = await validatePlaybookIntegrity(
+      rootDir,
+      filePath,
+      raw,
+      parsed.data,
+    );
+    findings.push(...integrity.findings);
+  } else if (kind === "principle") {
     graph.principleAppliesTo.set(
       filePath,
       new Set(getStringListField(parsed.data, "appliesTo")),

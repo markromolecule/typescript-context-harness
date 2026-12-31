@@ -24,6 +24,7 @@ export async function collectIndexTargets(
     roots.agents,
     roots.evals,
     roots.githubIndex,
+    roots.playbooks,
     roots.principles,
     roots.rules,
     roots.skills,
@@ -64,6 +65,14 @@ export async function collectIndexTargets(
     githubTargets.push(`${roots.github}/dependabot.yaml`);
   }
   add(roots.githubIndex, githubTargets);
+
+  const playbookFiles = await listFlatMarkdownFiles(
+    path.resolve(rootDir, roots.playbooks),
+  );
+  add(
+    `${roots.playbooks}/README.md`,
+    playbookFiles.map((filePath) => toPosixRelative(rootDir, filePath)),
+  );
 
   const principleFiles = await listFlatMarkdownFiles(
     path.resolve(rootDir, roots.principles),

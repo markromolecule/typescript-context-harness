@@ -1,4 +1,5 @@
 export type DocumentKind =
+  | "playbook"
   | "principle"
   | "global-rule"
   | "typescript-rule"

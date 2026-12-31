@@ -2,7 +2,7 @@
 title: "Add Top-Level Playbooks Layer, Triad Links, Routing, and Quality Gates"
 type: task
 task_id: "023"
-status: approved
+status: in-progress
 created: "2026-12-31"
 context_brief: "../../context/playbooks-architecture-2026-12-31/CONTEXT.md"
 target_branch: "main"
@@ -37,7 +37,7 @@ tags: [task, playbooks, schemas, routing, quality]
 
 | Phase | File                                                                                                               | Goal                                                                                            | Depends On | Verification                                                                                                    | Commit | Status    |
 | ----- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------- | ------ | --------- |
-| `01`  | [`01-playbook-schema-validator-and-starter-playbooks.md`](./01-playbook-schema-validator-and-starter-playbooks.md) | Add schema, shared plain-writing validator, `playbook-integrity.ts`, 4 starter playbooks, tests | `-`        | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm format:check`        | `-`    | `planned` |
+| `01`  | [`01-playbook-schema-validator-and-starter-playbooks.md`](./01-playbook-schema-validator-and-starter-playbooks.md) | Add schema, shared plain-writing validator, `playbook-integrity.ts`, 4 starter playbooks, tests | `-`        | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm format:check`        | `-`    | `done`    |
 | `02`  | [`02-routing-scaffolding-and-host-bootstrap.md`](./02-routing-scaffolding-and-host-bootstrap.md)                   | Wire `playbooks/` into `resolve-context.ts`, `pnpm new playbook`, `bootstrap-host.ts`, tests    | `01`       | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm format:check`        | `-`    | `planned` |
 | `03`  | [`03-cross-links-docs-evals-and-copy-audit.md`](./03-cross-links-docs-evals-and-copy-audit.md)                     | Link triad across hub docs & guides, add eval check, run full `shut-up-shakespeare` & CI sweep  | `02`       | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm check:staleness && pnpm format:check` | `-`    | `planned` |
 
@@ -49,6 +49,6 @@ tags: [task, playbooks, schemas, routing, quality]
 ## 5. Approval & Completion Gate
 
 - [x] Task branch created from fresh `origin/main` (`feat/023-playbooks-architecture`)
-- [ ] User approved phase breakdown at Checkpoint 1 (`approve-task.ts`)
+- [x] User approved phase breakdown at Checkpoint 1 (`approve-task.ts`)
 - [ ] All phases verified and committed atomically (`pnpm typecheck`, `pnpm test`, `pnpm validate:strict`, `pnpm eval`, `pnpm format:check`)
 - [ ] Per-phase commits reviewed (Checkpoint 2 Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `main`

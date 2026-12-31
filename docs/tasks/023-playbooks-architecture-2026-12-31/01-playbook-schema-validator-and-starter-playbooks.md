@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "01"
 task_branch: "feat/023-playbooks-architecture"
 base_commit: "b67a91b"
-status: planned
+status: done
 commit: ""
 created: "2026-12-31"
 tags: [task, phase, playbooks, schemas, validators]
@@ -39,11 +39,11 @@ tags: [task, phase, playbooks, schemas, validators]
 
 ## Tasks
 
-- [ ] 01.1: Create `schemas/playbook.schema.json` and register `playbooks` in `layout.ts`, `staged-checks.ts`, `validation.ts`, and `schema-validator.ts`.
-- [ ] 01.2: Extract shared plain-writing and markdown helpers into `scripts/lib/validators/plain-writing.ts`, refactor `skill-integrity.ts` to reuse them, and implement `scripts/lib/validators/playbook-integrity.ts`.
-- [ ] 01.3: Wire `"playbook"` discovery, index targets, and validation in `document-discovery.ts`, `index-targets.ts`, and `document-validators.ts`.
-- [ ] 01.4: Write `playbooks/README.md` and the 4 starter playbooks (`feature-delivery`, `bugfix-and-incident`, `schema-migration`, `refactor-and-hardening`), verify all 5 with `lint-copy.mjs --strict`, and run `pnpm sync:indexes`.
-- [ ] 01.5: Add `scripts/tests/playbook-integrity.test.ts` and run `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm check:rules -- --diff origin/main --strict && pnpm format:check`.
+- [x] 01.1: Create `schemas/playbook.schema.json` and register `playbooks` in `layout.ts`, `staged-checks.ts`, `validation.ts`, and `schema-validator.ts`.
+- [x] 01.2: Extract shared plain-writing and markdown helpers into `scripts/lib/validators/plain-writing.ts`, refactor `skill-integrity.ts` to reuse them, and implement `scripts/lib/validators/playbook-integrity.ts`.
+- [x] 01.3: Wire `"playbook"` discovery, index targets, and validation in `document-discovery.ts`, `index-targets.ts`, and `document-validators.ts`.
+- [x] 01.4: Write `playbooks/README.md` and the 4 starter playbooks (`feature-delivery`, `bugfix-and-incident`, `schema-migration`, `refactor-and-hardening`), verify all 5 with `lint-copy.mjs --strict`, and run `pnpm sync:indexes`.
+- [x] 01.5: Add `scripts/tests/playbook-integrity.test.ts` and run `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm check:rules -- --diff origin/main --strict && pnpm format:check`.
 
 ## Verification
 

@@ -13,6 +13,7 @@ const FORMAT_EXTENSIONS = new Set([
 const AUTHORED_ROOTS = [
   "agents/",
   "evals/",
+  "playbooks/",
   "principles/",
   "rules/",
   "skills/",

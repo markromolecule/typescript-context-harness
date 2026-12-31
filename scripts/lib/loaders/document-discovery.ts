@@ -14,6 +14,7 @@ export const REQUIRED_INDEX_READMES: readonly string[] = [
   `${FACTORY_LAYOUT.roots.agents}/README.md`,
   `${FACTORY_LAYOUT.roots.evals}/README.md`,
   FACTORY_LAYOUT.roots.githubIndex,
+  `${FACTORY_LAYOUT.roots.playbooks}/README.md`,
   `${FACTORY_LAYOUT.roots.principles}/README.md`,
   `${FACTORY_LAYOUT.roots.rules}/README.md`,
   `${FACTORY_LAYOUT.roots.rules}/global/README.md`,
@@ -141,6 +142,12 @@ export async function discoverRepositoryDocuments(
   rootDir: string,
 ): Promise<DocumentGroup[]> {
   return [
+    {
+      kind: "playbook",
+      files: await listFlatMarkdownFiles(
+        path.resolve(rootDir, FACTORY_LAYOUT.roots.playbooks),
+      ),
+    },
     {
       kind: "principle",
       files: await listFlatMarkdownFiles(
