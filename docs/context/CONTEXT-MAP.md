@@ -10,9 +10,8 @@ updated: 2026-12-31
 
 ## Active Feature Contexts
 
-| Feature                  | Status  | Context Brief                                                  | Task Plan                                                           | Task Branch                       | Owner Agent       |
-| ------------------------ | ------- | -------------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------- | ----------------- |
-| `playbooks-architecture` | `ready` | [`CONTEXT.md`](./playbooks-architecture-2026-12-31/CONTEXT.md) | [`TASK.md`](../tasks/023-playbooks-architecture-2026-12-31/TASK.md) | `feat/023-playbooks-architecture` | `architect-agent` |
+| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
+| ------- | ------ | ------------- | --------- | ----------- | ----------- |
 
 ## Architecture Decision Records (`docs/adr/`)
 

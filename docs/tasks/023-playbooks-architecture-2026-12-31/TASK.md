@@ -51,4 +51,4 @@ tags: [task, playbooks, schemas, routing, quality]
 - [x] Task branch created from fresh `origin/main` (`feat/023-playbooks-architecture`)
 - [x] User approved phase breakdown at Checkpoint 1 (`approve-task.ts`)
 - [x] All phases verified and committed atomically (`pnpm typecheck`, `pnpm test`, `pnpm validate:strict`, `pnpm eval`, `pnpm format:check`)
-- [ ] Per-phase commits reviewed (Checkpoint 2 Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `main`
+- [x] Per-phase commits reviewed (Checkpoint 2 Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `main`

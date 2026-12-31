@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Top-level [`playbooks/`](./playbooks/README.md) layer (`what/sequence`) with 4 starter playbooks (`feature-delivery`, `bugfix-and-incident`, `schema-migration`, `refactor-and-hardening`), [`schemas/playbook.schema.json`](./schemas/playbook.schema.json), and [`scripts/lib/validators/playbook-integrity.ts`](./scripts/lib/validators/playbook-integrity.ts) enforcing `<= 80` lines, `<= 450` words, canonical sections, triad body-link parity, and built-in plain-writing lint (`ADR-0022`).
+- Playbook context routing (`PLAYBOOKS:` output in `resolve-context.ts`), `pnpm new playbook <slug>` scaffolding, host `AGENTS.md` triad pointer in `bootstrap-host.ts`, and deterministic eval scenario `playbooks-triad-and-anti-bloat` (`12` total).
 - Mechanical skill quality gates in [`schemas/skill.schema.json`](./schemas/skill.schema.json) and [`scripts/lib/validators/skill-integrity.ts`](./scripts/lib/validators/skill-integrity.ts): `<= 80` lines, `<= 450` words, required `tags`, canonical sections, `openai.yaml` caps, and built-in plain-writing lint (`ADR-0021`).
 - Pre-gated runtime verification skill [`verify`](./skills/engineering/verify/SKILL.md) (`/verify`, `[VERIFY]`) and playbook covering live API probes, Playwright/Selenium flows, and production readiness (`ADR-0020`).
 - Static anti-patch and production checks (`no-focused-or-skipped-test`, `no-error-stack-leak`, and `no-flaky-sleep`) in [`scripts/lib/rules/ts-rule-checker.ts`](./scripts/lib/rules/ts-rule-checker.ts) plus deterministic eval scenario `verify-root-cause-and-prod-checks` (`11` total).
@@ -25,6 +27,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Extracted shared plain-writing and Markdown helpers into [`scripts/lib/validators/plain-writing.ts`](./scripts/lib/validators/plain-writing.ts) reused by both `skill-integrity.ts` and `playbook-integrity.ts`, and cross-linked the `playbooks` / `principles` / `skills` triad across hub READMEs and developer guides (`ADR-0022`).
 - Standardized and unslopped all 12 skills, 9 reference docs, and 12 `agents/openai.yaml` files under `ADR-0021` and `shut-up-shakespeare`, cutting `SKILL.md` word count by 47% and updating `pnpm new skill`.
 - Strengthened [`execute`](./skills/productivity/execute/SKILL.md), [`test`](./skills/engineering/test/SKILL.md), [`review`](./skills/engineering/review/SKILL.md), and [`verify`](./skills/engineering/verify/SKILL.md) with a 4-line Root-Cause Brief before patching and banned symptom-masking fixes (`ADR-0020`).
 - Wired `/verify` after `/review` across [`to-ship`](./skills/productivity/to-ship/SKILL.md), [`templates/PR.md`](./templates/PR.md) (`Runtime Verify` row), agents, `host-bootstrap.ts`, root docs, and guides (`12` skills total).
