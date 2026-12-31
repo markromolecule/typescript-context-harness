@@ -10,46 +10,47 @@ Every folder in `typescript-context-factory` plays one clear role and is explici
 
 ```text
                     ┌──────────────────────┐
-                    │     schemas/ (7)     │  Draft 2020-12 JSON Schemas
+                    │     schemas/ (8)     │  Draft 2020-12 JSON Schemas
                     └──────────┬───────────┘
                                │ validates frontmatter & fixtures
                                ▼
- ┌─────────────────┐  bi-link  ┌──────────────────────┐
- │ principles/ (8)│◄─────────►│ rules/ (global + TS)│
- └─────────────────┘           └──────────┬───────────┘
-                                          │ enforces during review/refactor/test
-                                          ▼
- ┌─────────────────┐  bi-link  ┌──────────────────────┐        ┌───────────────────┐
- │  agents/ (6)   │◄─────────►│    skills/ (12)     │───────►│  templates/ (10) │
- └────────┬────────┘           └──────────┬───────────┘ uses   └─────────┬─────────┘
-          │                               │                              │ scaffolds
-          │ evaluated by                  │ exported via sync-skills.ts  ▼
-          ▼                               ▼                    ┌───────────────────┐
- ┌─────────────────┐           Host AI Clients                 │     docs/         │
- │   evals/ (2)   │           (.claude/, .agents/,            │  guide/ · adr/    │
- └─────────────────┘            .cursor/, .gemini/)            │  context/ · tasks/│
-                                                               └─────────┬─────────┘
-                    ┌──────────────────────┐                             │
-                    │  scripts/ & .github/ │◄────────────────────────────┘
-                    └──────────────────────┘  validate:strict · check:staleness · CI
+ ┌───────────────────┐  links  ┌─────────────────┐  bi-link  ┌──────────────────────┐
+ │  playbooks/ (4)   │────────►│ principles/ (8) │◄─────────►│ rules/ (global + TS) │
+ │  (what/sequence)  │         │ (why/judgement) │           └──────────┬───────────┘
+ └─────────┬─────────┘         └─────────────────┘                      │ enforces
+           │ sequences                                                  ▼
+           ▼                   ┌─────────────────┐  bi-link  ┌──────────────────────┐        ┌───────────────────┐
+           └──────────────────►│  agents/ (6)    │◄─────────►│    skills/ (12)      │───────►│  templates/ (10)  │
+                               └────────┬────────┘           │   (how/execution)    │ uses   └─────────┬─────────┘
+                                        │ evaluated by       └──────────┬───────────┘                  │ scaffolds
+                                        ▼                               │ exported via sync-skills.ts  ▼
+                               ┌─────────────────┐                      ▼                    ┌───────────────────┐
+                               │   evals/ (2)    │           Host AI Clients                 │     docs/         │
+                               └─────────────────┘           (.claude/, .agents/,            │  guide/ · adr/    │
+                                                              .cursor/, .gemini/)            │  context/ · tasks/│
+                                                                                             └─────────┬─────────┘
+                                                   ┌──────────────────────┐                            │
+                                                   │  scripts/ & .github/ │◄───────────────────────────┘
+                                                   └──────────────────────┘  validate:strict · check:staleness · CI
 ```
 
 ---
 
 ## 2. Directory Relationship Matrix
 
-| Directory     | Index README                                           | Role                                                                                                       | Connects Directly To                                                                                     |
-| ------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `principles/` | [`principles/README.md`](../../principles/README.md)   | 8 canonical architecture principles (SOLID, KISS, LoD, Composition)                                        | `rules/typescript/` (bidirectional), `schemas/principles.schema.json`, `scripts/check-staleness.ts`      |
-| `rules/`      | [`rules/README.md`](../../rules/README.md)             | Global workflow rules + 5 TypeScript domains (`api`, `common`, `database`, `hooks`, `ui`)                  | `principles/` (bidirectional), `agents/`, `skills/`, `schemas/{global,typescript}-rule.schema.json`      |
-| `agents/`     | [`agents/README.md`](../../agents/README.md)           | 6 single-source specialized agent specs (`AGENT.md`, `ADR-0012`, `ADR-0014`)                               | `skills/` (bidirectional), `rules/`, `evals/`, `schemas/agent.schema.json`                               |
-| `skills/`     | [`skills/README.md`](../../skills/README.md)           | 12 token-efficient workflow & craft skills (`productivity/`, `engineering/`)                               | `agents/` (bidirectional), `templates/`, `rules/`, `scripts/sync-skills.ts`, `schemas/skill.schema.json` |
-| `templates/`  | [`templates/README.md`](../../templates/README.md)     | 10 starter templates (`CONTEXT`, `ADR`, `TASK`, `PHASE`, `DESIGN`, `CHANGELOG`, `FEATURE-DOC`, `PR`, etc.) | `skills/` (`compatibility` checks), `docs/{adr,context,tasks}/`                                          |
-| `evals/`      | [`evals/README.md`](../../evals/README.md)             | 2 executable JSON evaluation suites run via `pnpm eval` (`ADR-0019`)                                       | `skills/`, `agents/`, `rules/`, `scripts/run-evals.ts`, `schemas/eval.schema.json`                       |
-| `docs/`       | [`docs/README.md`](../README.md)                       | Developer guides (`guide/`), decisions (`adr/`), briefs (`context/`), plans (`tasks/`)                     | `templates/`, `skills/productivity/`, `scripts/lib/validators/index-integrity.ts`                        |
-| `schemas/`    | [`schemas/README.md`](../../schemas/README.md)         | 7 Draft 2020-12 JSON Schemas defining frontmatter & eval contracts                                         | All Markdown/JSON context files via `scripts/lib/validators/schema-validator.ts`                         |
-| `scripts/`    | [`scripts/README.md`](../../scripts/README.md)         | Zero-build Node/TS validation, staleness monitoring, and skill syncing                                     | `schemas/`, `skills/`, `principles/`, `docs/`, `.github/workflows/`                                      |
-| `.github/`    | [`.github/AUTOMATION.md`](../../.github/AUTOMATION.md) | Push/PR CI, Conventional Commit PR checks, daily staleness cron, security & releases                       | `scripts/`, `rules/global/git-commit.md`, `devops-agent`                                                 |
+| Directory     | Index README                                           | Role                                                                                                       | Connects Directly To                                                                                      |
+| ------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `playbooks/`  | [`playbooks/README.md`](../../playbooks/README.md)     | 4 scenario runbooks defining what/sequence (`ADR-0022`)                                                    | `principles/`, `skills/`, `rules/`, `agents/`, `schemas/playbook.schema.json`, `resolve-context.ts`       |
+| `principles/` | [`principles/README.md`](../../principles/README.md)   | 8 canonical architecture principles (SOLID, KISS, LoD, Composition)                                        | `playbooks/`, `rules/typescript/` (bidirectional), `schemas/principles.schema.json`, `check-staleness.ts` |
+| `rules/`      | [`rules/README.md`](../../rules/README.md)             | Global workflow rules + 5 TypeScript domains (`api`, `common`, `database`, `hooks`, `ui`)                  | `principles/` (bidirectional), `agents/`, `skills/`, `schemas/{global,typescript}-rule.schema.json`       |
+| `agents/`     | [`agents/README.md`](../../agents/README.md)           | 6 single-source specialized agent specs (`AGENT.md`, `ADR-0012`, `ADR-0014`)                               | `skills/` (bidirectional), `rules/`, `evals/`, `schemas/agent.schema.json`                                |
+| `skills/`     | [`skills/README.md`](../../skills/README.md)           | 12 token-efficient workflow & craft skills (`productivity/`, `engineering/`)                               | `agents/` (bidirectional), `templates/`, `rules/`, `scripts/sync-skills.ts`, `schemas/skill.schema.json`  |
+| `templates/`  | [`templates/README.md`](../../templates/README.md)     | 10 starter templates (`CONTEXT`, `ADR`, `TASK`, `PHASE`, `DESIGN`, `CHANGELOG`, `FEATURE-DOC`, `PR`, etc.) | `skills/` (`compatibility` checks), `docs/{adr,context,tasks}/`                                           |
+| `evals/`      | [`evals/README.md`](../../evals/README.md)             | 2 executable JSON evaluation suites run via `pnpm eval` (`ADR-0019`)                                       | `skills/`, `agents/`, `rules/`, `scripts/run-evals.ts`, `schemas/eval.schema.json`                        |
+| `docs/`       | [`docs/README.md`](../README.md)                       | Developer guides (`guide/`), decisions (`adr/`), briefs (`context/`), plans (`tasks/`)                     | `templates/`, `skills/productivity/`, `scripts/lib/validators/index-integrity.ts`                         |
+| `schemas/`    | [`schemas/README.md`](../../schemas/README.md)         | 8 Draft 2020-12 JSON Schemas defining frontmatter & eval contracts                                         | All Markdown/JSON context files via `scripts/lib/validators/schema-validator.ts`                          |
+| `scripts/`    | [`scripts/README.md`](../../scripts/README.md)         | Zero-build Node/TS validation, staleness monitoring, and skill syncing                                     | `schemas/`, `skills/`, `principles/`, `docs/`, `.github/workflows/`                                       |
+| `.github/`    | [`.github/AUTOMATION.md`](../../.github/AUTOMATION.md) | Push/PR CI, Conventional Commit PR checks, daily staleness cron, security & releases                       | `scripts/`, `rules/global/git-commit.md`, `devops-agent`                                                  |
 
 ---
 
@@ -60,7 +61,7 @@ Every folder in `typescript-context-factory` plays one clear role and is explici
 1. **Schema Compliance ([`schema-validator.ts`](../../scripts/lib/validators/schema-validator.ts)):** Every principle, rule, agent, skill, eval, and `README.md` matches its JSON Schema in [`schemas/`](../../schemas/README.md).
 2. **Principle ↔ Rule Symmetry & Body Parity ([`cross-references.ts`](../../scripts/lib/validators/cross-references.ts)):** TypeScript rules in `principles` and `principles/*.md` `appliesTo` lists must mirror each other. Markdown body links in `principles/` and `rules/` must also stay in parity with frontmatter.
 3. **Agent ↔ Skill & Rule Coverage ([`cross-references.ts`](../../scripts/lib/validators/cross-references.ts)):** Agents split owned/collaborator `skills` from lazy-loaded `consultedSkills` (mutually exclusive, bidirectionally linked with `SKILL.md`), and every `rules/` file must be covered by ≥ 1 agent.
-4. **Skill & Agent Integrity ([`skill-integrity.ts`](../../scripts/lib/validators/skill-integrity.ts), [`agent-integrity.ts`](../../scripts/lib/validators/agent-integrity.ts)):** Every `SKILL.md` stays <= 80 lines and <= 450 words with canonical sections, `openai.yaml` caps, valid `compatibility` paths, linked `references/`, and plain-writing checks (`ADR-0021`). Every `AGENT.md` stays single-source with valid links (`ADR-0012`).
+4. **Playbook, Skill & Agent Integrity ([`playbook-integrity.ts`](../../scripts/lib/validators/playbook-integrity.ts), [`skill-integrity.ts`](../../scripts/lib/validators/skill-integrity.ts), [`agent-integrity.ts`](../../scripts/lib/validators/agent-integrity.ts)):** Every playbook and `SKILL.md` stays <= 80 lines and <= 450 words with canonical sections, triad/body-link parity, valid links, and plain-writing checks (`ADR-0021`, `ADR-0022`). Every `AGENT.md` stays single-source with valid links (`ADR-0012`).
 5. **README, Guide & Context-Archive Completeness ([`index-integrity.ts`](../../scripts/lib/validators/index-integrity.ts)):** Every category hub has a single-source `README.md` with zero broken relative links across `README.md`, `docs/guide/*.md`, `CONTEXT-MAP.md`, and `ARCHIVE.md`. Every `CONTEXT.md` is tracked in `CONTEXT-MAP.md` (active) or `ARCHIVE.md` (shipped/archived per `ADR-0013`).
 
 ---
@@ -90,6 +91,7 @@ For the rationale behind major design choices, see the accepted ADRs in [`docs/a
 - [`ADR-0019`](../adr/ADR-0019-strict-rule-enforcement-and-hybrid-eval-runner.md): Three-layer strict rule enforcement and hybrid executable eval runner
 - [`ADR-0020`](../adr/ADR-0020-verify-stage-root-cause-protocol-and-prod-checks.md): Pre-gated `verify` stage, Root-Cause Brief protocol, and anti-patch static rules
 - [`ADR-0021`](../adr/ADR-0021-production-skill-standards-and-quality-gates.md): Production skill authoring standard (`<= 80` lines, `<= 450` words, canonical sections, plain-writing lint)
+- [`ADR-0022`](../adr/ADR-0022-playbooks-architecture-and-quality-gates.md): Top-level `playbooks/` layer (`what/sequence`), triad parity with `principles/` and `skills/`, anti-bloat gates, and routing
 
 ---
 

@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "03"
 task_branch: "feat/023-playbooks-architecture"
 base_commit: "b67a91b"
-status: planned
+status: done
 commit: ""
 created: "2026-12-31"
 tags: [task, phase, playbooks, docs, evals]
@@ -35,10 +35,10 @@ tags: [task, phase, playbooks, docs, evals]
 
 ## Tasks
 
-- [ ] 03.1: Update `README.md`, `AGENTS.md`, `principles/README.md`, `skills/README.md`, `agents/README.md`, `rules/README.md`, and `docs/guide/{architecture-and-relationships,workflow-guide,maintenance}.md` to document and link `playbooks/`.
-- [ ] 03.2: Add a deterministic playbook contract scenario in `evals/autonomous-delivery/eval.json` and `scripts/lib/evals/deterministic-scenarios.ts`.
-- [ ] 03.3: Run `pnpm sync:indexes` and `pnpm format`.
-- [ ] 03.4: Run `shut-up-shakespeare` Pass 1 (`lint-copy.mjs --strict`) and Pass 2 self-review across all files in `playbooks/` and touched docs, then run `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm check:rules -- --diff origin/main --strict && pnpm check:staleness && pnpm format:check`.
+- [x] 03.1: Update `README.md`, `AGENTS.md`, `principles/README.md`, `skills/README.md`, `agents/README.md`, `rules/README.md`, and `docs/guide/{architecture-and-relationships,workflow-guide,maintenance}.md` to document and link `playbooks/`.
+- [x] 03.2: Add a deterministic playbook contract scenario in `evals/autonomous-delivery/eval.json` and `scripts/lib/evals/deterministic-scenarios.ts`.
+- [x] 03.3: Run `pnpm sync:indexes` and `pnpm format`.
+- [x] 03.4: Run `shut-up-shakespeare` Pass 1 (`lint-copy.mjs --strict`) and Pass 2 self-review across all files in `playbooks/` and touched docs, then run `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval && pnpm check:rules -- --diff origin/main --strict && pnpm check:staleness && pnpm format:check`.
 
 ## Verification
 

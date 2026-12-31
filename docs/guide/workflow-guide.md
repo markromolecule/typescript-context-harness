@@ -1,6 +1,6 @@
 # Feature Delivery Workflow Guide
 
-Once your skills are synced from the `.context-factory/` submodule, invoke them in your AI coding client using `/` or `$`. The workflow runs a **2-checkpoint automated loop** (`ADR-0018`) backed by hardened mechanical gates and 3-layer rule enforcement (`ADR-0019`).
+Once your skills are synced from the `.context-factory/` submodule, invoke them in your AI coding client using `/` or `$`. Guidance follows a clear triad: [`playbooks/`](../../playbooks/README.md) define **what/sequence**, [`principles/`](../../principles/README.md) define **why/judgement**, and [`skills/`](../../skills/README.md) define **how/execution**. The delivery workflow runs a **2-checkpoint automated loop** (`ADR-0018`) backed by hardened mechanical gates and 3-layer rule enforcement (`ADR-0019`).
 
 > **Navigation:** [Guides Hub (`README.md`)](./README.md) · [Submodule Setup](./submodule-setup.md) · [Architecture & Relationships](./architecture-and-relationships.md) · [Maintenance](./maintenance.md)
 
@@ -67,7 +67,7 @@ See the full handoff contract in [`skills/productivity/context/references/handof
 - **3-layer rule enforcement (`ADR-0019`):** `resolve-context.ts --checklist` injects rule bullets before coding, `pre-execute` verifies phase rule coverage, and `check-rules.ts` audits changed `.ts`/`.tsx` files in `/review`, `/verify`, and `pre-ship` (supporting audited `// rule-allow:<id> <reason>`).
 - **Root-Cause Brief & pre-gated verification (`ADR-0020`):** Every failure across `execute`, `test`, `review`, and `verify` requires a 4-line Root-Cause Brief before patching. `/verify` gates Playwright/Selenium and live probes on passing typecheck, tests, and `check-rules.ts`.
 - **Host & factory `pre-ship` parity:** Both host repos and `typescript-context-factory` run `check-gates.ts --gate pre-ship` (all phases `done`, Conventional Commits, zero secrets, `check-rules.ts`) and `archive-context.ts`; only `sync-indexes.ts` is factory-only.
-- **Token-efficient by design:** Artifacts link instead of copy (`CONTEXT-MAP.md` <= 60 lines, `CONTEXT.md` <= 120 lines, `ADR` <= 80 lines, `TASK.md` <= 70 lines, `SKILL.md` <= 80 lines and <= 450 words per `ADR-0021`).
+- **Token-efficient by design:** Artifacts link instead of copy (`CONTEXT-MAP.md` <= 60 lines, `CONTEXT.md` <= 120 lines, `ADR` <= 80 lines, `TASK.md` <= 70 lines, `SKILL.md` and `playbooks/*.md` <= 80 lines and <= 450 words per `ADR-0021` and `ADR-0022`).
 - **Dual-surface API documentation:** New/changed HTTP endpoints are documented in both OpenAPI 3.1 (Scalar/Swagger) and `docs/api/<domain>/<resource>.md` ([`rules/typescript/api/api-documentation.md`](../../rules/typescript/api/api-documentation.md)).
 - **Conventional Commits & PR titles:** Both commits and PR titles are audited against [`rules/global/git-commit.md`](../../rules/global/git-commit.md) before shipping.
 

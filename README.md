@@ -6,7 +6,7 @@ tags: [context-engineering, typescript, submodule, index]
 
 # TypeScript Context Factory
 
-A version-controlled, schema-validated **context engineering factory** for TypeScript repositories and AI coding agents (Claude Code, Codex, Cursor, Antigravity, Gemini CLI). It provides shared engineering principles, TypeScript rules, specialized agents, skills, templates, and drift checks.
+A version-controlled, schema-validated **context engineering factory** for TypeScript repositories and AI coding agents (Claude Code, Codex, Cursor, Antigravity, Gemini CLI). It organizes guidance into **playbooks** (what/sequence), **principles** (why/judgement), and **skills** (how/execution), backed by TypeScript rules, specialized agents, templates, and drift checks.
 
 **Designed to be mounted as a Git submodule at the top of your application repository (`.context-factory/`).**
 
@@ -53,9 +53,9 @@ Adaptive grilling runs only when blocking unknowns or forks exist. Approving Con
 Every top-level directory owns one responsibility, has its own schema-validated `README.md`, and is cross-checked by [`scripts/validate.ts`](scripts/validate.ts):
 
 ```text
-principles/ ◄──bi-link──► rules/ (global + TS domains) ──► agents/ ◄──bi-link──► skills/ ──► templates/ ──► docs/
-      ▲                          ▲                              ▲                       ▲                          ▲
-      └──────────────────────────┴──────── schemas/ + scripts/ + evals/ + .github/ ────┴──────────────────────────┘
+playbooks/ (what/sequence) ──► principles/ (why) ◄──bi-link──► rules/ ──► agents/ ◄──bi-link──► skills/ (how) ──► templates/ ──► docs/
+      ▲                            ▲                             ▲           ▲                       ▲                              ▲
+      └────────────────────────────┴──────────────────── schemas/ + scripts/ + evals/ + .github/ ────┴──────────────────────────────┘
 ```
 
 <!-- factory-index:start -->

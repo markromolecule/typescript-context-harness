@@ -8,10 +8,13 @@ import {
   checkPreShipGate,
   stampTaskApproval,
 } from "../gates/workflow-gates.ts";
+import { parseMarkdownFrontmatter } from "../parsers/frontmatter.ts";
+import { resolveContextForFiles } from "../routing/context-resolver.ts";
 import { checkTypeScriptRules } from "../rules/ts-rule-checker.ts";
 import { bootstrapHostRepository } from "../sync/host-bootstrap.ts";
 import { parseTargetList } from "../targets.ts";
 import { pathExists } from "../utils/fs.ts";
+import { validatePlaybookIntegrity } from "../validators/playbook-integrity.ts";
 
 export interface DeterministicScenarioResult {
   readonly passed: boolean;
@@ -679,6 +682,80 @@ async function verifyRootCauseAndProdChecks(
   });
 }
 
+async function verifyPlaybooksTriadAndAntiBloat(
+  factoryRoot: string,
+): Promise<DeterministicScenarioResult> {
+  const starterPlaybooks = [
+    "playbooks/feature-delivery.md",
+    "playbooks/bugfix-and-incident.md",
+    "playbooks/schema-migration.md",
+    "playbooks/refactor-and-hardening.md",
+  ];
+
+  const integrityResults = await Promise.all(
+    starterPlaybooks.map(async (relPath) => {
+      const fullPath = path.join(factoryRoot, relPath);
+      if (!(await pathExists(fullPath))) {
+        return { relPath, ok: false, count: 1 };
+      }
+      const raw = await readFile(fullPath, "utf8");
+      const parsed = parseMarkdownFrontmatter(raw);
+      if (!parsed.hasFrontmatter) {
+        return { relPath, ok: false, count: 1 };
+      }
+      const res = await validatePlaybookIntegrity(
+        factoryRoot,
+        relPath,
+        raw,
+        parsed.data,
+      );
+      return {
+        relPath,
+        ok: res.findings.length === 0,
+        count: res.findings.length,
+      };
+    }),
+  );
+
+  const integrityOk = integrityResults.every((item) => item.ok);
+  const dbResolved = await resolveContextForFiles({
+    factoryRoot,
+    files: [],
+    layers: ["database"],
+    includeAlways: false,
+  });
+  const routingOk =
+    dbResolved.playbooks.includes("playbooks/schema-migration.md") &&
+    dbResolved.playbooks.includes("playbooks/feature-delivery.md") &&
+    !dbResolved.playbooks.includes("playbooks/refactor-and-hardening.md");
+
+  return withTempDir("cf-eval-playbooks-", async (tempDir) => {
+    const hostDir = path.join(tempDir, "host-repo");
+    await mkdir(hostDir, { recursive: true });
+    await bootstrapHostRepository({
+      factoryRoot,
+      hostRoot: hostDir,
+      targets: parseTargetList("codex"),
+    });
+    const agentsContent = await readFile(
+      path.join(hostDir, "AGENTS.md"),
+      "utf8",
+    );
+    const hostOk =
+      agentsContent.includes("playbooks/` (what/sequence)") &&
+      agentsContent.includes("principles/` (why/judgement)") &&
+      agentsContent.includes("skills/` (how/execution)");
+
+    const ok = integrityOk && routingOk && hostOk;
+    return {
+      passed: ok,
+      details: ok
+        ? "All 4 starter playbooks passed integrity/anti-bloat checks, database routing matched schema-migration, and host AGENTS.md included the triad pointer."
+        : `playbooks scenario failed (integrityOk=${integrityOk}, routingOk=${routingOk}, hostOk=${hostOk}).`,
+    };
+  });
+}
+
 export const DETERMINISTIC_SCENARIO_VERIFIERS: Readonly<
   Record<string, DeterministicScenarioVerifier>
 > = {
@@ -699,4 +776,6 @@ export const DETERMINISTIC_SCENARIO_VERIFIERS: Readonly<
     verifyCircuitBreakerAndBranchGuard,
   "autonomous-delivery/verify-root-cause-and-prod-checks":
     verifyRootCauseAndProdChecks,
+  "autonomous-delivery/playbooks-triad-and-anti-bloat":
+    verifyPlaybooksTriadAndAntiBloat,
 };

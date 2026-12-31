@@ -31,7 +31,7 @@ pnpm format                                    # Format .ts, .md, and .json with
 pnpm format:check                              # Verify formatting without modifying files
 ```
 
-Scaffold an authored artifact with `pnpm new <kind> <name>`. Supported kinds are `skill`, `rule`, `agent`, `principle`, and `adr`; add `--domain <name>` to create a TypeScript rule under `rules/typescript/<name>/`. The command refuses existing targets and runs `pnpm sync:indexes` after creation. Review and replace each `TODO` and complete required cross-references before strict validation.
+Scaffold an authored artifact with `pnpm new <kind> <name>`. Supported kinds are `playbook`, `skill`, `rule`, `agent`, `principle`, and `adr`; add `--domain <name>` to create a TypeScript rule under `rules/typescript/<name>/`. The command refuses existing targets and runs `pnpm sync:indexes` after creation. Review and replace each `TODO` and complete required cross-references before strict validation.
 
 ---
 
@@ -41,6 +41,7 @@ Because [`index-integrity.ts`](../../scripts/lib/validators/index-integrity.ts) 
 
 | What You Changed                                    | Required Companion Updates                                                                                                                                                                                       |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| New playbook in `playbooks/`                        | Create via `pnpm new playbook <slug>`, stay <= 80 lines and <= 450 words with canonical H2 sections, plain writing, valid `owner`/`principles`/`skills` body parity (`ADR-0022`), then run `pnpm sync:indexes`   |
 | New principle in `principles/`                      | Match [`principles.schema.json`](../../schemas/principles.schema.json), link it in [`principles/README.md`](../../principles/README.md), and ensure every `appliesTo` TypeScript rule links back in `principles` |
 | New global rule in `rules/global/`                  | Match [`global-rule.schema.json`](../../schemas/global-rule.schema.json), register in an owner `AGENT.md` `rules:`, then run `pnpm sync:indexes`                                                                 |
 | New TypeScript rule in `rules/typescript/<domain>/` | Match [`typescript-rule.schema.json`](../../schemas/typescript-rule.schema.json), register in an owner `AGENT.md` `rules:`, then run `pnpm sync:indexes` (auto-syncs `principles/*.md` & READMEs)                |

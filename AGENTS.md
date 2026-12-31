@@ -27,5 +27,5 @@ Post-Plan (Checkpoint 2 ⏸): /execute (Phase 01..N: rules checklist + atomic co
 
 - **Overview & Guides:** [`README.md`](./README.md) · [`docs/guide/README.md`](./docs/guide/README.md) · [`docs/guide/workflow-guide.md`](./docs/guide/workflow-guide.md)
 - **Live State:** [`docs/context/CONTEXT-MAP.md`](./docs/context/CONTEXT-MAP.md) · [`docs/tasks/README.md`](./docs/tasks/README.md)
-- **Standards & Specs:** [`principles/README.md`](./principles/README.md) · [`rules/README.md`](./rules/README.md) · [`agents/README.md`](./agents/README.md) · [`skills/README.md`](./skills/README.md)
+- **Standards & Specs:** [`playbooks/README.md`](./playbooks/README.md) · [`principles/README.md`](./principles/README.md) · [`rules/README.md`](./rules/README.md) · [`agents/README.md`](./agents/README.md) · [`skills/README.md`](./skills/README.md)
 - **Full Verification:** `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm eval -- --skip-static && pnpm format:check`

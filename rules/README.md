@@ -24,4 +24,4 @@ Modular Markdown rules that translate canonical engineering principles into conc
 
 - **Root Index:** [Repository Overview](../README.md)
 - **Schema Contracts:** [`schemas/`](../schemas/README.md) (`global-rule.schema.json`, `typescript-rule.schema.json`)
-- **Consumed By:** [`agents/`](../agents/README.md) and [`skills/`](../skills/README.md) ([`review`](../skills/engineering/review/SKILL.md), [`refactor`](../skills/engineering/refactor/SKILL.md), [`test`](../skills/engineering/test/SKILL.md), [`ui-ux`](../skills/engineering/ui-ux/SKILL.md), [`ship`](../skills/productivity/ship/SKILL.md))
+- **Consumed By:** [`playbooks/`](../playbooks/README.md), [`agents/`](../agents/README.md), and [`skills/`](../skills/README.md) ([`review`](../skills/engineering/review/SKILL.md), [`refactor`](../skills/engineering/refactor/SKILL.md), [`test`](../skills/engineering/test/SKILL.md), [`ui-ux`](../skills/engineering/ui-ux/SKILL.md), [`ship`](../skills/productivity/ship/SKILL.md))
