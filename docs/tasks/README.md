@@ -12,31 +12,9 @@ Sequential, phased implementation plans (`TASK.md` + `01-*.md` … `0N-*.md`) sc
 
 <!-- factory-index:start -->
 
-| Entry                                                                                                                                        | Summary                                                                           |
-| -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| [`001-ui-ux-agent-design-system-2026-12-17/TASK.md`](001-ui-ux-agent-design-system-2026-12-17/TASK.md)                                       | UI/UX Agent, Design System Skill & DESIGN.md Template                             |
-| [`002-grill-context-agent-alignment-2026-12-17/TASK.md`](002-grill-context-agent-alignment-2026-12-17/TASK.md)                               | Enforcing grill-with-docs in context/adr & Core Agent Alignment                   |
-| [`003-cli-cleanup-and-script-automation-2026-12-17/TASK.md`](003-cli-cleanup-and-script-automation-2026-12-17/TASK.md)                       | CLI (app/) Cleanup & Script-Based CI/Cron Automation                              |
-| [`004-autonomous-delivery-pipeline-2026-12-18/TASK.md`](004-autonomous-delivery-pipeline-2026-12-18/TASK.md)                                 | Autonomous Post-Plan Delivery Pipeline (execute, test, review, ship)              |
-| [`005-db-devops-agents-and-api-docs-2026-12-18/TASK.md`](005-db-devops-agents-and-api-docs-2026-12-18/TASK.md)                               | DB & DevOps Agents, Hybrid Prisma/Kysely Rules & API Documentation Standard       |
-| [`006-ship-conventional-pr-title-2026-12-18/TASK.md`](006-ship-conventional-pr-title-2026-12-18/TASK.md)                                     | Strict Conventional Commit & PR Title Enforcement in ship                         |
-| [`007-readme-cross-links-and-submodule-guides-2026-12-18/TASK.md`](007-readme-cross-links-and-submodule-guides-2026-12-18/TASK.md)           | Interconnected READMEs, Cross-Reference Validation & Submodule-First Guides       |
-| [`008-deterministic-routing-and-graph-hardening-2026-12-18/TASK.md`](008-deterministic-routing-and-graph-hardening-2026-12-18/TASK.md)       | Deterministic Context Routing, Graph Hardening & Mechanical Gates                 |
-| [`009-context-workflow-guardrails-and-factory-sync-2026-12-18/TASK.md`](009-context-workflow-guardrails-and-factory-sync-2026-12-18/TASK.md) | Context Workflow Guardrails & Factory Sync Hardening                              |
-| [`010-ts-rule-routing-and-awareness-2026-12-19/TASK.md`](010-ts-rule-routing-and-awareness-2026-12-19/TASK.md)                               | Lightweight TypeScript Rule Routing & Agent Awareness                             |
-| [`011-context-reuse-turborepo-and-test-rigor-2026-12-20/TASK.md`](011-context-reuse-turborepo-and-test-rigor-2026-12-20/TASK.md)             | Context/Branch Reuse, Turborepo @packages Standard & Anti-Sugarcoating Test Rigor |
-| [`012-visible-content-layout-and-automation-2026-12-20/TASK.md`](012-visible-content-layout-and-automation-2026-12-20/TASK.md)               | Visible Content Layout & First-Wave Automation                                    |
-| [`013-factory-hardening-and-ts-standards-2026-12-20/TASK.md`](013-factory-hardening-and-ts-standards-2026-12-20/TASK.md)                     | Factory Hardening, Anti-Bloat Refactor, Friction Automation & Standard TS Rules   |
-| [`014-agent-driven-ship-workflow-2026-12-21/TASK.md`](014-agent-driven-ship-workflow-2026-12-21/TASK.md)                                     | Agent-Driven ship & Automated PR/CI Verification Workflow                         |
-| [`015-ui-ux-skill-and-design-template-2026-12-21/TASK.md`](015-ui-ux-skill-and-design-template-2026-12-21/TASK.md)                           | UI/UX Skill External Source Routing & Anti-Generic DESIGN.md                      |
-| [`016-ship-changelog-release-and-readme-fix-2026-12-21/TASK.md`](016-ship-changelog-release-and-readme-fix-2026-12-21/TASK.md)               | Ship Changelog & Opt-In Release Tagging + Root README Fix                         |
-| [`017-per-phase-atomic-commits-2026-12-21/TASK.md`](017-per-phase-atomic-commits-2026-12-21/TASK.md)                                         | Per-Phase Atomic Commits & Grouped PR Workflow                                    |
-| [`018-repo-copy-unslop-2026-12-29/TASK.md`](018-repo-copy-unslop-2026-12-29/TASK.md)                                                         | Repo-Wide Copy Unslop (shut-up-shakespeare)                                       |
-| [`019-harness-hardening-and-automated-loop-2026-12-30/TASK.md`](019-harness-hardening-and-automated-loop-2026-12-30/TASK.md)                 | Gate Hardening, 3-Layer Rule Checks, Hybrid Eval Runner & 2-Checkpoint Loop       |
-| [`020-to-ship-workflow-wrapper-2026-12-30/TASK.md`](020-to-ship-workflow-wrapper-2026-12-30/TASK.md)                                         | Add to-ship Workflow Wrapper Skill and Align Related Docs                         |
-| [`021-verify-skill-and-root-cause-rigor-2026-12-30/TASK.md`](021-verify-skill-and-root-cause-rigor-2026-12-30/TASK.md)                       | Add verify Skill, Root-Cause Protocol & Anti-Patch Static Rules                   |
-| [`022-production-skill-standards-and-unslop-2026-12-30/TASK.md`](022-production-skill-standards-and-unslop-2026-12-30/TASK.md)               | Standardize Production Skills, Unslop Copy & Enforce Quality Gates                |
-| [`023-playbooks-architecture-2026-12-31/TASK.md`](023-playbooks-architecture-2026-12-31/TASK.md)                                             | Add Top-Level Playbooks Layer, Triad Links, Routing, and Quality Gates            |
+| Entry                                    | Summary                                                               |
+| ---------------------------------------- | --------------------------------------------------------------------- |
+| [`2026-12/README.md`](2026-12/README.md) | Phased task plans created in `2026-12`, grouped by Sunday-start week. |
 
 <!-- factory-index:end -->
 

@@ -6,19 +6,19 @@ updated: YYYY-MM-DD
 
 # Context Map
 
-> **Token Budget:** Pointer index only (target ≤ 60 lines). Link to documents with 1-line summaries; never copy specs, ADRs, or source code here.
+> **Token Budget:** Active-only pointer index (target <= 60 lines). Move shipped contexts to [`ARCHIVE.md`](./ARCHIVE.md); accepted historical ADRs live in [`docs/adr/README.md`](../adr/README.md).
 
 ## Active Feature Contexts
 
-| Feature     | Status  | Context Brief                                                  | Task Plan                                                             | Task Branch           | Owner Agent |
-| ----------- | ------- | -------------------------------------------------------------- | --------------------------------------------------------------------- | --------------------- | ----------- |
-| `<feature>` | `draft` | [`<feature>-<date>/CONTEXT.md`](./<feature>-<date>/CONTEXT.md) | [`TASK.md`](../tasks/<task#>-<feature>-<date>/TASK.md) (once planned) | `feat/<task#>-<slug>` | `pm-agent`  |
+| Feature     | Status  | Context Brief                                           | ADRs                                                              | Task Plan                                                                               | Task Branch           | Owner Agent |
+| ----------- | ------- | ------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------- | ----------- |
+| `<feature>` | `draft` | [`CONTEXT.md`](./YYYY-MM/<sunday>/<feature>/CONTEXT.md) | [`ADR-0001`](../adr/YYYY-MM/<sunday>/ADR-0001-<slug>.md) (or `-`) | [`<task#>/TASK.md`](../tasks/YYYY-MM/<sunday>/<task#>-<feature>/TASK.md) (once planned) | `feat/<task#>-<slug>` | `pm-agent`  |
 
-## Architecture Decision Records (`docs/adr/`)
+## Active & Pending ADRs
 
-| ID         | Decision                 | Status     | ADR                                               | Related Feature |
-| ---------- | ------------------------ | ---------- | ------------------------------------------------- | --------------- |
-| `ADR-0001` | `<short decision title>` | `accepted` | [`ADR-0001-<slug>.md`](../adr/ADR-0001-<slug>.md) | `<feature>`     |
+| ID         | Decision                 | Status     | ADR                                                                | Related Feature |
+| ---------- | ------------------------ | ---------- | ------------------------------------------------------------------ | --------------- |
+| `ADR-0001` | `<short decision title>` | `accepted` | [`ADR-0001-<slug>.md`](../adr/YYYY-MM/<sunday>/ADR-0001-<slug>.md) | `<feature>`     |
 
 ## Key Codebase Pointers
 

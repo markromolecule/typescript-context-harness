@@ -134,10 +134,18 @@ test("scaffoldArtifact creates every supported artifact with its companions", as
       slug: "new-decision",
       date: "2026-12-20",
     });
-    assert.equal(adr.createdPaths[0], "docs/adr/ADR-0001-new-decision.md");
+    assert.equal(
+      adr.createdPaths[0],
+      "docs/adr/2026-12/2026-12-20/ADR-0001-new-decision.md",
+    );
+    const adrContent = await readFile(
+      path.join(rootDir, adr.createdPaths[0]!),
+      "utf8",
+    );
+    assert.match(adrContent, /ADR-0001: New Decision/);
     assert.match(
-      await readFile(path.join(rootDir, adr.createdPaths[0]!), "utf8"),
-      /ADR-0001: New Decision/,
+      adrContent,
+      /featureContext: \.\.\/\.\.\/\.\.\/context\/CONTEXT-MAP\.md/,
     );
   } finally {
     await rm(rootDir, { recursive: true, force: true });

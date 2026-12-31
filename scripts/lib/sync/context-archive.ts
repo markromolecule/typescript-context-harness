@@ -37,13 +37,33 @@ updated: ${date}
 
 # Archived Feature Contexts
 
-Completed and archived feature contexts moved out of [\`CONTEXT-MAP.md\`](./CONTEXT-MAP.md) so the active map stays ≤ 60 lines (ADR-0013).
+Completed and archived feature contexts moved out of [\`CONTEXT-MAP.md\`](./CONTEXT-MAP.md) so the active map stays <= 60 lines (ADR-0013, ADR-0023).
 
 ## Shipped & Archived Contexts
 
-| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
-| ------- | ------ | ------------- | --------- | ----------- | ----------- |
+| Feature | Status | Context Brief | ADRs | Task Plan | Task Branch | Owner Agent |
+| ------- | ------ | ------------- | ---- | --------- | ----------- | ----------- |
 `;
+
+function hasAdrColumn(markdown: string): boolean {
+  return /\|\s*Context Brief\s*\|\s*ADRs\s*\|/i.test(markdown);
+}
+
+function normalizeArchiveRow(row: string, targetHasAdrs: boolean): string {
+  const cells = row
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((cell) => cell.trim());
+  if (targetHasAdrs && cells.length === 6) {
+    return `| ${cells[0]} | ${cells[1]} | ${cells[2]} | \`-\` | ${cells[3]} | ${cells[4]} | ${cells[5]} |`;
+  }
+  if (!targetHasAdrs && cells.length === 7) {
+    return `| ${cells[0]} | ${cells[1]} | ${cells[2]} | ${cells[4]} | ${cells[5]} | ${cells[6]} |`;
+  }
+  return row;
+}
 
 function updateFrontmatterStatus(
   raw: string,
@@ -148,20 +168,26 @@ export async function archiveContextBrief(
     }
   }
 
-  const archiveRow =
-    extractedRow ??
-    `| \`${feature}\` | \`${status}\` | [\`${relativeFromContextDir.slice(2)}\`](${relativeFromContextDir}) | \`-\` | \`-\` | \`${owner}\` |`;
-
   const existingArchive = (await pathExists(archivePath))
     ? (await readFile(archivePath, "utf8")).replace(/\r\n/g, "\n")
     : ARCHIVE_HEADER(date);
+
+  const archiveUsesAdrColumn = hasAdrColumn(existingArchive);
+  const archiveRow =
+    extractedRow !== undefined
+      ? normalizeArchiveRow(extractedRow, archiveUsesAdrColumn)
+      : archiveUsesAdrColumn
+        ? `| \`${feature}\` | \`${status}\` | [\`${relativeFromContextDir.slice(2)}\`](${relativeFromContextDir}) | \`-\` | \`-\` | \`-\` | \`${owner}\` |`
+        : `| \`${feature}\` | \`${status}\` | [\`${relativeFromContextDir.slice(2)}\`](${relativeFromContextDir}) | \`-\` | \`-\` | \`${owner}\` |`;
 
   const archiveLines = existingArchive.trimEnd().split("\n");
   let replacedExisting = false;
   const nextArchiveLines = archiveLines.map((line) => {
     if (line.trim().startsWith("|") && line.includes(linkToken)) {
       replacedExisting = true;
-      return extractedRow ?? updateRowStatusCell(line, status);
+      return extractedRow !== undefined
+        ? normalizeArchiveRow(extractedRow, archiveUsesAdrColumn)
+        : updateRowStatusCell(line, status);
     }
     return line;
   });

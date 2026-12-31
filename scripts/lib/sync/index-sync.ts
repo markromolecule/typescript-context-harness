@@ -1,10 +1,15 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { FACTORY_LAYOUT } from "../config/layout.ts";
+import { WEEK_BUCKET_PATTERN } from "../docs/time-buckets.ts";
 import { collectIndexTargets } from "../loaders/index-targets.ts";
 import { parseMarkdownFrontmatter } from "../parsers/frontmatter.ts";
-import { replaceGeneratedIndexBlock } from "../utils/marked-index.ts";
+import {
+  GENERATED_INDEX_END,
+  GENERATED_INDEX_START,
+  replaceGeneratedIndexBlock,
+} from "../utils/marked-index.ts";
 import { getStringField } from "../utils/records.ts";
 
 export interface IndexSyncResult {
@@ -186,6 +191,98 @@ async function summarizeTarget(
   return summarizeFileContent(targetRel, loaded.content);
 }
 
+const MONTH_HUB_INDEX_PATTERN =
+  /^docs\/(adr|context|tasks)\/(\d{4}-\d{2})\/README\.md$/;
+
+type MonthHubSection = "adr" | "context" | "tasks";
+
+function isMonthHubSection(value: string): value is MonthHubSection {
+  return value === "adr" || value === "context" || value === "tasks";
+}
+
+function renderMonthHubSkeleton(
+  section: MonthHubSection,
+  month: string,
+): string {
+  const labels = {
+    adr: {
+      title: `ADRs (${month})`,
+      noun: "Architecture Decision Records",
+      parent: "../README.md",
+      parentLabel: "docs/adr/README.md",
+    },
+    context: {
+      title: `Feature Contexts (${month})`,
+      noun: "Feature context briefs",
+      parent: "../README.md",
+      parentLabel: "docs/context/README.md",
+    },
+    tasks: {
+      title: `Task Plans (${month})`,
+      noun: "Phased task plans",
+      parent: "../README.md",
+      parentLabel: "docs/tasks/README.md",
+    },
+  } as const;
+  const meta = labels[section];
+
+  return [
+    "---",
+    `title: "${meta.title}"`,
+    "type: index",
+    `tags: [docs, ${section}, ${month}]`,
+    "---",
+    "",
+    `# ${meta.title}`,
+    "",
+    `${meta.noun} created in \`${month}\`, grouped by Sunday-start week.`,
+    "",
+    "## Weekly Index",
+    "",
+    GENERATED_INDEX_START,
+    "",
+    "| Week | Entry | Summary |",
+    "| ---- | ----- | ------- |",
+    "",
+    GENERATED_INDEX_END,
+    "",
+    "## Connected To",
+    "",
+    `- **Parent Hub:** [\`${meta.parentLabel}\`](${meta.parent})`,
+    "- **Active Map:** [`CONTEXT-MAP.md`](../../context/CONTEXT-MAP.md)",
+    "",
+  ].join("\n");
+}
+
+function renderWeekGroupedIndexTable(
+  items: ReadonlyArray<{
+    readonly week: string;
+    readonly link: string;
+    readonly summary: string;
+  }>,
+): string {
+  const weekWidth = Math.max(
+    "Week".length,
+    ...items.map((item) => item.week.length),
+  );
+  const entryWidth = Math.max(
+    "Entry".length,
+    ...items.map((item) => item.link.length),
+  );
+  const summaryWidth = Math.max(
+    "Summary".length,
+    ...items.map((item) => item.summary.length),
+  );
+  return [
+    `| ${"Week".padEnd(weekWidth)} | ${"Entry".padEnd(entryWidth)} | ${"Summary".padEnd(summaryWidth)} |`,
+    `| ${"-".repeat(weekWidth)} | ${"-".repeat(entryWidth)} | ${"-".repeat(summaryWidth)} |`,
+    ...items.map(
+      (item) =>
+        `| ${item.week.padEnd(weekWidth)} | ${item.link.padEnd(entryWidth)} | ${item.summary.padEnd(summaryWidth)} |`,
+    ),
+  ].join("\n");
+}
+
 /**
  * Renders a single-source Markdown index table for `targets` relative to
  * `indexPath`, pulling summaries directly from target metadata/headings.
@@ -196,13 +293,26 @@ export async function renderIndexTable(
   targets: readonly string[],
 ): Promise<string> {
   const indexDir = path.posix.dirname(indexPath);
-  const items: Array<{ readonly link: string; readonly summary: string }> = [];
+  const isMonthHub = MONTH_HUB_INDEX_PATTERN.test(indexPath);
+  const items: Array<{
+    readonly week: string;
+    readonly link: string;
+    readonly summary: string;
+  }> = [];
 
   for (const target of targets) {
     const href = path.posix.relative(indexDir, target) || ".";
     const link = `[\`${href}\`](${href})`;
     const summary = escapeTableCell(await summarizeTarget(rootDir, target));
-    items.push({ link, summary });
+    const firstSegment = href.split("/")[0] ?? "";
+    const week = WEEK_BUCKET_PATTERN.test(firstSegment)
+      ? `\`${firstSegment}\``
+      : "`-`";
+    items.push({ week, link, summary });
+  }
+
+  if (isMonthHub) {
+    return renderWeekGroupedIndexTable(items);
   }
 
   const entryWidth = Math.max(
@@ -237,16 +347,44 @@ export async function syncRepositoryIndexes(
   const indexes = await collectIndexTargets(rootDir);
   const updatedPaths: string[] = [];
 
-  for (const [indexPath, targets] of indexes) {
+  // Sync deeper indexes (such as month hubs) before parent hubs so parent
+  // summaries always read freshly generated child READMEs in one pass.
+  const orderedIndexes = [...indexes.entries()].sort(
+    ([pathA], [pathB]) =>
+      pathB.split("/").length - pathA.split("/").length ||
+      pathA.localeCompare(pathB),
+  );
+
+  for (const [indexPath, targets] of orderedIndexes) {
     const absolutePath = path.resolve(rootDir, indexPath);
-    const original = await readFile(absolutePath, "utf8");
+    const loaded = await readFileOrKind(absolutePath);
+    let original: string;
+    let isNewMonthHub = false;
+
+    if (loaded.kind === "file") {
+      original = loaded.content;
+    } else {
+      const monthMatch = MONTH_HUB_INDEX_PATTERN.exec(indexPath);
+      if (monthMatch === null) {
+        continue;
+      }
+      const sectionCandidate = monthMatch[1] ?? "";
+      const month = monthMatch[2];
+      if (!isMonthHubSection(sectionCandidate) || month === undefined) {
+        continue;
+      }
+      original = renderMonthHubSkeleton(sectionCandidate, month);
+      isNewMonthHub = true;
+    }
+
     const table = await renderIndexTable(rootDir, indexPath, targets);
     const updated = replaceGeneratedIndexBlock(original, table);
-    if (updated === original) {
+    if (!isNewMonthHub && updated === original) {
       continue;
     }
     updatedPaths.push(indexPath);
     if (!dryRun) {
+      await mkdir(path.dirname(absolutePath), { recursive: true });
       await writeFile(absolutePath, updated, "utf8");
     }
   }

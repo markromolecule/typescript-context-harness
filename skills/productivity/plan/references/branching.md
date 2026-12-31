@@ -14,12 +14,12 @@ Examples: `feat/001-user-auth`, `fix/002-token-refresh`, `refactor/003-order-con
 
 ## Mode Selection
 
-| Current `HEAD` State                                              | Action                                                                                                                                              |
-| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Base branch** (`main` / `master` / `develop`)                   | **New Branch Mode:** Capture `target_branch` and `base_commit`, increment `<task#>`, and run `git checkout -b <type>/<task#>-<feature-slug>`.       |
-| **Unmerged `task_branch`** matching `CONTEXT.md` in `CONTEXT-MAP` | **Amend / Re-plan Mode:** Stay on `task_branch`; keep `target_branch`, `base_commit`, `<task#>`, and `done` phases intact; update remaining phases. |
-| **Unmerged feature branch** (separate new task)                   | **Stop and warn:** Never nest a new feature branch off an active branch. Confirm switching to fresh base first (or explicit stacked branch).        |
-| **Already-merged / stale feature branch**                         | **Stop and warn:** Branch from fresh `origin/<target_branch>` (`git checkout -b <type>/<task#>-<slug> origin/main`).                                |
+| Current `HEAD` State                                              | Action                                                                                                                                                                             |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Base branch** (`main` / `master` / `develop`)                   | **New Branch Mode:** Capture `target_branch` and `base_commit`, resolve the next `<task#>` via `doc-path.ts task <slug>`, and run `git checkout -b <type>/<task#>-<feature-slug>`. |
+| **Unmerged `task_branch`** matching `CONTEXT.md` in `CONTEXT-MAP` | **Amend / Re-plan Mode:** Stay on `task_branch`; keep `target_branch`, `base_commit`, `<task#>`, and `done` phases intact; update remaining phases.                                |
+| **Unmerged feature branch** (separate new task)                   | **Stop and warn:** Never nest a new feature branch off an active branch. Confirm switching to fresh base first (or explicit stacked branch).                                       |
+| **Already-merged / stale feature branch**                         | **Stop and warn:** Branch from fresh `origin/<target_branch>` (`git checkout -b <type>/<task#>-<slug> origin/main`).                                                               |
 
 ## Procedure (`plan`)
 

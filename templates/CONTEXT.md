@@ -5,7 +5,7 @@ status: draft # draft | grilling | ready | shipped | archived
 grill_status: pending # pending | completed | auto-clear | user-opted-out
 owner: pm-agent
 reviewers: [architect-agent]
-contextMap: ../CONTEXT-MAP.md
+contextMap: ../../../CONTEXT-MAP.md
 ---
 
 # Context: <Feature Name>
@@ -47,7 +47,7 @@ contextMap: ../CONTEXT-MAP.md
 ## 6. Linked Decisions & Supporting Docs
 
 - **ADRs:** _Link 1 row per decision; do not duplicate ADR rationale here._
-  - [`ADR-0001`](../../adr/ADR-0001-<slug>.md): `<1-line decision outcome>`
+  - [`ADR-0001`](../../../../adr/YYYY-MM/<sunday>/ADR-0001-<slug>.md): `<1-line decision outcome>`
 - **Supporting Docs (optional, create only when needed):**
   - [`./docs/glossary.md`](./docs/glossary.md): `<domain terms>`
 

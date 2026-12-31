@@ -1,7 +1,12 @@
-import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { FACTORY_LAYOUT } from "./config/layout.ts";
+import {
+  computeRelativeDocLink,
+  nextSequentialAdrId,
+  resolveSundayWeekBucket,
+} from "./docs/time-buckets.ts";
 import { pathExists } from "./utils/fs.ts";
 
 export type ArtifactKind =
@@ -32,16 +37,6 @@ function validateSlug(slug: string, field = "name"): void {
       `${field} must be lowercase kebab-case (received "${slug}").`,
     );
   }
-}
-
-async function nextAdrId(adrDir: string): Promise<string> {
-  const names = await readdir(adrDir).catch(() => [] as string[]);
-  const ids = names.flatMap((name) => {
-    const match = /^ADR-(\d{4})-/.exec(name);
-    return match?.[1] ? [Number(match[1])] : [];
-  });
-  const next = Math.max(0, ...ids) + 1;
-  return `ADR-${String(next).padStart(4, "0")}`;
 }
 
 async function makeFiles(
@@ -187,16 +182,21 @@ export async function scaffoldArtifact(
     );
   } else {
     const adrDir = path.resolve(rootDir, roots.docs, "adr");
-    const adrId = await nextAdrId(adrDir);
-    const adrPath = `${roots.docs}/adr/${adrId}-${slug}.md`;
+    const adrId = await nextSequentialAdrId(adrDir);
+    const bucket = resolveSundayWeekBucket(date);
+    const adrPath = `${roots.docs}/adr/${bucket.bucketRelPath}/${adrId}-${slug}.md`;
+    const contextMapRel = computeRelativeDocLink(
+      adrPath,
+      `${roots.docs}/context/CONTEXT-MAP.md`,
+    );
     const template = path.resolve(rootDir, roots.templates, "ADR.md");
     const adr = (await readFile(template, "utf8"))
       .replaceAll("ADR-NNNN", adrId)
       .replaceAll("<Short Decision Title>", title)
       .replaceAll("YYYY-MM-DD", date)
       .replace(
-        "../context/<feature>-<date>/CONTEXT.md",
-        "../context/CONTEXT-MAP.md",
+        /\.\.\/(?:\.\.\/)*context\/<feature>-<date>\/CONTEXT\.md|\.\.\/(?:\.\.\/)*context\/YYYY-MM\/<sunday>\/<feature>\/CONTEXT\.md/,
+        contextMapRel,
       );
     files.set(adrPath, adr);
   }

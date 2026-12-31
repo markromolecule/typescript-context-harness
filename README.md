@@ -90,6 +90,7 @@ pnpm test                 # Run zero-dependency node:test unit tests for scripts
 pnpm validate:strict      # Enforce schemas, integrity, body parity, rule coverage & README links
 pnpm sync:indexes         # Auto-sync rule↔principle cross-references & single-source README indexes
 pnpm resolve:context      # Resolve minimal rules (--checklist for inline bullets) & specialists
+pnpm doc:path             # Resolve Sunday-week bucket path (YYYY-MM/<sunday>/) and next ID
 pnpm approve:task         # Stamp SHA-256 plan_hash (and optional HMAC) approval receipt in TASK.md
 pnpm check:gates          # Run hardened pre-plan / pre-execute / pre-ship workflow gates
 pnpm check:rules          # Audit changed TypeScript files against static rules/typescript/ checks

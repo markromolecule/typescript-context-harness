@@ -6,7 +6,7 @@ tags: [scripts, automation, typescript]
 
 # Scripts (`scripts/`)
 
-Zero-build native TypeScript maintenance, routing, sync, and gate scripts executed directly by Node.js (`>= 22.18.0`), type-checked via `pnpm typecheck`, and unit-tested via `pnpm test` (`node --test`). See [`ADR-0003`](../docs/adr/ADR-0003-scripts-automation-and-cli-removal.md), [`ADR-0008`](../docs/adr/ADR-0008-deterministic-context-routing-and-graph-contracts.md), and [`ADR-0012`](../docs/adr/ADR-0012-single-source-agents-and-graph-sync.md).
+Zero-build native TypeScript maintenance, routing, sync, and gate scripts executed directly by Node.js (`>= 22.18.0`), type-checked via `pnpm typecheck`, and unit-tested via `pnpm test` (`node --test`). See [`ADR-0003`](../docs/adr/2026-12/2026-12-13/ADR-0003-scripts-automation-and-cli-removal.md), [`ADR-0008`](../docs/adr/2026-12/2026-12-13/ADR-0008-deterministic-context-routing-and-graph-contracts.md), and [`ADR-0012`](../docs/adr/2026-12/2026-12-20/ADR-0012-single-source-agents-and-graph-sync.md).
 
 ## Scripts, Modules & Tests
 
@@ -22,8 +22,10 @@ Zero-build native TypeScript maintenance, routing, sync, and gate scripts execut
 | [`check-rules.ts`](check-rules.ts)                                                   | Audit changed TypeScript files against high-signal rules/typescript/ checks                                                              |
 | [`check-staged.ts`](check-staged.ts)                                                 | TypeScript script module                                                                                                                 |
 | [`check-staleness.ts`](check-staleness.ts)                                           | Detect expired principle reviewAfter dates and stalled CONTEXT.md briefs                                                                 |
+| [`doc-path.ts`](doc-path.ts)                                                         | Resolve Sunday-start month/week paths and relative links for context, task, and ADR docs                                                 |
 | [`hooks-install.ts`](hooks-install.ts)                                               | TypeScript script module                                                                                                                 |
 | [`lib/config/layout.ts`](lib/config/layout.ts)                                       | Canonical authored roots, generated skill destinations, and release inputs.                                                              |
+| [`lib/docs/time-buckets.ts`](lib/docs/time-buckets.ts)                               | Matches `YYYY-MM` month bucket folder names.                                                                                             |
 | [`lib/evals/deterministic-scenarios.ts`](lib/evals/deterministic-scenarios.ts)       | TypeScript script module                                                                                                                 |
 | [`lib/evals/eval-runner.ts`](lib/evals/eval-runner.ts)                               | Executes all discovered `evals/<suite>/eval.json` suites in deterministic mode (zero API keys) or live external CLI `--runner` mode,...  |
 | [`lib/gates/approval-receipt.ts`](lib/gates/approval-receipt.ts)                     | Extracts unique declared phase file paths (`01-*.md`, `02-*.md`, ...) linked from a `TASK.md` body in document order.                    |
@@ -59,7 +61,7 @@ Zero-build native TypeScript maintenance, routing, sync, and gate scripts execut
 | [`lib/utils/records.ts`](lib/utils/records.ts)                                       | Safely reads a string property from an unvalidated `unknown` record without casting, returning `undefined` when the key is absent or...  |
 | [`lib/validators/agent-integrity.ts`](lib/validators/agent-integrity.ts)             | Runs structural integrity checks on a single-source `agents/<name>/AGENT.md` (ADR-0012): validates frontmatter `rules:` path existenc... |
 | [`lib/validators/agent-skill-links.ts`](lib/validators/agent-skill-links.ts)         | Enforces bidirectional consistency between `agents/<name>/AGENT.md` (`skills` and `consultedSkills`) and `skills/` (`SKILL.md` agent...  |
-| [`lib/validators/context-map-integrity.ts`](lib/validators/context-map-integrity.ts) | Validates `docs/context/CONTEXT-MAP.md` (active contexts) and optional `docs/context/ARCHIVE.md` (shipped/archived contexts) as the c... |
+| [`lib/validators/context-map-integrity.ts`](lib/validators/context-map-integrity.ts) | Validates `docs/context/CONTEXT-MAP.md` (active contexts), `ARCHIVE.md` (shipped/archived contexts), recursive `ADR-*.md` registry co... |
 | [`lib/validators/cross-references.ts`](lib/validators/cross-references.ts)           | TypeScript script module                                                                                                                 |
 | [`lib/validators/document-validators.ts`](lib/validators/document-validators.ts)     | Tracks bidirectional references collected while validating individual files so graph-level integrity checks can run once all document... |
 | [`lib/validators/index-integrity.ts`](lib/validators/index-integrity.ts)             | Enforces repository-wide index completeness, required category-hub presence, `.github/README.md` shadowing protection,...                |
@@ -87,6 +89,7 @@ Zero-build native TypeScript maintenance, routing, sync, and gate scripts execut
 | [`tests/playbook-integrity.test.ts`](tests/playbook-integrity.test.ts)               | Unit tests: validatePlaybookIntegrity passes valid canonical playbook with triad parity                                                  |
 | [`tests/scaffolding.test.ts`](tests/scaffolding.test.ts)                             | Unit tests: scaffoldArtifact creates every supported artifact with its companions                                                        |
 | [`tests/skill-integrity.test.ts`](tests/skill-integrity.test.ts)                     | Unit tests: validateSkillIntegrity passes valid canonical skill and ignores code/URL literals                                            |
+| [`tests/time-buckets.test.ts`](tests/time-buckets.test.ts)                           | Unit tests: resolveSundayWeekBucket maps Sunday, mid-week, and year-boundary dates accurately in UTC                                     |
 | [`tests/ts-rule-checker.test.ts`](tests/ts-rule-checker.test.ts)                     | Unit tests: checkTypeScriptSource flags high-signal violations across type-safety, catch, boundaries, and secrets                        |
 | [`tests/workflow-gates.test.ts`](tests/workflow-gates.test.ts)                       | Unit tests: isConventionalCommitSubject enforces rules/global/git-commit.md                                                              |
 | [`validate.ts`](validate.ts)                                                         | Validate schemas, frontmatter, skills, agents, evals, and cross-references                                                               |

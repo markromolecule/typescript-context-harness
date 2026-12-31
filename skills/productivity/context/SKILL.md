@@ -20,7 +20,7 @@ Build a lean, evidence-backed `CONTEXT.md` as Stage 1 of [`to-ship`](../to-ship/
 
 1. **Detect mode and scaffold (`status: draft`, `grill_status: pending`):** Check `git symbolic-ref --quiet --short HEAD` and `docs/context/CONTEXT-MAP.md`:
    - **Amend Mode:** On an unmerged active task branch in `CONTEXT-MAP.md`, update the existing `CONTEXT.md` in place (`status: grilling`) for the delta unless the user asks for a new feature.
-   - **New Mode:** On a base branch (`main`/`master`/`develop`), create `docs/context/<feature>-<date>/CONTEXT.md` from [`templates/CONTEXT.md`](../../../templates/CONTEXT.md) and register it in `docs/context/CONTEXT-MAP.md` ([`templates/CONTEXT-MAP.md`](../../../templates/CONTEXT-MAP.md)).
+   - **New Mode:** On a base branch (`main`/`master`/`develop`), run `node <factory>/scripts/doc-path.ts context <slug>` to resolve `docs/context/YYYY-MM/<sunday>/<slug>/CONTEXT.md`, scaffold from [`templates/CONTEXT.md`](../../../templates/CONTEXT.md), and add a row to active-only `docs/context/CONTEXT-MAP.md` ([`templates/CONTEXT-MAP.md`](../../../templates/CONTEXT-MAP.md)).
 2. **Ground with pointers:** Inspect only relevant codebase paths and record facts as `path:line` pointers (never paste files). List goal, actors, scope, non-goals, scenarios, and open unknowns.
 3. **Run adaptive grill (`ADR-0018`):** If blocking unknowns or forks exist, hand off to [`grill-with-docs`](../../engineering/grill-with-docs/SKILL.md) (`⏸` stop-and-wait). If zero unknowns or forks exist, set `grill_status: auto-clear` (or `user-opted-out` on opt-out).
 4. **Route forks to `adr` (`⏸`):** For any material architectural fork, invoke [`adr`](../adr/SKILL.md) (`status: proposed`) and wait for user approval (`status: accepted`). Link accepted ADRs in 1 line in `CONTEXT.md` and `CONTEXT-MAP.md`.
@@ -28,5 +28,5 @@ Build a lean, evidence-backed `CONTEXT.md` as Stage 1 of [`to-ship`](../to-ship/
 
 ## Output & Guards
 
-- **Outputs:** `docs/context/CONTEXT-MAP.md` (`<= 60` lines) and `docs/context/<feature>-<date>/CONTEXT.md` (`<= 120` lines).
+- **Outputs:** Active-only `docs/context/CONTEXT-MAP.md` (`<= 60` lines) and `docs/context/YYYY-MM/<sunday>/<slug>/CONTEXT.md` (`<= 120` lines).
 - **Guards:** Never self-answer open unknowns, copy ADR bodies into `CONTEXT.md`, or include implementation task breakdowns.

@@ -2,7 +2,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 import { FACTORY_LAYOUT } from "../config/layout.ts";
-import { listFlatMarkdownFiles } from "../loaders/document-discovery.ts";
+import { MONTH_BUCKET_PATTERN } from "../docs/time-buckets.ts";
+import { listImmediateSubdirectories } from "../loaders/document-discovery.ts";
 import { parseMarkdownFrontmatter } from "../parsers/frontmatter.ts";
 import type {
   DocumentValidationResult,
@@ -18,10 +19,52 @@ import {
 const DOCS_DIR = FACTORY_LAYOUT.roots.docs;
 const ARCHIVED_STATUSES = new Set(["shipped", "archived"]);
 
+async function collectAdrIndexLinks(
+  rootDir: string,
+  adrDir: string,
+): Promise<Set<string>> {
+  const indexed = new Set<string>();
+  const indexCandidates: string[] = [];
+  const rootAdrReadme = path.join(adrDir, "README.md");
+  if (await pathExists(rootAdrReadme)) {
+    indexCandidates.push(rootAdrReadme);
+  }
+  const subdirs = await listImmediateSubdirectories(adrDir);
+  for (const subdir of subdirs) {
+    if (!MONTH_BUCKET_PATTERN.test(subdir)) {
+      continue;
+    }
+    const monthReadme = path.join(adrDir, subdir, "README.md");
+    if (await pathExists(monthReadme)) {
+      indexCandidates.push(monthReadme);
+    }
+  }
+
+  const linkSets = await Promise.all(
+    indexCandidates.map(async (fullPath) => {
+      const relPath = toPosixRelative(rootDir, fullPath);
+      const findings: SchemaFinding[] = [];
+      return collectValidatedRelativeLinks(
+        rootDir,
+        relPath,
+        await readFile(fullPath, "utf8"),
+        "/adr-index/links",
+        findings,
+      );
+    }),
+  );
+  for (const linkSet of linkSets) {
+    for (const target of linkSet) {
+      indexed.add(target);
+    }
+  }
+  return indexed;
+}
+
 /**
- * Validates `docs/context/CONTEXT-MAP.md` (active contexts) and optional
- * `docs/context/ARCHIVE.md` (shipped/archived contexts) as the combined
- * registry for all `CONTEXT.md` briefs and accepted `ADR-*.md` records (ADR-0013).
+ * Validates `docs/context/CONTEXT-MAP.md` (active contexts), `ARCHIVE.md`
+ * (shipped/archived contexts), recursive `ADR-*.md` registry coverage, and
+ * 1-to-1 `TASK.md -> CONTEXT.md` / `ADR -> featureContext` cross-links.
  */
 export async function checkContextMapIntegrity(
   rootDir: string,
@@ -84,12 +127,18 @@ export async function checkContextMapIntegrity(
     path.resolve(rootDir, DOCS_DIR, "context"),
     (name) => name === "CONTEXT.md",
   );
-  for (const fullPath of contextFiles) {
-    const relPath = toPosixRelative(rootDir, fullPath);
-    const parsed = parseMarkdownFrontmatter(await readFile(fullPath, "utf8"));
-    const status = parsed.hasFrontmatter
-      ? getStringField(parsed.data, "status")
-      : undefined;
+  const contextRecords = await Promise.all(
+    contextFiles.map(async (fullPath) => {
+      const relPath = toPosixRelative(rootDir, fullPath);
+      const parsed = parseMarkdownFrontmatter(await readFile(fullPath, "utf8"));
+      const status = parsed.hasFrontmatter
+        ? getStringField(parsed.data, "status")
+        : undefined;
+      return { relPath, status };
+    }),
+  );
+
+  for (const { relPath, status } of contextRecords) {
     const inActive = activeLinks.has(relPath);
     const inArchive = archiveLinks.has(relPath);
 
@@ -128,27 +177,93 @@ export async function checkContextMapIntegrity(
     }
   }
 
-  const adrFiles = await listFlatMarkdownFiles(
-    path.resolve(rootDir, DOCS_DIR, "adr"),
+  const adrDir = path.resolve(rootDir, DOCS_DIR, "adr");
+  const [adrFiles, adrIndexLinks] = await Promise.all([
+    walkFiles(
+      adrDir,
+      (name) => name.startsWith("ADR-") && name.endsWith(".md"),
+    ),
+    collectAdrIndexLinks(rootDir, adrDir),
+  ]);
+
+  const adrRecords = await Promise.all(
+    adrFiles.map(async (fullPath) => {
+      const relPath = toPosixRelative(rootDir, fullPath);
+      const parsed = parseMarkdownFrontmatter(await readFile(fullPath, "utf8"));
+      const status = parsed.hasFrontmatter
+        ? getStringField(parsed.data, "status")
+        : undefined;
+      const featureContext = parsed.hasFrontmatter
+        ? getStringField(parsed.data, "featureContext")
+        : undefined;
+      let featureContextValid = true;
+      if (featureContext !== undefined && featureContext.trim().length > 0) {
+        const resolved = path.resolve(
+          path.dirname(fullPath),
+          featureContext.trim(),
+        );
+        featureContextValid = await pathExists(resolved);
+      }
+      return { relPath, status, featureContext, featureContextValid };
+    }),
   );
-  for (const fullPath of adrFiles) {
-    const relPath = toPosixRelative(rootDir, fullPath);
-    if (!path.basename(relPath).startsWith("ADR-")) {
-      continue;
-    }
-    const parsed = parseMarkdownFrontmatter(await readFile(fullPath, "utf8"));
-    const status = parsed.hasFrontmatter
-      ? getStringField(parsed.data, "status")
-      : undefined;
+
+  for (const {
+    relPath,
+    status,
+    featureContext,
+    featureContextValid,
+  } of adrRecords) {
     if (
       status === "accepted" &&
       !activeLinks.has(relPath) &&
-      !archiveLinks.has(relPath)
+      !archiveLinks.has(relPath) &&
+      !adrIndexLinks.has(relPath)
     ) {
       recordValidationFinding(
         contextIndexDoc,
         "/context-map/completeness",
-        `Accepted ADR "${relPath}" is not linked in "${contextMapRel}" or "${archiveRel}".`,
+        `Accepted ADR "${relPath}" is not linked in "${contextMapRel}", "${archiveRel}", or docs/adr indexes.`,
+      );
+    }
+    if (!featureContextValid && featureContext !== undefined) {
+      recordValidationFinding(
+        contextIndexDoc,
+        "/adr/traceability",
+        `ADR "${relPath}" featureContext "${featureContext}" does not resolve to an existing file.`,
+      );
+    }
+  }
+
+  const tasksDir = path.resolve(rootDir, DOCS_DIR, "tasks");
+  const taskFiles = await walkFiles(tasksDir, (name) => name === "TASK.md");
+  const taskRecords = await Promise.all(
+    taskFiles.map(async (fullPath) => {
+      const relPath = toPosixRelative(rootDir, fullPath);
+      const parsed = parseMarkdownFrontmatter(await readFile(fullPath, "utf8"));
+      const contextBrief = parsed.hasFrontmatter
+        ? getStringField(parsed.data, "context_brief")
+        : undefined;
+      let contextBriefValid = true;
+      if (contextBrief !== undefined && contextBrief.trim().length > 0) {
+        const resolved = path.resolve(
+          path.dirname(fullPath),
+          contextBrief.trim(),
+        );
+        contextBriefValid = await pathExists(resolved);
+      }
+      return { relPath, contextBrief, contextBriefValid };
+    }),
+  );
+
+  const tasksIndexDoc =
+    docsByPath.get(`${DOCS_DIR}/tasks/README.md`) ?? contextIndexDoc;
+  for (const { relPath, contextBrief, contextBriefValid } of taskRecords) {
+    if (!contextBriefValid && contextBrief !== undefined) {
+      recordValidationFinding(
+        tasksIndexDoc,
+        "/tasks/traceability",
+        `Task "${relPath}" context_brief "${contextBrief}" does not resolve to an existing file.`,
       );
     }
   }

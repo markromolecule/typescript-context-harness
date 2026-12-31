@@ -20,7 +20,7 @@ tags: [task]
 
 ## 1. Context & Decisions (Source of Truth)
 
-- **Context Map:** [`CONTEXT-MAP.md`](../../context/CONTEXT-MAP.md)
+- **Context Map:** [`CONTEXT-MAP.md`](../../../../context/CONTEXT-MAP.md)
 - **Feature Context:** [`CONTEXT.md`]({{context_brief_path}})
 - **Accepted ADRs:** {{adr_links_or_none}}
 - **Governing Rules & Principles:** {{rule_and_principle_links}}

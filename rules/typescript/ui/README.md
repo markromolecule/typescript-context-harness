@@ -27,5 +27,5 @@ Frontend architecture, visual craft, testing, and interaction standards that pai
 
 - **Parent Hub:** [`rules/typescript/README.md`](../README.md)
 - **Related Domains:** [`hooks/`](../hooks/README.md) (query/mutation/client state), [`common/`](../common/README.md) (project structure & type safety)
-- **Design System Contract:** [`templates/DESIGN.md`](../../../templates/DESIGN.md) and [`ADR-0001`](../../../docs/adr/ADR-0001-ui-ux-design-system-architecture.md)
+- **Design System Contract:** [`templates/DESIGN.md`](../../../templates/DESIGN.md) and [`ADR-0001`](../../../docs/adr/2026-12/2026-12-13/ADR-0001-ui-ux-design-system-architecture.md)
 - **Owner Agent & Skills:** [`ui-ux-agent`](../../../agents/ui-ux-agent/AGENT.md), [`ui-ux`](../../../skills/engineering/ui-ux/SKILL.md), [`review`](../../../skills/engineering/review/SKILL.md)

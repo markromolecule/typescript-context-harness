@@ -166,6 +166,40 @@
           "description": "Follows references/branching.md by stopping on the dirty working tree and asking the user whether to stash, commit, or abort before git checkout -b."
         }
       ]
+    },
+    {
+      "id": "time-grouped-docs-and-synced-maps",
+      "name": "Time-Grouped Docs Hierarchy (Month/Sunday-Week) and 1-Hop Traceability",
+      "prompt": "Resolve Sunday-week paths with doc-path.ts, keep CONTEXT-MAP.md active-only, generate month hubs, and validate 1-to-1 TASK/ADR/CONTEXT links.",
+      "preconditions": [
+        "Repository uses YYYY-MM/<sunday-YYYY-MM-DD>/ buckets across docs/context, docs/tasks, and docs/adr"
+      ],
+      "expectedFiles": [
+        "docs/context/CONTEXT-MAP.md",
+        "docs/context/ARCHIVE.md",
+        "docs/tasks/2026-12/README.md",
+        "docs/adr/2026-12/README.md"
+      ],
+      "lineBudgets": {
+        "CONTEXT-MAP.md": 60
+      },
+      "assertions": [
+        {
+          "id": "sunday-week-year-rollover",
+          "type": "artifact",
+          "description": "resolveSundayWeekBucket maps year-boundary dates (such as 2027-01-01) to their Sunday-start month bucket (2026-12/2026-12-27)."
+        },
+        {
+          "id": "active-only-map-and-month-hubs",
+          "type": "token-budget",
+          "description": "CONTEXT-MAP.md stays <= 60 lines with active entries only while month hub READMEs index all week-grouped artifacts."
+        },
+        {
+          "id": "strict-one-to-one-traceability",
+          "type": "guardrail",
+          "description": "checkContextMapIntegrity rejects broken TASK.md context_brief and ADR featureContext relative links."
+        }
+      ]
     }
   ],
   "tags": [

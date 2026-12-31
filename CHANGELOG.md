@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Time-grouped documentation hierarchy (`YYYY-MM/<sunday-YYYY-MM-DD>/`, Sunday-start weeks) across `docs/context/`, `docs/tasks/`, and `docs/adr/`, deterministic [`scripts/doc-path.ts`](./scripts/doc-path.ts) (`pnpm doc:path`), and generated month-hub READMEs (`docs/{adr,context,tasks}/YYYY-MM/README.md`) via `pnpm sync:indexes` (`ADR-0023`).
+- Strict 1-to-1 traceability validation (`TASK.md` `context_brief` and `ADR` `featureContext` link checks) in [`scripts/lib/validators/context-map-integrity.ts`](./scripts/lib/validators/context-map-integrity.ts), 7-column `ADRs` linking in `ARCHIVE.md`, and deterministic eval scenario `time-grouped-docs-and-synced-maps` (`13` total).
 - Top-level [`playbooks/`](./playbooks/README.md) layer (`what/sequence`) with 4 starter playbooks (`feature-delivery`, `bugfix-and-incident`, `schema-migration`, `refactor-and-hardening`), [`schemas/playbook.schema.json`](./schemas/playbook.schema.json), and [`scripts/lib/validators/playbook-integrity.ts`](./scripts/lib/validators/playbook-integrity.ts) enforcing `<= 80` lines, `<= 450` words, canonical sections, triad body-link parity, and built-in plain-writing lint (`ADR-0022`).
 - Playbook context routing (`PLAYBOOKS:` output in `resolve-context.ts`), `pnpm new playbook <slug>` scaffolding, host `AGENTS.md` triad pointer in `bootstrap-host.ts`, and deterministic eval scenario `playbooks-triad-and-anti-bloat` (`12` total).
 - Mechanical skill quality gates in [`schemas/skill.schema.json`](./schemas/skill.schema.json) and [`scripts/lib/validators/skill-integrity.ts`](./scripts/lib/validators/skill-integrity.ts): `<= 80` lines, `<= 450` words, required `tags`, canonical sections, `openai.yaml` caps, and built-in plain-writing lint (`ADR-0021`).
@@ -27,6 +29,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Migrated all existing tasks (`001..024`), feature contexts, and ADRs (`ADR-0001..0023`) into Sunday-week buckets, slimmed [`docs/context/CONTEXT-MAP.md`](./docs/context/CONTEXT-MAP.md) to active-only, and aligned `context`, `adr`, `plan`, templates, guides, and `host-bootstrap.ts` with `doc-path.ts` (`ADR-0023`).
 - Extracted shared plain-writing and Markdown helpers into [`scripts/lib/validators/plain-writing.ts`](./scripts/lib/validators/plain-writing.ts) reused by both `skill-integrity.ts` and `playbook-integrity.ts`, and cross-linked the `playbooks` / `principles` / `skills` triad across hub READMEs and developer guides (`ADR-0022`).
 - Standardized and unslopped all 12 skills, 9 reference docs, and 12 `agents/openai.yaml` files under `ADR-0021` and `shut-up-shakespeare`, cutting `SKILL.md` word count by 47% and updating `pnpm new skill`.
 - Strengthened [`execute`](./skills/productivity/execute/SKILL.md), [`test`](./skills/engineering/test/SKILL.md), [`review`](./skills/engineering/review/SKILL.md), and [`verify`](./skills/engineering/verify/SKILL.md) with a 4-line Root-Cause Brief before patching and banned symptom-masking fixes (`ADR-0020`).
