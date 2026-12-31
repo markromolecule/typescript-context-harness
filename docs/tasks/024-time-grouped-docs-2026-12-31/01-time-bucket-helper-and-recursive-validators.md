@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "01"
 task_branch: "feat/024-time-grouped-docs"
 base_commit: "2230380"
-status: planned
+status: done
 commit: ""
 created: "2026-12-31"
 tags: [task, phase, docs, scripts, validators]
@@ -37,11 +37,11 @@ tags: [task, phase, docs, scripts, validators]
 
 ## Tasks
 
-- [ ] 01.1: Implement `scripts/lib/docs/time-buckets.ts`, `scripts/doc-path.ts`, and add `"doc:path"` in `package.json`.
-- [ ] 01.2: Update `context-map-integrity.ts` for recursive ADR discovery, active-only `CONTEXT-MAP.md` compatibility, and 1-to-1 `TASK -> CONTEXT` / `ADR -> CONTEXT` link validation.
-- [ ] 01.3: Update `index-targets.ts` and `index-sync.ts` for automatic month-hub README generation (`YYYY-MM/README.md`) grouped by Sunday week.
-- [ ] 01.4: Update `scaffolding.ts` (bucketed ADR creation + recursive ID) and `context-archive.ts` (7-column `ADRs` support).
-- [ ] 01.5: Add `scripts/tests/time-buckets.test.ts`, update `scaffolding.test.ts` and `context-archive.test.ts`, sync `scripts/README.md`, and run verification checks.
+- [x] 01.1: Implement `scripts/lib/docs/time-buckets.ts`, `scripts/doc-path.ts`, and add `"doc:path"` in `package.json`.
+- [x] 01.2: Update `context-map-integrity.ts` for recursive ADR discovery, active-only `CONTEXT-MAP.md` compatibility, and 1-to-1 `TASK -> CONTEXT` / `ADR -> CONTEXT` link validation.
+- [x] 01.3: Update `index-targets.ts` and `index-sync.ts` for automatic month-hub README generation (`YYYY-MM/README.md`) grouped by Sunday week.
+- [x] 01.4: Update `scaffolding.ts` (bucketed ADR creation + recursive ID) and `context-archive.ts` (7-column `ADRs` support).
+- [x] 01.5: Add `scripts/tests/time-buckets.test.ts`, update `scaffolding.test.ts` and `context-archive.test.ts`, sync `scripts/README.md`, and run verification checks.
 
 ## Verification
 

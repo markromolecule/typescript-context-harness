@@ -276,7 +276,7 @@ test("archiveContextBrief writes hyphen placeholders when CONTEXT-MAP has no act
     );
     assert.match(
       archiveRaw,
-      /\| `orphan` \| `shipped` \| \[`orphan-2026-12-29\/CONTEXT\.md`\]\(\.\/orphan-2026-12-29\/CONTEXT\.md\) \| `-` \| `-` \| `pm-agent` \|/,
+      /\| `orphan` \| `shipped` \| \[`orphan-2026-12-29\/CONTEXT\.md`\]\(\.\/orphan-2026-12-29\/CONTEXT\.md\) \| `-` \| `-` \| `-` \| `pm-agent` \|/,
     );
     assert.doesNotMatch(archiveRaw, /—/);
   } finally {

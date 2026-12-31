@@ -24,6 +24,7 @@
     "bootstrap:host": "node scripts/bootstrap-host.ts",
     "sync:indexes": "node scripts/sync-indexes.ts",
     "archive:context": "node scripts/archive-context.ts",
+    "doc:path": "node scripts/doc-path.ts",
     "new": "node scripts/new.ts",
     "hooks:install": "node scripts/hooks-install.ts",
     "package:release": "node scripts/package-release.ts",

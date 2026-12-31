@@ -1,6 +1,7 @@
 import path from "node:path";
 
 import { FACTORY_LAYOUT } from "../config/layout.ts";
+import { MONTH_BUCKET_PATTERN } from "../docs/time-buckets.ts";
 import {
   listAgentSpecFiles,
   listEvalJsonFiles,
@@ -164,28 +165,94 @@ export async function collectIndexTargets(
     `${roots.docs}/guide`,
     `${roots.docs}/tasks`,
   ]);
-  const adrFiles = await listFlatMarkdownFiles(
-    path.resolve(rootDir, roots.docs, "adr"),
+  const adrRoot = path.resolve(rootDir, roots.docs, "adr");
+  const adrMonths = (await listImmediateSubdirectories(adrRoot)).filter((dir) =>
+    MONTH_BUCKET_PATTERN.test(dir),
   );
-  add(
-    `${roots.docs}/adr/README.md`,
-    adrFiles
+  if (adrMonths.length > 0) {
+    const flatAdrs = (await listFlatMarkdownFiles(adrRoot))
       .map((filePath) => toPosixRelative(rootDir, filePath))
-      .filter((filePath) => path.basename(filePath).startsWith("ADR-")),
+      .filter((filePath) => path.basename(filePath).startsWith("ADR-"));
+    add(`${roots.docs}/adr/README.md`, [
+      ...adrMonths.map((month) => `${roots.docs}/adr/${month}/README.md`),
+      ...flatAdrs,
+    ]);
+    for (const month of adrMonths) {
+      const monthAdrs = await walkFiles(
+        path.join(adrRoot, month),
+        (name) => name.startsWith("ADR-") && name.endsWith(".md"),
+      );
+      add(
+        `${roots.docs}/adr/${month}/README.md`,
+        monthAdrs.map((filePath) => toPosixRelative(rootDir, filePath)),
+      );
+    }
+  } else {
+    const adrFiles = await listFlatMarkdownFiles(adrRoot);
+    add(
+      `${roots.docs}/adr/README.md`,
+      adrFiles
+        .map((filePath) => toPosixRelative(rootDir, filePath))
+        .filter((filePath) => path.basename(filePath).startsWith("ADR-")),
+    );
+  }
+
+  const tasksRoot = path.resolve(rootDir, roots.docs, "tasks");
+  const taskMonths = (await listImmediateSubdirectories(tasksRoot)).filter(
+    (dir) => MONTH_BUCKET_PATTERN.test(dir),
   );
-  const taskFiles = await walkFiles(
-    path.resolve(rootDir, roots.docs, "tasks"),
-    (name) => name === "TASK.md",
-  );
-  add(
-    `${roots.docs}/tasks/README.md`,
-    taskFiles.map((filePath) => toPosixRelative(rootDir, filePath)),
+  if (taskMonths.length > 0) {
+    const topSubdirs = await listImmediateSubdirectories(tasksRoot);
+    const flatTasks: string[] = [];
+    for (const subdir of topSubdirs) {
+      if (MONTH_BUCKET_PATTERN.test(subdir)) {
+        continue;
+      }
+      const candidate = path.join(tasksRoot, subdir, "TASK.md");
+      if (await pathExists(candidate)) {
+        flatTasks.push(toPosixRelative(rootDir, candidate));
+      }
+    }
+    add(`${roots.docs}/tasks/README.md`, [
+      ...taskMonths.map((month) => `${roots.docs}/tasks/${month}/README.md`),
+      ...flatTasks,
+    ]);
+    for (const month of taskMonths) {
+      const monthTasks = await walkFiles(
+        path.join(tasksRoot, month),
+        (name) => name === "TASK.md",
+      );
+      add(
+        `${roots.docs}/tasks/${month}/README.md`,
+        monthTasks.map((filePath) => toPosixRelative(rootDir, filePath)),
+      );
+    }
+  } else {
+    const taskFiles = await walkFiles(tasksRoot, (name) => name === "TASK.md");
+    add(
+      `${roots.docs}/tasks/README.md`,
+      taskFiles.map((filePath) => toPosixRelative(rootDir, filePath)),
+    );
+  }
+
+  const contextRoot = path.resolve(rootDir, roots.docs, "context");
+  const contextMonths = (await listImmediateSubdirectories(contextRoot)).filter(
+    (dir) => MONTH_BUCKET_PATTERN.test(dir),
   );
   const contextIndexTargets = [`${roots.docs}/context/CONTEXT-MAP.md`];
-  if (
-    await pathExists(path.resolve(rootDir, roots.docs, "context", "ARCHIVE.md"))
-  ) {
+  if (await pathExists(path.join(contextRoot, "ARCHIVE.md"))) {
     contextIndexTargets.push(`${roots.docs}/context/ARCHIVE.md`);
+  }
+  for (const month of contextMonths) {
+    contextIndexTargets.push(`${roots.docs}/context/${month}/README.md`);
+    const monthContexts = await walkFiles(
+      path.join(contextRoot, month),
+      (name) => name === "CONTEXT.md",
+    );
+    add(
+      `${roots.docs}/context/${month}/README.md`,
+      monthContexts.map((filePath) => toPosixRelative(rootDir, filePath)),
+    );
   }
   add(`${roots.docs}/context/README.md`, contextIndexTargets);
   const guideFiles = await listFlatMarkdownFiles(
